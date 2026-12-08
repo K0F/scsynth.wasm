@@ -490,10 +490,11 @@
     <div class="panel">
       <div class="panel-head">
         <span>Master Clock &amp; Crossfader</span>
-        <span>Klávesy: 1–4 play · QWER mute · T tap · Esc stop</span>
+        <span>Klávesy: 1–4 play · QWER mute · S sync · T tap · Esc stop</span>
       </div>
       <div class="transport-row">
         <button class="kbtn run-all" id="btn-play-all" type="button">▶ START LIVE SET (A+B)</button>
+        <button class="kbtn amber" id="btn-sync-now" type="button" title="Okamžitě fázově sesynchronizovat všechny hrající stopy do jednoho samplu (Klávesa S)">⟳ SYNC NOW [S]</button>
         <button class="kbtn warn" id="btn-panic" type="button" title="Okamžitě zastavit všechny 4 decky (Esc)">■ STOP ALL</button>
         <button class="kbtn" id="btn-rec" type="button" title="Nahrát živý výstup z prohlížeče do .webm/opus">● REC</button>
         <button class="kbtn" id="btn-share-set" type="button" title="Zkopírovat URL celého 4-deck setu (#set=)">sdílet set</button>
@@ -644,7 +645,7 @@
 </main>
 
 <script type="module">
-import { SuperSonic } from "../ss/supersonic.js";
+import { SuperSonic, osc } from "../ss/supersonic.js";
 
 const DECK_LETTERS = ["A", "B", "C", "D"];
 const DECK_BUSES = [10, 12, 14, 16];
@@ -1269,6 +1270,66 @@ $("btn-tpl").addEventListener("click", () => {
 });
 $("btn-reset-code").addEventListener("click", () => loadEditorForDeck(editorDeckIdx));
 
+// Sample-accurate atomic phase-sync of decks via single OSC #bundle (timetag=1)
+async function syncDecksAtomic(targetIndices) {
+  if (!targetIndices.length) return;
+  await ensureBoot();
+
+  // Ensure every target SynthDef is already loaded before building the atomic bundle
+  for (const i of targetIndices) {
+    const d = decks[i];
+    const defName = d.customDef || d.sketchId;
+    if (!loadedDefs.has(defName)) {
+      await sc.loadSynthDef(defName);
+      loadedDefs.add(defName);
+    }
+  }
+
+  const packets = [];
+  for (const i of targetIndices) {
+    const d = decks[i];
+    if (d.nodeId !== null) {
+      packets.push(["/n_free", d.nodeId]);
+      d.nodeId = null;
+    }
+  }
+  for (const i of targetIndices) {
+    const d = decks[i];
+    const defName = d.customDef || d.sketchId;
+    d.nodeId = sc.nextNodeId();
+    d.playing = true;
+    packets.push([
+      "/s_new", defName, d.nodeId, 0, SRC_GROUP,
+      "out", d.bus,
+      "tempo", deckTempoHz(d),
+      "amp", 0.38,
+      "spread", d.spread
+    ]);
+  }
+  packets.push(["/n_set", MIXER_NODE, "dubTime", dubTimeSec()]);
+
+  const bundle = osc.encodeBundle(1, packets);
+  sc.sendOSC(bundle);
+
+  const names = targetIndices.map((i) => DECK_LETTERS[i]).join("+");
+  log(`⟳ SYNC NOW (atomic OSC #bundle, 1 sample block): ${names} @ ${master.bpm} BPM`);
+  for (const i of targetIndices) updateDeckCardUI(i);
+  updateGlobalStatePill();
+
+  const btn = $("btn-sync-now");
+  if (btn) {
+    btn.textContent = `⟳ SYNCED (${names})`;
+    clearTimeout(btn._t);
+    btn._t = setTimeout(() => { btn.textContent = "⟳ SYNC NOW [S]"; }, 450);
+  }
+}
+
+async function syncNow() {
+  const playingIndices = decks.filter((d) => d.playing).map((d) => d.idx);
+  const targets = playingIndices.length ? playingIndices : [0, 1, 2, 3];
+  await syncDecksAtomic(targets);
+}
+
 // =========================================================================
 // Master Transport, Clock, FX Chain & Recording Controls
 // =========================================================================
@@ -1276,16 +1337,17 @@ $("btn-play-all").addEventListener("click", async () => {
   try {
     const anyPlaying = decks.some((d) => d.playing);
     if (!anyPlaying) {
-      await startDeck(0);
-      await startDeck(1);
+      await syncDecksAtomic([0, 1]);
     } else {
-      for (let i = 0; i < 4; i++) {
-        if (!decks[i].playing) await startDeck(i);
-      }
+      await syncDecksAtomic([0, 1, 2, 3]);
     }
   } catch (err) {
     log("ERR: " + (err?.message || err));
   }
+});
+
+$("btn-sync-now").addEventListener("click", () => {
+  syncNow().catch((err) => log("ERR SYNC: " + (err?.message || err)));
 });
 
 $("btn-panic").addEventListener("click", () => {
@@ -1501,6 +1563,8 @@ window.addEventListener("keydown", (e) => {
     decks[i].mute = !decks[i].mute;
     syncAllMixerGains();
     updateDeckCardUI(i);
+  } else if (k === "s") {
+    syncNow().catch((err) => log("ERR SYNC: " + err.message));
   } else if (k === "t") {
     handleTapTempo();
   } else if (e.key === "Escape") {
