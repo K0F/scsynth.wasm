@@ -5,9 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>scsynth.wasm — NO SAMPLES MIX · text-based sound synthesis &amp; 50 Hz XYScope</title>
 <style>
-  /* Katalogová estetika (shodná s /processing/katalog/ a /friendlyfire/):
-     papír #f6f6f3, inkoust #181818, 1px ostré linky, Terminus/monospace,
-     černá CRT komora pro 50 Hz XYScope. */
+  @font-face {
+    font-family: "Terminus";
+    src: url("./fonts/TerminusTTF-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Terminus";
+    src: url("./fonts/TerminusTTF-Bold.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+  /* Katalogová estetika + Terminus bitmapová typografie + 1:1 pixel-accurate WASM XYScope */
   :root {
     --bg: #f6f6f3;
     --surface: #ffffff;
@@ -23,7 +35,7 @@
     --amber: #ffcc00;
     --phosphor: #66ff88;
     --warn: #8a1f11;
-    --font: "IBM Plex Mono", "Terminus (TTF)", "Terminus", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    --font: "Terminus", "Terminus (TTF)", "xos4 Terminus", "IBM Plex Mono", monospace;
   }
 
   * { box-sizing: border-box; }
@@ -31,8 +43,11 @@
     margin: 0; padding: 0;
     background: var(--bg);
     color: var(--fg);
-    font: 13px/1.55 var(--font);
-    -webkit-font-smoothing: antialiased;
+    font: 14px/1.45 var(--font);
+    -webkit-font-smoothing: none;
+    -moz-osx-font-smoothing: grayscale;
+    font-smooth: never;
+    text-rendering: optimizeSpeed;
   }
   a { color: var(--strong); text-decoration: underline; text-underline-offset: 2px; }
   a:hover { background: var(--hover); }
@@ -92,32 +107,38 @@
   }
   .stage-grid > * { min-width: 0; max-width: 100%; }
 
-  /* 50 Hz CRT XYScope */
+  /* 50 Hz CRT 1:1 Pixel-Accurate WASM XYScope */
   .scope-box {
     border: 1px solid var(--border-strong);
     background: var(--surface);
-    padding: 8px;
+    padding: 10px 12px;
     min-width: 0;
     max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
   canvas#xyscope {
     display: block;
-    width: 100%;
+    width: 224px;
+    height: 224px;
     max-width: 100%;
-    height: auto;
-    aspect-ratio: 1 / 1;
+    margin: 4px auto;
     background: var(--crt-bg);
     border: 1px solid #1e221c;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
     image-rendering: pixelated;
   }
   .scope-foot {
+    width: 100%;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 6px 8px;
     margin-top: 8px;
-    font-size: 11px;
+    font-size: 12px;
     color: var(--muted);
   }
   .meter { font-variant-numeric: tabular-nums; color: var(--strong); }
@@ -434,9 +455,13 @@
   </div>
 
   <div class="stage-grid">
-    <!-- LEVÝ SLOUPEC: 50 Hz CRT XYScope -->
+    <!-- LEVÝ SLOUPEC: 50 Hz 1:1 Pixel-Accurate WASM XYScope -->
     <div class="scope-box">
-      <canvas id="xyscope" width="512" height="512"></canvas>
+      <div class="box-head" style="width:100%;margin-bottom:6px">
+        <span>XYScope (xyscope.wasm)</span>
+        <span>224×224 · 1:1 px</span>
+      </div>
+      <canvas id="xyscope" width="224" height="224"></canvas>
       <div class="scope-foot">
         <div class="tool-group">
           <button class="kbtn mini" id="view-xy" type="button">XY</button>
@@ -560,6 +585,7 @@
 <script type="module">
 import { SuperSonic } from "./ss/supersonic.js";
 import { qrToSvg } from "./js/qr.js";
+import { createPixelXYScope } from "./js/xyscope.js";
 
 const FALLBACK_CATALOG = [
   { id: "kof_symbol",    label: "kof_symbol ★",    proxy: "symbol",    file: "1501119427_Jul27_Thu_kof17.scd", date: "2017-07-27", year: "2017", tempo: 1.50, amp: 0.35, spread: 0.50, bytes: 11731, ugens: ["Duty","CombN"], featured: true },
@@ -1146,14 +1172,11 @@ for (const [id, rgb] of colorBtns) {
 }
 
 // =========================================================================
-// STRICT 50.00 Hz (20.0 ms PAL / European grid) XYScope render clock
+// STRICT 50.00 Hz (20.0 ms PAL) 1:1 Pixel-Accurate WASM XYScope render clock
 // =========================================================================
 const REFRESH_HZ = 50;
 const FRAME_MS = 1000 / REFRESH_HZ; // 20.0 ms
-const canvas = $("xyscope");
-const ctx2d = canvas.getContext("2d");
-const W = canvas.width, H = canvas.height;
-const CX = W * 0.5, CY = H * 0.5, R = W * 0.43;
+const xyScope = createPixelXYScope($("xyscope"), "./js/xyscope.wasm");
 
 let lastTs = 0;
 let accum = 0;
@@ -1162,85 +1185,19 @@ let winFrames = 0;
 let idlePhase = 0;
 let tickCount = 0;
 
-function drawGrid() {
-  ctx2d.strokeStyle = "rgba(130, 145, 125, 0.14)";
-  ctx2d.lineWidth = 1;
-  ctx2d.beginPath();
-  ctx2d.moveTo(0, CY); ctx2d.lineTo(W, CY);
-  ctx2d.moveTo(CX, 0); ctx2d.lineTo(CX, H);
-  ctx2d.arc(CX, CY, R, 0, Math.PI * 2);
-  ctx2d.stroke();
-}
-
 function drawScopeFrame() {
-  ctx2d.fillStyle = `rgba(5, 6, 5, ${decay})`;
-  ctx2d.fillRect(0, 0, W, H);
-  drawGrid();
-
-  const [cr, cg, cb] = phosphor;
-  if (anL && anR && playing) {
-    anL.getFloatTimeDomainData(bufL);
-    anR.getFloatTimeDomainData(bufR);
-
-    let peakL = 0, peakR = 0;
-    let px = CX + bufL[0] * R;
-    let py = CY - bufR[0] * R;
-
-    ctx2d.lineCap = "round";
-    for (let i = 1; i < N; i++) {
-      const l = bufL[i], r = bufR[i];
-      const al = Math.abs(l), ar = Math.abs(r);
-      if (al > peakL) peakL = al;
-      if (ar > peakR) peakR = ar;
-      const x = CX + l * R;
-      const y = CY - r * R;
-      const speed = Math.hypot(x - px, y - py);
-      const alpha = Math.min(0.95, 0.14 + 2.4 / (1 + speed * 0.22));
-      ctx2d.strokeStyle = `rgba(${cr},${cg},${cb},${alpha.toFixed(3)})`;
-      ctx2d.lineWidth = speed < 6 ? 1.6 : 1.05;
-      ctx2d.beginPath();
-      ctx2d.moveTo(px, py);
-      ctx2d.lineTo(x, y);
-      ctx2d.stroke();
-      px = x; py = y;
-    }
-
-    if (scopeMode === "both") {
-      ctx2d.lineWidth = 1.1;
-      ctx2d.strokeStyle = `rgba(${cr},${cg},${cb},0.65)`;
-      ctx2d.beginPath();
-      for (let i = 0; i < N; i += 2) {
-        const x = (i / N) * W;
-        const y = H * 0.12 - bufL[i] * 42;
-        i === 0 ? ctx2d.moveTo(x, y) : ctx2d.lineTo(x, y);
-      }
-      ctx2d.stroke();
-      ctx2d.strokeStyle = `rgba(${cr},${cg},${cb},0.45)`;
-      ctx2d.beginPath();
-      for (let i = 0; i < N; i += 2) {
-        const x = (i / N) * W;
-        const y = H * 0.88 - bufR[i] * 42;
-        i === 0 ? ctx2d.moveTo(x, y) : ctx2d.lineTo(x, y);
-      }
-      ctx2d.stroke();
-    }
-
-    if (++tickCount % 5 === 0) {
-      const db = (v) => (v > 1e-5 ? (20 * Math.log10(v)).toFixed(1) : "-∞");
-      meterEl.textContent = `L: ${db(peakL)} dB · R: ${db(peakR)} dB`;
-    }
-  } else {
-    idlePhase += (Math.PI * 2) / (REFRESH_HZ * 5);
-    ctx2d.strokeStyle = `rgba(${cr},${cg},${cb},0.30)`;
-    ctx2d.lineWidth = 1.2;
-    ctx2d.beginPath();
-    for (let i = 0; i <= 180; i++) {
-      const a = (i / 180) * Math.PI * 2;
-      const x = CX + Math.sin(a * 3 + idlePhase) * (R * 0.28);
-      const y = CY + Math.sin(a * 2) * (R * 0.28);
-      i === 0 ? ctx2d.moveTo(x, y) : ctx2d.lineTo(x, y);
-    }
-    ctx2d.stroke();
+  if (!playing) idlePhase += (Math.PI * 2) / (REFRESH_HZ * 5);
+  const { peakL, peakR } = xyScope.render({
+    anL, anR, bufL, bufR,
+    playing: playing && !!(anL && anR),
+    mode: scopeMode,
+    phosphor,
+    decay,
+    idlePhase
+  });
+  if (playing && ++tickCount % 5 === 0) {
+    const db = (v) => (v > 1e-5 ? (20 * Math.log10(v)).toFixed(1) : "-∞");
+    meterEl.textContent = `L: ${db(peakL)} dB · R: ${db(peakR)} dB`;
   }
 }
 

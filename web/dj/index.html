@@ -5,8 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>scsynth.wasm / dj — NO SAMPLES MIX · 4-deck live overlay mixer</title>
 <style>
-  /* Katalogová estetika (shodná s /sc/, /processing/katalog/, /friendlyfire/):
-     papír #f6f6f3, inkoust #181818, 1px ostré linky, monospace, 50 Hz B/W CRT XYScope. */
+  @font-face {
+    font-family: "Terminus";
+    src: url("../fonts/TerminusTTF-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Terminus";
+    src: url("../fonts/TerminusTTF-Bold.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+  /* Katalogová estetika + Terminus bitmapová typografie + 1:1 pixel-accurate WASM XYScope */
   :root {
     --bg: #f6f6f3;
     --surface: #ffffff;
@@ -22,7 +35,7 @@
     --amber: #ffcc00;
     --warn: #8a1f11;
     --ok: #1f5c34;
-    --font: "IBM Plex Mono", "Terminus (TTF)", "Terminus", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    --font: "Terminus", "Terminus (TTF)", "xos4 Terminus", "IBM Plex Mono", monospace;
   }
 
   * { box-sizing: border-box; }
@@ -30,8 +43,11 @@
     margin: 0; padding: 0;
     background: var(--bg);
     color: var(--fg);
-    font: 12.5px/1.5 var(--font);
-    -webkit-font-smoothing: antialiased;
+    font: 14px/1.45 var(--font);
+    -webkit-font-smoothing: none;
+    -moz-osx-font-smoothing: grayscale;
+    font-smooth: never;
+    text-rendering: optimizeSpeed;
   }
   a { color: var(--strong); text-decoration: underline; text-underline-offset: 2px; }
   a:hover { background: var(--hover); }
@@ -136,26 +152,28 @@
     gap: 6px;
   }
 
-  .scope-panel { padding: 8px; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; max-width: 100%; }
+  .scope-panel { padding: 8px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; min-width: 0; max-width: 100%; }
   canvas#xyscope {
     display: block;
-    width: 100%;
-    max-width: 248px;
-    height: auto;
-    aspect-ratio: 1 / 1;
-    margin: 0 auto;
+    width: 192px;
+    height: 192px;
+    max-width: 100%;
+    margin: 2px auto;
     background: var(--crt-bg);
     border: 1px solid #1e221c;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
     image-rendering: pixelated;
   }
   .scope-foot {
+    width: 100%;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 4px;
     margin-top: 6px;
-    font-size: 10px;
+    font-size: 12px;
     color: var(--muted);
   }
 
@@ -479,7 +497,7 @@
 
   @media (max-width: 980px) {
     .master-grid { grid-template-columns: minmax(0, 1fr); }
-    .scope-panel canvas#xyscope { max-width: 100%; margin: 0 auto; }
+    .scope-panel canvas#xyscope { width: 192px; height: 192px; margin: 2px auto; }
   }
   @media (max-width: 760px) {
     .decks-grid { grid-template-columns: minmax(0, 1fr); }
@@ -510,9 +528,13 @@
 
   <!-- MASTER CONSOLE -->
   <section class="master-grid">
-    <!-- 1. 50 Hz PAL XYScope -->
+    <!-- 1. 50 Hz PAL 1:1 Pixel-Accurate WASM XYScope -->
     <div class="panel scope-panel">
-      <canvas id="xyscope" width="440" height="440"></canvas>
+      <div class="panel-head" style="width:100%;margin-bottom:4px">
+        <span>XYScope (xyscope.wasm)</span>
+        <span>192×192 · 1:1 px</span>
+      </div>
+      <canvas id="xyscope" width="192" height="192"></canvas>
       <div class="scope-foot">
         <div class="seg">
           <button class="kbtn mini" id="view-xy" type="button">XY</button>
@@ -705,6 +727,7 @@
 <script type="module">
 import { SuperSonic, osc } from "../ss/supersonic.js";
 import { qrToSvg } from "../js/qr.js";
+import { createPixelXYScope } from "../js/xyscope.js";
 
 const DECK_LETTERS = ["A", "B", "C", "D"];
 const DECK_BUSES = [10, 12, 14, 16];
@@ -1709,14 +1732,11 @@ $("col-bw").addEventListener("click", () => { phosphor = [245, 245, 245]; $("col
 $("col-amber").addEventListener("click", () => { phosphor = [255, 204, 0]; $("col-amber").classList.add("active"); $("col-bw").classList.remove("active"); });
 
 // =========================================================================
-// STRICT 50.00 Hz (20.0 ms PAL) Master XYScope + Per-Deck Live VU Meters
+// STRICT 50.00 Hz (20.0 ms PAL) 1:1 Pixel-Accurate WASM XYScope + Deck VUs
 // =========================================================================
 const REFRESH_HZ = 50;
 const FRAME_MS = 1000 / REFRESH_HZ;
-const canvas = $("xyscope");
-const ctx2d = canvas.getContext("2d");
-const W = canvas.width, H = canvas.height;
-const CX = W * 0.5, CY = H * 0.5, R = W * 0.43;
+const xyScope = createPixelXYScope($("xyscope"), "../js/xyscope.wasm");
 let lastTs = 0, accum = 0, winStart = 0, winFrames = 0, idlePhase = 0, tickCount = 0;
 
 function updateDeckVUs() {
@@ -1745,71 +1765,19 @@ function updateDeckVUs() {
 }
 
 function drawScopeFrame() {
-  ctx2d.fillStyle = `rgba(5, 6, 5, ${decay})`;
-  ctx2d.fillRect(0, 0, W, H);
-  ctx2d.strokeStyle = "rgba(130, 145, 125, 0.14)";
-  ctx2d.lineWidth = 1;
-  ctx2d.beginPath();
-  ctx2d.moveTo(0, CY); ctx2d.lineTo(W, CY);
-  ctx2d.moveTo(CX, 0); ctx2d.lineTo(CX, H);
-  ctx2d.arc(CX, CY, R, 0, Math.PI * 2);
-  ctx2d.stroke();
-
-  const [cr, cg, cb] = phosphor;
   const anyPlaying = decks.some((d) => d.playing);
-  if (anL && anR && anyPlaying) {
-    anL.getFloatTimeDomainData(bufL);
-    anR.getFloatTimeDomainData(bufR);
-    let peakL = 0, peakR = 0;
-    let px = CX + bufL[0] * R, py = CY - bufR[0] * R;
-    ctx2d.lineCap = "round";
-    for (let i = 1; i < N; i += 2) {
-      const l = bufL[i], r = bufR[i];
-      if (Math.abs(l) > peakL) peakL = Math.abs(l);
-      if (Math.abs(r) > peakR) peakR = Math.abs(r);
-      const x = CX + l * R, y = CY - r * R;
-      const spd = Math.hypot(x - px, y - py);
-      const alpha = Math.min(0.95, 0.16 + 2.3 / (1 + spd * 0.22));
-      ctx2d.strokeStyle = `rgba(${cr},${cg},${cb},${alpha.toFixed(3)})`;
-      ctx2d.lineWidth = spd < 6 ? 1.5 : 1.0;
-      ctx2d.beginPath();
-      ctx2d.moveTo(px, py); ctx2d.lineTo(x, y);
-      ctx2d.stroke();
-      px = x; py = y;
-    }
-    if (scopeMode === "both") {
-      ctx2d.lineWidth = 1.0;
-      ctx2d.strokeStyle = `rgba(${cr},${cg},${cb},0.65)`;
-      ctx2d.beginPath();
-      for (let i = 0; i < N; i += 4) {
-        const x = (i / N) * W, y = H * 0.12 - bufL[i] * 34;
-        i === 0 ? ctx2d.moveTo(x, y) : ctx2d.lineTo(x, y);
-      }
-      ctx2d.stroke();
-      ctx2d.strokeStyle = `rgba(${cr},${cg},${cb},0.45)`;
-      ctx2d.beginPath();
-      for (let i = 0; i < N; i += 4) {
-        const x = (i / N) * W, y = H * 0.88 - bufR[i] * 34;
-        i === 0 ? ctx2d.moveTo(x, y) : ctx2d.lineTo(x, y);
-      }
-      ctx2d.stroke();
-    }
-    if (++tickCount % 5 === 0) {
-      const db = (v) => (v > 1e-5 ? (20 * Math.log10(v)).toFixed(0) : "-∞");
-      meterEl.textContent = `L:${db(peakL)} R:${db(peakR)} dB`;
-    }
-  } else {
-    idlePhase += (Math.PI * 2) / (REFRESH_HZ * 5);
-    ctx2d.strokeStyle = `rgba(${cr},${cg},${cb},0.30)`;
-    ctx2d.lineWidth = 1.2;
-    ctx2d.beginPath();
-    for (let i = 0; i <= 140; i++) {
-      const a = (i / 140) * Math.PI * 2;
-      const x = CX + Math.sin(a * 3 + idlePhase) * (R * 0.28);
-      const y = CY + Math.sin(a * 2) * (R * 0.28);
-      i === 0 ? ctx2d.moveTo(x, y) : ctx2d.lineTo(x, y);
-    }
-    ctx2d.stroke();
+  if (!anyPlaying) idlePhase += (Math.PI * 2) / (REFRESH_HZ * 5);
+  const { peakL, peakR } = xyScope.render({
+    anL, anR, bufL, bufR,
+    playing: anyPlaying && !!(anL && anR),
+    mode: scopeMode,
+    phosphor,
+    decay,
+    idlePhase
+  });
+  if (anyPlaying && ++tickCount % 5 === 0) {
+    const db = (v) => (v > 1e-5 ? (20 * Math.log10(v)).toFixed(0) : "-∞");
+    meterEl.textContent = `L:${db(peakL)} R:${db(peakR)} dB`;
   }
   updateDeckVUs();
 }
