@@ -358,8 +358,8 @@ def main():
         {"id": "kof_primes",    "label": "kof_primes ★",    "proxy": "primes",    "file": "1509803404_Nov04_Sat_kof17.scd", "date": "2017-11-04", "year": "2017", "tempo": 1.50, "spread": 0.50, "amp": 0.30, "featured": True},
         {"id": "kof_reseter50", "label": "kof_reseter50 ★", "proxy": "reseter50", "file": "1514848789_Jan02_Tue_kof18.scd", "date": "2018-01-02", "year": "2018", "tempo": 1.05, "spread": 0.50, "amp": 0.30, "featured": True},
     ]
-    flagship_ids = {f["id"] for f in flagship}
-    flagship_files = {f["file"] for f in flagship}
+    flagship_ids = {f["id"] for f in flagship} | {"kof_dj_mixer"}
+    flagship_files = {f["file"] for f in flagship} | {"kof_dj_mixer.scd"}
 
     # Clean previous non-flagship generated files for deterministic catalog output
     for d in (OUT_DEFS, WEB_DEFS):

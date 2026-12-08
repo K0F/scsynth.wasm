@@ -1,0 +1,1685 @@
+<div id="license-banner" style="font:12px monospace;color:#FFCC00;background:#000;padding:4px 10px">Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0) · SPDX-License-Identifier: CC-BY-SA-4.0 · https://creativecommons.org/licenses/by-sa/4.0/</div><!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>scsynth.wasm / dj — 4-deck live overlay mixer &amp; master FX chain</title>
+<style>
+  /* Katalogová estetika (shodná s /sc/, /processing/katalog/, /friendlyfire/):
+     papír #f6f6f3, inkoust #181818, 1px ostré linky, monospace, 50 Hz B/W CRT XYScope. */
+  :root {
+    --bg: #f6f6f3;
+    --surface: #ffffff;
+    --surface-alt: #efefe9;
+    --fg: #181818;
+    --strong: #111111;
+    --muted: #666662;
+    --border: #dcdcd6;
+    --border-strong: #bdbdb4;
+    --code-bg: #e7e7e2;
+    --hover: #e9e9e2;
+    --crt-bg: #050605;
+    --amber: #ffcc00;
+    --warn: #8a1f11;
+    --ok: #1f5c34;
+    --font: "IBM Plex Mono", "Terminus (TTF)", "Terminus", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 12.5px/1.5 var(--font);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--strong); text-decoration: underline; text-underline-offset: 2px; }
+  a:hover { background: var(--hover); }
+
+  main {
+    max-width: 1180px;
+    margin: 18px auto 48px;
+    padding: 0 14px;
+  }
+
+  .hdr {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px 16px;
+    padding-bottom: 9px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border-strong);
+  }
+  .hdr-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
+  h1 { margin: 0; font-size: 16px; font-weight: 700; color: var(--strong); }
+  .sub { font-size: 11.5px; color: var(--muted); }
+  .nav { margin-left: auto; font-size: 11.5px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .nav a { color: var(--muted); text-decoration: none; }
+  .nav a:hover { color: var(--strong); text-decoration: underline; background: transparent; }
+
+  .status-strip {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 14px;
+    margin-bottom: 12px;
+    padding: 5px 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .status-strip strong { color: var(--strong); }
+  .badge-on { color: var(--ok); font-weight: 700; }
+  .badge-rec { color: var(--warn); font-weight: 700; }
+
+  button.kbtn {
+    display: inline-block;
+    font: 11.5px var(--font);
+    background: var(--surface);
+    color: var(--strong);
+    border: 1px solid var(--border-strong);
+    padding: 4px 9px;
+    cursor: pointer;
+    border-radius: 0;
+  }
+  button.kbtn:hover { background: var(--hover); border-color: var(--strong); }
+  button.kbtn.active {
+    background: var(--strong);
+    color: #ffffff;
+    border-color: var(--strong);
+  }
+  button.kbtn.amber {
+    background: var(--strong);
+    color: var(--amber);
+    border-color: var(--strong);
+  }
+  button.kbtn.warn {
+    border-color: var(--warn);
+    color: var(--warn);
+  }
+  button.kbtn.warn.active {
+    background: var(--warn);
+    color: #ffffff;
+  }
+  button.kbtn:disabled { opacity: 0.45; cursor: wait; }
+  .mini { padding: 2px 6px; font-size: 10.5px; }
+
+  /* TOP MASTER CONSOLE: XYScope + Clock/Crossfader + Master FX Chain */
+  .master-grid {
+    display: grid;
+    grid-template-columns: 236px minmax(0, 1fr) 330px;
+    gap: 12px;
+    margin-bottom: 14px;
+    align-items: stretch;
+  }
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    padding: 10px 12px;
+  }
+  .panel-head {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin: 0 0 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .scope-panel { padding: 8px; display: flex; flex-direction: column; justify-content: space-between; }
+  canvas#xyscope {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: var(--crt-bg);
+    border: 1px solid #1e221c;
+    image-rendering: pixelated;
+  }
+  .scope-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+    margin-top: 6px;
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  .transport-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  button.run-all {
+    flex: 1 1 150px;
+    padding: 8px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: var(--strong);
+    color: #ffffff;
+    border: 2px solid var(--strong);
+  }
+  button.run-all:hover { background: #ffffff; color: var(--strong); }
+  button.run-all.running {
+    background: #ffffff;
+    color: var(--strong);
+    box-shadow: inset 5px 0 0 var(--strong);
+  }
+
+  .ctrl {
+    display: grid;
+    grid-template-columns: 78px 1fr 48px;
+    gap: 7px;
+    align-items: center;
+    margin-bottom: 5px;
+    font-size: 11px;
+  }
+  .ctrl label { color: var(--muted); white-space: nowrap; }
+  .ctrl output { text-align: right; font-variant-numeric: tabular-nums; color: var(--strong); font-size: 11px; }
+  input[type="range"] { width: 100%; accent-color: var(--strong); cursor: pointer; margin: 0; }
+
+  .bpm-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .xfader-box {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+  .xfader-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10.5px;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  input#xfade {
+    height: 22px;
+  }
+
+  /* 4 OVERLAY DECKS (2x2) */
+  .decks-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .deck {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    padding: 10px 12px;
+    transition: border-color 80ms;
+  }
+  .deck.playing {
+    border-color: var(--strong);
+    box-shadow: inset 4px 0 0 var(--strong);
+  }
+  .deck.target-edit {
+    outline: 1px dashed var(--strong);
+    outline-offset: -3px;
+  }
+  .deck-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    padding-bottom: 6px;
+    margin-bottom: 7px;
+    border-bottom: 1px solid var(--border);
+  }
+  .deck-id {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .deck-tag {
+    display: inline-block;
+    padding: 1px 6px;
+    font-weight: 700;
+    font-size: 11px;
+    background: var(--strong);
+    color: #ffffff;
+  }
+  .deck.playing .deck-tag {
+    color: var(--amber);
+  }
+  .deck-name {
+    font-weight: 700;
+    color: var(--strong);
+    font-size: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 210px;
+  }
+  .deck-meta {
+    font-size: 10.5px;
+    color: var(--muted);
+  }
+
+  .vu-track {
+    height: 4px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    margin-bottom: 8px;
+    overflow: hidden;
+  }
+  .vu-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--strong);
+    transition: width 35ms linear;
+  }
+
+  .deck-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .deck-play {
+    font-weight: 700;
+    min-width: 82px;
+    text-align: center;
+  }
+  .deck-play.active {
+    background: var(--strong);
+    color: var(--amber);
+  }
+  .seg { display: inline-flex; }
+  .seg button { margin-left: -1px; }
+  .seg button:first-child { margin-left: 0; }
+
+  .deck-sliders {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 14px;
+  }
+  .deck-sliders .ctrl {
+    grid-template-columns: 52px 1fr 42px;
+    margin-bottom: 3px;
+  }
+  .mult-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-top: 7px;
+    padding-top: 6px;
+    border-top: 1px solid var(--border);
+    font-size: 10.5px;
+    color: var(--muted);
+  }
+
+  /* SHARED 415-SKETCH CATALOG PICKER */
+  .catalog-panel { margin-bottom: 14px; }
+  .cat-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 7px;
+  }
+  .cat-bar input[type="search"] {
+    flex: 1 1 240px;
+    font: 11.5px var(--font);
+    padding: 4px 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--strong);
+  }
+  .year-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 7px;
+  }
+  .year-pills button {
+    font: 10.5px var(--font);
+    padding: 1px 6px;
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .year-pills button:hover { background: var(--hover); color: var(--strong); }
+  .year-pills button.active { background: var(--strong); color: var(--bg); border-color: var(--strong); }
+
+  .cat-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--border);
+    max-height: 205px;
+    overflow-y: auto;
+  }
+  .cat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 8px;
+    border-bottom: 1px solid var(--border);
+    font-size: 11.5px;
+  }
+  .cat-row:last-child { border-bottom: 0; }
+  .cat-row:hover { background: var(--hover); }
+  .cat-info {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .cat-ugens { color: var(--muted); font-size: 10.5px; margin-left: 8px; }
+  .cat-btns { display: inline-flex; gap: 3px; flex: 0 0 auto; }
+
+  /* LIVE CODE & HOT-SWAP COMPILER DRAWER */
+  .editor-panel textarea {
+    width: 100%;
+    min-height: 190px;
+    padding: 10px;
+    font: 11.5px/1.48 var(--font);
+    background: var(--bg);
+    color: var(--strong);
+    border: 1px solid var(--border-strong);
+    resize: vertical;
+    tab-size: 2;
+  }
+  #compile-status {
+    margin-top: 7px;
+    font-size: 11px;
+    white-space: pre-wrap;
+    display: none;
+    padding: 6px 9px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-alt);
+  }
+  #compile-status.err { display: block; color: var(--warn); border-color: var(--warn); background: #fff6f5; }
+  #compile-status.ok  { display: block; color: var(--ok); border-color: var(--ok); background: #f3fbf5; }
+
+  pre#osc-log {
+    margin: 8px 0 0;
+    padding: 6px 9px;
+    background: #141513;
+    color: #d6dad0;
+    border: 1px solid var(--border-strong);
+    height: 74px;
+    overflow-y: auto;
+    font-size: 10.5px;
+    line-height: 1.4;
+  }
+
+  footer.meta-bar {
+    margin-top: 18px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-strong);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 16px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 980px) {
+    .master-grid { grid-template-columns: 1fr; }
+    .scope-panel canvas#xyscope { max-width: 280px; margin: 0 auto; }
+  }
+  @media (max-width: 760px) {
+    .decks-grid { grid-template-columns: 1fr; }
+    .deck-sliders { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="hdr">
+    <div class="hdr-title">
+      <h1>scsynth.wasm / dj</h1>
+      <span class="sub">4-deck live overlay mixer · shared master FX &amp; glue compressor · 415 sketches · 50 Hz XYScope</span>
+    </div>
+    <nav class="nav" aria-label="Navigace">
+      <a href="../">← single deck (/sc/)</a>
+      <a href="/processing/katalog/">processing katalog</a>
+      <a href="https://github.com/K0F/scsynth.wasm" target="_blank" rel="noopener">github ↗</a>
+    </nav>
+  </header>
+
+  <div class="status-strip">
+    <span><strong>Mixer DSP:</strong> <code>kof_dj_mixer</code> (4× stereo bus → Dub → FreeVerb2 → Filter → Drive → Compander → Limiter)</span>
+    <span><strong>Clock:</strong> <span id="hz-pill">50.0 Hz PAL</span> · <span id="mode-pill">transport: čekám</span></span>
+    <span><strong>Stav:</strong> <span id="state-pill">idle</span></span>
+  </div>
+
+  <!-- MASTER CONSOLE -->
+  <section class="master-grid">
+    <!-- 1. 50 Hz PAL XYScope -->
+    <div class="panel scope-panel">
+      <canvas id="xyscope" width="440" height="440"></canvas>
+      <div class="scope-foot">
+        <div class="seg">
+          <button class="kbtn mini" id="view-xy" type="button">XY</button>
+          <button class="kbtn mini active" id="view-both" type="button">XY+L/R</button>
+          <button class="kbtn mini active" id="col-bw" type="button">B/W</button>
+          <button class="kbtn mini" id="col-amber" type="button">#FC0</button>
+        </div>
+        <span id="meter">L:-∞ R:-∞</span>
+      </div>
+    </div>
+
+    <!-- 2. Master Clock, Transport & Crossfader -->
+    <div class="panel">
+      <div class="panel-head">
+        <span>Master Clock &amp; Crossfader</span>
+        <span>Klávesy: 1–4 play · QWER mute · T tap · Esc stop</span>
+      </div>
+      <div class="transport-row">
+        <button class="kbtn run-all" id="btn-play-all" type="button">▶ START LIVE SET (A+B)</button>
+        <button class="kbtn warn" id="btn-panic" type="button" title="Okamžitě zastavit všechny 4 decky (Esc)">■ STOP ALL</button>
+        <button class="kbtn" id="btn-rec" type="button" title="Nahrát živý výstup z prohlížeče do .webm/opus">● REC</button>
+        <button class="kbtn" id="btn-share-set" type="button" title="Zkopírovat URL celého 4-deck setu (#set=)">sdílet set</button>
+      </div>
+
+      <div class="ctrl">
+        <label for="m-bpm">MASTER BPM</label>
+        <input id="m-bpm" type="range" min="45" max="210" step="1" value="110">
+        <output id="o-bpm">110</output>
+      </div>
+      <div class="bpm-bar">
+        <button class="kbtn mini" id="btn-tap" type="button" title="Klávesa T">TAP [T]</button>
+        <button class="kbtn mini bpm-preset" data-bpm="84" type="button">84</button>
+        <button class="kbtn mini bpm-preset" data-bpm="96" type="button">96</button>
+        <button class="kbtn mini bpm-preset" data-bpm="110" type="button">110</button>
+        <button class="kbtn mini bpm-preset" data-bpm="126" type="button">126</button>
+        <button class="kbtn mini bpm-preset" data-bpm="140" type="button">140</button>
+        <button class="kbtn mini" id="btn-rand-all" type="button" title="Náhodně vylosovat 4 nové skici do A/B/C/D">🎲 4× náhodná</button>
+        <span class="sub" id="bpm-hz" style="margin-left:auto">1.83 Hz</span>
+      </div>
+
+      <div class="ctrl">
+        <label for="m-gain">MASTER VOL</label>
+        <input id="m-gain" type="range" min="0" max="1.4" step="0.02" value="0.92">
+        <output id="o-mgain">0.92</output>
+      </div>
+      <div class="ctrl">
+        <label for="m-decay">FOSFOR CRT</label>
+        <input id="m-decay" type="range" min="0.08" max="0.75" step="0.01" value="0.34">
+        <output id="o-mdecay">0.34</output>
+      </div>
+
+      <div class="xfader-box">
+        <div class="xfader-head">
+          <span><strong>SIDE X</strong> (A / C)</span>
+          <div class="seg">
+            <button class="kbtn mini" id="xf-left" type="button">◄ X</button>
+            <button class="kbtn mini" id="xf-mid" type="button">CENTER</button>
+            <button class="kbtn mini" id="xf-right" type="button">Y ►</button>
+          </div>
+          <span>(B / D) <strong>SIDE Y</strong></span>
+        </div>
+        <input id="xfade" type="range" min="-1" max="1" step="0.01" value="0">
+      </div>
+    </div>
+
+    <!-- 3. Shared Master FX Chain & Bus Compressor -->
+    <div class="panel">
+      <div class="panel-head">
+        <span>Master FX Chain &amp; Glue Comp</span>
+        <button class="kbtn mini" id="btn-fx-reset" type="button">reset FX</button>
+      </div>
+
+      <div class="ctrl">
+        <label for="fx-comp">GLUE COMP</label>
+        <input id="fx-comp" type="range" min="0" max="1" step="0.02" value="0.55">
+        <output id="o-comp">0.55</output>
+      </div>
+      <div class="ctrl">
+        <label for="fx-thr">COMP THR</label>
+        <input id="fx-thr" type="range" min="0.10" max="0.85" step="0.02" value="0.35">
+        <output id="o-thr">0.35</output>
+      </div>
+      <div class="ctrl">
+        <label for="fx-drive">TAPE DRIVE</label>
+        <input id="fx-drive" type="range" min="0.80" max="3.60" step="0.05" value="1.20">
+        <output id="o-drive">1.20</output>
+      </div>
+      <div class="ctrl">
+        <label for="fx-mflt" title="Dvojklik vynuluje filtr">M.FILTER</label>
+        <input id="fx-mflt" type="range" min="-1" max="1" step="0.02" value="0">
+        <output id="o-mflt">0.00</output>
+      </div>
+      <div class="ctrl">
+        <label for="fx-rev">REVERB MIX</label>
+        <input id="fx-rev" type="range" min="0" max="0.80" step="0.02" value="0.14">
+        <output id="o-rev">0.14</output>
+      </div>
+      <div class="ctrl">
+        <label for="fx-room">REV ROOM</label>
+        <input id="fx-room" type="range" min="0.15" max="0.96" step="0.02" value="0.62">
+        <output id="o-room">0.62</output>
+      </div>
+      <div class="ctrl">
+        <label for="fx-dubfb">DUB ECHO FB</label>
+        <input id="fx-dubfb" type="range" min="0" max="0.88" step="0.02" value="0.45">
+        <output id="o-dubfb">0.45</output>
+      </div>
+      <div class="bpm-bar" style="margin:6px 0 0;font-size:10.5px;color:var(--muted)">
+        <span>DUB SYNC:</span>
+        <div class="seg" id="dub-div-seg">
+          <button class="kbtn mini" data-div="0.5" type="button">1/8</button>
+          <button class="kbtn mini active" data-div="0.75" type="button">3/16</button>
+          <button class="kbtn mini" data-div="1" type="button">1/4</button>
+          <button class="kbtn mini" data-div="1.5" type="button">3/8</button>
+        </div>
+        <span id="dub-ms" style="margin-left:auto">409 ms</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 OVERLAY DECKS (A, B, C, D) -->
+  <section class="decks-grid" id="decks-grid"></section>
+
+  <!-- SHARED 415-SKETCH CATALOG BROWSER -->
+  <section class="panel catalog-panel">
+    <div class="panel-head">
+      <span id="catalog-count">Katalog ~/src/sc/kof/ (načítám 415 ověřených skic…)</span>
+      <span>Klikni na [A] [B] [C] [D] pro okamžité nahrání do decku</span>
+    </div>
+    <div class="cat-bar">
+      <input id="cat-search" type="search" placeholder="hledat skicu podle názvu, roku nebo UGenu (CombN, Formant, Duty, GVerb, punktum, zilina…)" autocomplete="off">
+    </div>
+    <div class="year-pills" id="year-pills"></div>
+    <ul class="cat-list" id="cat-list">
+      <li class="cat-row"><span class="sub">Načítám ../catalog.json…</span></li>
+    </ul>
+  </section>
+
+  <!-- LIVE CODE EDITOR + PER-DECK BOXC BWRAP HOT-SWAP -->
+  <section class="panel editor-panel">
+    <div class="panel-head">
+      <span>Live .scd editor &amp; boxC <code>bwrap</code> hot-swap (přepíše jen zvolený deck bez přerušení zbytku setu)</span>
+      <div class="seg" id="editor-deck-seg">
+        <button class="kbtn mini active" data-ed="0" type="button">DECK A</button>
+        <button class="kbtn mini" data-ed="1" type="button">DECK B</button>
+        <button class="kbtn mini" data-ed="2" type="button">DECK C</button>
+        <button class="kbtn mini" data-ed="3" type="button">DECK D</button>
+      </div>
+    </div>
+    <div class="cat-bar" style="margin-bottom:8px">
+      <span class="sub" id="editor-label">Deck A: kof_symbol</span>
+      <div style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap">
+        <button class="kbtn mini active" id="btn-compile" type="button" title="Ctrl+Enter">⚡ COMPILE &amp; HOT-SWAP → DECK A (Ctrl+Enter)</button>
+        <button class="kbtn mini" id="btn-tpl" type="button">šablona</button>
+        <button class="kbtn mini" id="btn-reset-code" type="button">originál</button>
+      </div>
+    </div>
+    <textarea id="scd-editor" spellcheck="false" aria-label="Live SuperCollider kód pro aktivní deck"></textarea>
+    <div id="compile-status" role="status"></div>
+    <pre id="osc-log">[ready] scsynth.wasm / dj · 4 stereo overlay busy (10,12,14,16) → kof_dj_mixer → Master FX &amp; Compander</pre>
+  </section>
+
+  <footer class="meta-bar">
+    <div>4-Deck Mixer, UI, XYScope &amp; 415 skic: <strong>CC BY-SA 4.0</strong> (Kryštof Pešek / kof) · Audio engine: SuperSonic / SuperCollider <code>scsynth.wasm</code> (GPLv3)</div>
+    <div>--τέχνη &amp; kof</div>
+  </footer>
+</main>
+
+<script type="module">
+import { SuperSonic } from "../ss/supersonic.js";
+
+const DECK_LETTERS = ["A", "B", "C", "D"];
+const DECK_BUSES = [10, 12, 14, 16];
+const SRC_GROUP = 100;
+const MIX_GROUP = 200;
+const MIXER_NODE = 2000;
+const MULT_OPTIONS = [
+  { v: 0.25, label: "÷4" },
+  { v: 0.5,  label: "÷2" },
+  { v: 1.0,  label: "×1" },
+  { v: 2.0,  label: "×2" },
+  { v: 4.0,  label: "×4" }
+];
+
+const FALLBACK_CATALOG = [
+  { id: "kof_symbol",    label: "kof_symbol ★",    proxy: "symbol",    file: "1501119427_Jul27_Thu_kof17.scd", date: "2017-07-27", year: "2017", tempo: 1.50, amp: 0.35, spread: 0.50, bytes: 11731, ugens: ["Duty","CombN"], featured: true },
+  { id: "kof_switch1",   label: "kof_switch1 ★",   proxy: "switch1",   file: "1500985784_Jul25_Tue_kof17.scd", date: "2017-07-25", year: "2017", tempo: 1.00, amp: 0.35, spread: 0.95, bytes: 3434,  ugens: ["Select","CombN"], featured: true },
+  { id: "kof_jedna",     label: "kof_jedna ★",     proxy: "jedna",     file: "1501325628_Jul29_Sat_kof17.scd", date: "2017-07-29", year: "2017", tempo: 4.00, amp: 0.35, spread: 0.50, bytes: 22070, ugens: ["Formant","VarSaw"], featured: true },
+  { id: "kof_primes",    label: "kof_primes ★",    proxy: "primes",    file: "1509803404_Nov04_Sat_kof17.scd", date: "2017-11-04", year: "2017", tempo: 1.50, amp: 0.30, spread: 0.50, bytes: 23711, ugens: ["Duty","Decay2"], featured: true },
+  { id: "kof_reseter50", label: "kof_reseter50 ★", proxy: "reseter50", file: "1514848789_Jan02_Tue_kof18.scd", date: "2018-01-02", year: "2018", tempo: 1.05, amp: 0.30, spread: 0.50, bytes: 4886,  ugens: ["RandSeed","SinOsc"], featured: true }
+];
+
+const $ = (id) => document.getElementById(id);
+const logEl = $("osc-log");
+const modePill = $("mode-pill");
+const statePill = $("state-pill");
+const hzPill = $("hz-pill");
+const meterEl = $("meter");
+const editorEl = $("scd-editor");
+const compileStatus = $("compile-status");
+const compileBtn = $("btn-compile");
+
+let catalog = [];
+let catalogById = new Map();
+let filteredCatalog = [];
+let activeYear = "all";
+let searchQuery = "";
+const codeCache = new Map();
+
+let sc = null;
+let booted = false;
+const loadedDefs = new Set();
+
+// Audio analysis & live recording
+let anL = null, anR = null, recDest = null, mediaRec = null, recChunks = [], recTimer = null, recStart = 0;
+const N = 1024;
+const bufL = new Float32Array(N);
+const bufR = new Float32Array(N);
+let scopeMode = "both";
+let phosphor = [245, 245, 245];
+let decay = 0.34;
+
+// Master state
+const master = {
+  bpm: 110,
+  gain: 0.92,
+  xfade: 0.0,
+  compAmt: 0.55,
+  compThresh: 0.35,
+  mDrive: 1.20,
+  mFlt: 0.0,
+  revMix: 0.14,
+  revRoom: 0.62,
+  dubFb: 0.45,
+  dubDiv: 0.75
+};
+
+// 4 Deck Overlay states
+const decks = [
+  { idx: 0, bus: 10, sketchId: "kof_symbol",    playing: false, nodeId: null, gain: 0.90, mute: false, solo: false, flt: 0.0, dub: 0.12, spread: 0.60, xf: -1, mult: 1.0, vu: 0, customDef: null },
+  { idx: 1, bus: 12, sketchId: "kof_primes",    playing: false, nodeId: null, gain: 0.85, mute: false, solo: false, flt: 0.0, dub: 0.18, spread: 0.65, xf:  1, mult: 1.0, vu: 0, customDef: null },
+  { idx: 2, bus: 14, sketchId: "kof_switch1",   playing: false, nodeId: null, gain: 0.78, mute: false, solo: false, flt: 0.0, dub: 0.08, spread: 0.85, xf: -1, mult: 0.5, vu: 0, customDef: null },
+  { idx: 3, bus: 16, sketchId: "kof_reseter50", playing: false, nodeId: null, gain: 0.75, mute: false, solo: false, flt: 0.0, dub: 0.22, spread: 0.55, xf:  1, mult: 1.0, vu: 0, customDef: null }
+];
+
+let editorDeckIdx = 0;
+let compiling = false;
+let tapTimes = [];
+
+function log(msg) {
+  const ts = new Date().toISOString().slice(11, 19);
+  logEl.textContent += `\n[${ts}] ${msg}`;
+  logEl.scrollTop = logEl.scrollHeight;
+}
+
+function setCompileStatus(cls, text) {
+  compileStatus.className = cls || "";
+  compileStatus.textContent = text || "";
+  compileStatus.style.display = text ? "block" : "none";
+}
+
+function baseTempoHz() {
+  return master.bpm / 60.0;
+}
+
+function deckTempoHz(d) {
+  return Math.max(0.15, Math.min(8.0, baseTempoHz() * d.mult));
+}
+
+function dubTimeSec() {
+  return Math.max(0.06, Math.min(1.5, (60.0 / master.bpm) * master.dubDiv));
+}
+
+function effectiveDeckGain(i) {
+  const anySolo = decks.some((d) => d.solo);
+  const d = decks[i];
+  if (d.mute) return 0.0;
+  if (anySolo && !d.solo) return 0.0;
+  return d.gain;
+}
+
+function sendMixer(...args) {
+  if (!booted || !sc) return;
+  sc.send("/n_set", MIXER_NODE, ...args);
+}
+
+function syncAllMixerGains() {
+  sendMixer(
+    "gain0", effectiveDeckGain(0),
+    "gain1", effectiveDeckGain(1),
+    "gain2", effectiveDeckGain(2),
+    "gain3", effectiveDeckGain(3)
+  );
+}
+
+function syncMasterTempo() {
+  const hz = baseTempoHz();
+  $("bpm-hz").textContent = `${hz.toFixed(2)} Hz`;
+  const dt = dubTimeSec();
+  $("dub-ms").textContent = `${Math.round(dt * 1000)} ms`;
+  sendMixer("dubTime", dt);
+  for (const d of decks) {
+    if (d.playing && d.nodeId !== null && sc) {
+      sc.send("/n_set", d.nodeId, "tempo", deckTempoHz(d));
+    }
+    const hzEl = $(`d-hz-${d.idx}`);
+    if (hzEl) hzEl.textContent = `${deckTempoHz(d).toFixed(2)} Hz`;
+  }
+}
+
+function updateGlobalStatePill() {
+  const active = decks.filter((d) => d.playing).map((d) => DECK_LETTERS[d.idx]);
+  const btn = $("btn-play-all");
+  if (active.length) {
+    statePill.textContent = `LIVE: ${active.join("+")} @ ${master.bpm} BPM`;
+    statePill.className = "badge-on";
+    btn.classList.add("running");
+    btn.textContent = `● LIVE (${active.join("+")}) · ADD ALL`;
+  } else {
+    statePill.textContent = booted ? "ready (4 buses armed)" : "idle";
+    statePill.className = "";
+    btn.classList.remove("running");
+    btn.textContent = "▶ START LIVE SET (A+B)";
+  }
+}
+
+async function ensureBoot() {
+  if (booted) {
+    if (sc.audioContext && sc.audioContext.state === "suspended") {
+      await sc.audioContext.resume();
+    }
+    return;
+  }
+  statePill.textContent = "booting wasm + mixer…";
+  log("boot: ../core/wasm/clockwork-scsynth.wasm (32 MB RT mem)");
+  sc = new SuperSonic({
+    baseURL: "../ss/",
+    coreBaseURL: "../core/",
+    synthdefBaseURL: "../synthdefs/",
+    mode: crossOriginIsolated ? "sab" : "postMessage",
+    scsynthOptions: { realTimeMemorySize: 32768 }
+  });
+  await sc.init();
+  booted = true;
+  const transport = crossOriginIsolated ? "SAB (zero-copy)" : "postMessage";
+  modePill.textContent = `transport: ${transport}`;
+  modePill.className = "badge-on";
+
+  // Build SuperCollider execution groups: SRC_GROUP(100) -> MIX_GROUP(200)
+  sc.send("/g_new", SRC_GROUP, 0, 0);
+  sc.send("/g_new", MIX_GROUP, 3, SRC_GROUP);
+  await sc.loadSynthDef("kof_dj_mixer");
+  loadedDefs.add("kof_dj_mixer");
+
+  sc.send(
+    "/s_new", "kof_dj_mixer", MIXER_NODE, 1, MIX_GROUP,
+    "out", 0,
+    "bus0", 10, "bus1", 12, "bus2", 14, "bus3", 16,
+    "gain0", effectiveDeckGain(0), "gain1", effectiveDeckGain(1),
+    "gain2", effectiveDeckGain(2), "gain3", effectiveDeckGain(3),
+    "flt0", decks[0].flt, "flt1", decks[1].flt, "flt2", decks[2].flt, "flt3", decks[3].flt,
+    "dub0", decks[0].dub, "dub1", decks[1].dub, "dub2", decks[2].dub, "dub3", decks[3].dub,
+    "xf0", decks[0].xf, "xf1", decks[1].xf, "xf2", decks[2].xf, "xf3", decks[3].xf,
+    "xfade", master.xfade,
+    "dubTime", dubTimeSec(), "dubFb", master.dubFb,
+    "revMix", master.revMix, "revRoom", master.revRoom,
+    "mFlt", master.mFlt, "mDrive", master.mDrive,
+    "compAmt", master.compAmt, "compThresh", master.compThresh,
+    "masterGain", master.gain
+  );
+  await sc.sync();
+  log(`mixer: kof_dj_mixer #${MIXER_NODE} online (buses 10/12/14/16 → Compander → Limiter)`);
+
+  // Tap stereo master output for 50 Hz XYScope + optional live MediaRecorder
+  const ctx = sc.audioContext;
+  const splitter = ctx.createChannelSplitter(2);
+  anL = ctx.createAnalyser();
+  anR = ctx.createAnalyser();
+  anL.fftSize = N;
+  anR.fftSize = N;
+  anL.smoothingTimeConstant = 0;
+  anR.smoothingTimeConstant = 0;
+  sc.node.connect(splitter);
+  splitter.connect(anL, 0);
+  splitter.connect(anR, 1);
+
+  recDest = ctx.createMediaStreamDestination();
+  sc.node.connect(recDest);
+}
+
+async function startDeck(i, customBytes = null, customName = null) {
+  await ensureBoot();
+  const d = decks[i];
+  const defName = customName || d.customDef || d.sketchId;
+
+  if (customBytes) {
+    await sc.send("/d_recv", customBytes);
+    await sc.sync();
+    loadedDefs.add(defName);
+    d.customDef = defName;
+  } else if (!loadedDefs.has(defName)) {
+    log(`→ /d_recv ${defName}.scsyndef (Deck ${DECK_LETTERS[i]})`);
+    await sc.loadSynthDef(defName);
+    loadedDefs.add(defName);
+  }
+
+  if (d.nodeId !== null) {
+    sc.send("/n_free", d.nodeId);
+    d.nodeId = null;
+  }
+  d.nodeId = sc.nextNodeId();
+  const tHz = deckTempoHz(d);
+  sc.send(
+    "/s_new", defName, d.nodeId, 0, SRC_GROUP,
+    "out", d.bus,
+    "tempo", tHz,
+    "amp", 0.38,
+    "spread", d.spread
+  );
+  d.playing = true;
+  log(`▶ DECK ${DECK_LETTERS[i]}: ${defName} (#${d.nodeId}, bus ${d.bus}, ${tHz.toFixed(2)} Hz)`);
+  updateDeckCardUI(i);
+  updateGlobalStatePill();
+}
+
+function stopDeck(i) {
+  const d = decks[i];
+  if (sc && d.nodeId !== null) {
+    sc.send("/n_free", d.nodeId);
+    d.nodeId = null;
+  }
+  d.playing = false;
+  d.vu = 0;
+  log(`■ DECK ${DECK_LETTERS[i]} stopped`);
+  updateDeckCardUI(i);
+  updateGlobalStatePill();
+}
+
+async function loadSketchIntoDeck(i, sketchId, autoPlayIfPlaying = true) {
+  const entry = catalogById.get(sketchId);
+  if (!entry) return;
+  const d = decks[i];
+  d.sketchId = sketchId;
+  d.customDef = null;
+  updateDeckCardUI(i);
+  if (editorDeckIdx === i) {
+    await loadEditorForDeck(i);
+  }
+  if (autoPlayIfPlaying && d.playing) {
+    await startDeck(i);
+  }
+}
+
+function updateDeckCardUI(i) {
+  const d = decks[i];
+  const card = $(`deck-${i}`);
+  if (!card) return;
+  const entry = catalogById.get(d.sketchId);
+  card.classList.toggle("playing", d.playing);
+  card.classList.toggle("target-edit", editorDeckIdx === i);
+
+  const nameEl = $(`d-name-${i}`);
+  const metaEl = $(`d-meta-${i}`);
+  if (d.customDef) {
+    nameEl.textContent = `${d.customDef} [live]`;
+    metaEl.textContent = "boxC bwrap";
+  } else if (entry) {
+    nameEl.textContent = entry.label || entry.id;
+    metaEl.textContent = `${entry.date} · ${(entry.ugens || []).slice(0, 2).join("/")}`;
+  } else {
+    nameEl.textContent = d.sketchId;
+    metaEl.textContent = "";
+  }
+
+  const playBtn = $(`d-play-${i}`);
+  playBtn.classList.toggle("active", d.playing);
+  playBtn.textContent = d.playing ? "■ STOP" : "▶ PLAY";
+
+  $(`d-mute-${i}`).classList.toggle("active", d.mute);
+  $(`d-solo-${i}`).classList.toggle("active", d.solo);
+  $(`d-gain-${i}`).value = d.gain;
+  $(`d-ogain-${i}`).textContent = d.gain.toFixed(2);
+  $(`d-flt-${i}`).value = d.flt;
+  $(`d-oflt-${i}`).textContent = d.flt === 0 ? "0.00" : (d.flt < 0 ? `LP ${Math.round(Math.abs(d.flt)*100)}` : `HP ${Math.round(d.flt*100)}`);
+  $(`d-dub-${i}`).value = d.dub;
+  $(`d-odub-${i}`).textContent = d.dub.toFixed(2);
+  $(`d-spr-${i}`).value = d.spread;
+  $(`d-ospr-${i}`).textContent = d.spread.toFixed(2);
+  $(`d-hz-${i}`).textContent = `${deckTempoHz(d).toFixed(2)} Hz`;
+
+  card.querySelectorAll(".xf-assign").forEach((b) => {
+    b.classList.toggle("active", Number(b.dataset.xf) === d.xf);
+  });
+  card.querySelectorAll(".mult-btn").forEach((b) => {
+    b.classList.toggle("active", Number(b.dataset.mult) === d.mult);
+  });
+}
+
+function buildDecksUI() {
+  const grid = $("decks-grid");
+  grid.innerHTML = "";
+  for (let i = 0; i < 4; i++) {
+    const L = DECK_LETTERS[i];
+    const d = decks[i];
+    const card = document.createElement("article");
+    card.className = "deck";
+    card.id = `deck-${i}`;
+    card.innerHTML = `
+      <div class="deck-head">
+        <div class="deck-id">
+          <span class="deck-tag">DECK ${L}</span>
+          <span class="deck-name" id="d-name-${i}">${d.sketchId}</span>
+        </div>
+        <span class="deck-meta" id="d-meta-${i}"></span>
+      </div>
+      <div class="vu-track"><div class="vu-fill" id="d-vu-${i}"></div></div>
+      <div class="deck-actions">
+        <button class="kbtn mini deck-play" id="d-play-${i}" type="button">▶ PLAY</button>
+        <button class="kbtn mini warn" id="d-mute-${i}" type="button" title="Klávesa ${"QWER"[i]}">MUTE</button>
+        <button class="kbtn mini" id="d-solo-${i}" type="button">SOLO</button>
+        <div class="seg" title="Přiřazení k crossfaderu X / THRU / Y">
+          <button class="kbtn mini xf-assign" data-xf="-1" type="button">X</button>
+          <button class="kbtn mini xf-assign" data-xf="0" type="button">THRU</button>
+          <button class="kbtn mini xf-assign" data-xf="1" type="button">Y</button>
+        </div>
+        <button class="kbtn mini" id="d-rand-${i}" type="button" title="Náhodná skica z filtru">🎲</button>
+        <button class="kbtn mini" id="d-code-${i}" type="button" title="Otevřít kód tohoto decku v live editoru">&lt;/&gt;</button>
+      </div>
+      <div class="deck-sliders">
+        <div class="ctrl">
+          <label for="d-gain-${i}">LEVEL</label>
+          <input id="d-gain-${i}" type="range" min="0" max="1.4" step="0.02" value="${d.gain}">
+          <output id="d-ogain-${i}">${d.gain.toFixed(2)}</output>
+        </div>
+        <div class="ctrl">
+          <label for="d-flt-${i}" title="Dvojklik vynuluje">FILTER</label>
+          <input id="d-flt-${i}" type="range" min="-1" max="1" step="0.02" value="${d.flt}">
+          <output id="d-oflt-${i}">0.00</output>
+        </div>
+        <div class="ctrl">
+          <label for="d-dub-${i}">DUB</label>
+          <input id="d-dub-${i}" type="range" min="0" max="1" step="0.02" value="${d.dub}">
+          <output id="d-odub-${i}">${d.dub.toFixed(2)}</output>
+        </div>
+        <div class="ctrl">
+          <label for="d-spr-${i}">SPREAD</label>
+          <input id="d-spr-${i}" type="range" min="0" max="1" step="0.02" value="${d.spread}">
+          <output id="d-ospr-${i}">${d.spread.toFixed(2)}</output>
+        </div>
+      </div>
+      <div class="mult-row">
+        <span>SYNC RATIO:</span>
+        <div class="seg">
+          ${MULT_OPTIONS.map((m) => `<button class="kbtn mini mult-btn" data-mult="${m.v}" type="button">${m.label}</button>`).join("")}
+        </div>
+        <span id="d-hz-${i}" style="margin-left:auto">${deckTempoHz(d).toFixed(2)} Hz</span>
+      </div>
+    `;
+    grid.appendChild(card);
+
+    // Wire events for Deck i
+    $(`d-play-${i}`).addEventListener("click", () => {
+      if (d.playing) stopDeck(i);
+      else startDeck(i).catch((e) => log("ERR: " + e.message));
+    });
+    $(`d-mute-${i}`).addEventListener("click", () => {
+      d.mute = !d.mute;
+      syncAllMixerGains();
+      updateDeckCardUI(i);
+    });
+    $(`d-solo-${i}`).addEventListener("click", () => {
+      d.solo = !d.solo;
+      syncAllMixerGains();
+      for (let k = 0; k < 4; k++) updateDeckCardUI(k);
+    });
+    card.querySelectorAll(".xf-assign").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        d.xf = Number(btn.dataset.xf);
+        sendMixer(`xf${i}`, d.xf);
+        updateDeckCardUI(i);
+      });
+    });
+    card.querySelectorAll(".mult-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        d.mult = Number(btn.dataset.mult);
+        if (d.playing && d.nodeId !== null && sc) {
+          sc.send("/n_set", d.nodeId, "tempo", deckTempoHz(d));
+        }
+        updateDeckCardUI(i);
+      });
+    });
+    $(`d-gain-${i}`).addEventListener("input", (e) => {
+      d.gain = parseFloat(e.target.value);
+      $(`d-ogain-${i}`).textContent = d.gain.toFixed(2);
+      syncAllMixerGains();
+    });
+    const fltEl = $(`d-flt-${i}`);
+    fltEl.addEventListener("input", (e) => {
+      d.flt = parseFloat(e.target.value);
+      sendMixer(`flt${i}`, d.flt);
+      updateDeckCardUI(i);
+    });
+    fltEl.addEventListener("dblclick", () => {
+      d.flt = 0;
+      sendMixer(`flt${i}`, 0);
+      updateDeckCardUI(i);
+    });
+    $(`d-dub-${i}`).addEventListener("input", (e) => {
+      d.dub = parseFloat(e.target.value);
+      $(`d-odub-${i}`).textContent = d.dub.toFixed(2);
+      sendMixer(`dub${i}`, d.dub);
+    });
+    $(`d-spr-${i}`).addEventListener("input", (e) => {
+      d.spread = parseFloat(e.target.value);
+      $(`d-ospr-${i}`).textContent = d.spread.toFixed(2);
+      if (d.playing && d.nodeId !== null && sc) {
+        sc.send("/n_set", d.nodeId, "spread", d.spread);
+      }
+    });
+    $(`d-rand-${i}`).addEventListener("click", async () => {
+      const pool = filteredCatalog.length ? filteredCatalog : catalog;
+      if (!pool.length) return;
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      await loadSketchIntoDeck(i, pick.id, true);
+    });
+    $(`d-code-${i}`).addEventListener("click", async () => {
+      editorDeckIdx = i;
+      await loadEditorForDeck(i);
+      editorEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    updateDeckCardUI(i);
+  }
+}
+
+// =========================================================================
+// Catalog Browser (415 verified sketches)
+// =========================================================================
+function renderYearPills() {
+  const years = [...new Set(catalog.map((e) => e.year))].sort();
+  const items = [
+    { key: "all", label: `vše (${catalog.length})` },
+    { key: "featured", label: "★" },
+    ...years.map((y) => ({ key: y, label: y }))
+  ];
+  const box = $("year-pills");
+  box.innerHTML = "";
+  for (const it of items) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = it.label;
+    if (activeYear === it.key) b.className = "active";
+    b.addEventListener("click", () => {
+      activeYear = it.key;
+      renderYearPills();
+      renderCatalog();
+    });
+    box.appendChild(b);
+  }
+}
+
+function renderCatalog() {
+  const q = searchQuery.trim().toLowerCase();
+  filteredCatalog = catalog.filter((e) => {
+    if (activeYear === "featured" && !e.featured) return false;
+    if (activeYear !== "all" && activeYear !== "featured" && e.year !== activeYear) return false;
+    if (!q) return true;
+    const hay = `${e.id} ${e.label || ""} ${e.proxy} ${e.file} ${e.date} ${(e.ugens || []).join(" ")}`.toLowerCase();
+    return q.split(/\s+/).every((t) => hay.includes(t));
+  });
+
+  $("catalog-count").textContent = `Katalog ~/src/sc/kof/ (${filteredCatalog.length}/${catalog.length} skic)`;
+  const list = $("cat-list");
+  list.innerHTML = "";
+  if (!filteredCatalog.length) {
+    list.innerHTML = `<li class="cat-row"><span class="sub">Žádná skica neodpovídá filtru.</span></li>`;
+    return;
+  }
+
+  const frag = document.createDocumentFragment();
+  for (const e of filteredCatalog) {
+    const li = document.createElement("li");
+    li.className = "cat-row";
+    const info = document.createElement("span");
+    info.className = "cat-info";
+    const strong = document.createElement("strong");
+    strong.textContent = e.label || e.id;
+    const meta = document.createElement("span");
+    meta.className = "cat-ugens";
+    meta.textContent = `${e.date} · ${(e.bytes / 1024).toFixed(1)} KB · ${(e.ugens || []).slice(0, 3).join("/")}`;
+    info.append(strong, meta);
+
+    const btns = document.createElement("span");
+    btns.className = "cat-btns";
+    for (let i = 0; i < 4; i++) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "kbtn mini";
+      b.textContent = DECK_LETTERS[i];
+      b.title = `Načíst ${e.id} do Decku ${DECK_LETTERS[i]}`;
+      b.addEventListener("click", () => loadSketchIntoDeck(i, e.id, true));
+      btns.appendChild(b);
+    }
+    li.append(info, btns);
+    frag.appendChild(li);
+  }
+  list.appendChild(frag);
+}
+
+$("cat-search").addEventListener("input", (e) => {
+  searchQuery = e.target.value;
+  renderCatalog();
+});
+
+// =========================================================================
+// Live Editor & Per-Deck boxC bwrap Compiler
+// =========================================================================
+async function loadEditorForDeck(i) {
+  editorDeckIdx = i;
+  for (let k = 0; k < 4; k++) updateDeckCardUI(k);
+  document.querySelectorAll("#editor-deck-seg button").forEach((b) => {
+    b.classList.toggle("active", Number(b.dataset.ed) === i);
+  });
+  const d = decks[i];
+  const entry = catalogById.get(d.sketchId);
+  $("editor-label").textContent = `Deck ${DECK_LETTERS[i]}: ${entry ? (entry.label || entry.id) : d.sketchId}`;
+  compileBtn.textContent = `⚡ COMPILE & HOT-SWAP → DECK ${DECK_LETTERS[i]} (Ctrl+Enter)`;
+
+  if (entry) {
+    if (!codeCache.has(entry.id)) {
+      try {
+        const r = await fetch(`../sketches/${entry.file}`);
+        codeCache.set(entry.id, r.ok ? await r.text() : `// Nelze načíst ../sketches/${entry.file}`);
+      } catch {
+        codeCache.set(entry.id, `// Offline — ../sketches/${entry.file}`);
+      }
+    }
+    editorEl.value = codeCache.get(entry.id);
+  }
+}
+
+document.querySelectorAll("#editor-deck-seg button").forEach((b) => {
+  b.addEventListener("click", () => loadEditorForDeck(Number(b.dataset.ed)));
+});
+
+async function compileIntoActiveDeck() {
+  if (compiling) return;
+  const code = editorEl.value;
+  if (!code.trim()) return;
+  const target = editorDeckIdx;
+  compiling = true;
+  compileBtn.disabled = true;
+  compileBtn.textContent = `⏳ kompiluji → DECK ${DECK_LETTERS[target]}…`;
+  setCompileStatus("", `Posílám .scd do izolovaného bwrap sandboxu na boxC pro Deck ${DECK_LETTERS[target]}…`);
+  try {
+    const resp = await fetch("../api/compile", {
+      method: "POST",
+      headers: { "Content-Type": "text/plain; charset=utf-8" },
+      body: code
+    });
+    if (!resp.ok) {
+      let msg = `HTTP ${resp.status}`;
+      try { const j = await resp.json(); if (j?.error) msg = j.error; } catch {}
+      setCompileStatus("err", msg);
+      log(`← compile ERR: ${msg.split("\n")[0]}`);
+      return;
+    }
+    const defName = resp.headers.get("X-SynthDef-Name") || `kof_dj_${DECK_LETTERS[target]}`;
+    const ms = resp.headers.get("X-Compile-Ms") || "?";
+    const cacheTag = resp.headers.get("X-Cache") || "MISS";
+    const bytes = new Uint8Array(await resp.arrayBuffer());
+    setCompileStatus("ok", `OK · ${defName} (${bytes.byteLength} B · ${ms} ms · ${cacheTag}) → hot-swap do DECK ${DECK_LETTERS[target]}`);
+    await startDeck(target, bytes, defName);
+  } catch (err) {
+    setCompileStatus("err", "Síťová chyba: " + (err?.message || err));
+  } finally {
+    compiling = false;
+    compileBtn.disabled = false;
+    compileBtn.textContent = `⚡ COMPILE & HOT-SWAP → DECK ${DECK_LETTERS[editorDeckIdx]} (Ctrl+Enter)`;
+  }
+}
+
+compileBtn.addEventListener("click", compileIntoActiveDeck);
+editorEl.addEventListener("keydown", (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+    e.preventDefault();
+    compileIntoActiveDeck();
+  }
+});
+$("btn-tpl").addEventListener("click", () => {
+  editorEl.value = `// Live DJ overlay vrstva pro Deck ${DECK_LETTERS[editorDeckIdx]} (Ctrl+Enter)\n{\n  var trig = Impulse.kr(tempo * [1, 2, 3, 4]);\n  var env = Decay2.kr(trig, 0.005, [0.4, 0.2, 0.12, 0.08] / tempo);\n  var f = [50, 100, 150, 225] * Duty.kr(4 / tempo, 0, Dseq([1, 1.5, 1.333, 2], inf));\n  var sig = SinOsc.ar(f, SinOsc.ar(f * 0.5) * env * 2pi) * env;\n  Splay.ar(sig, spread, amp);\n}\n`;
+});
+$("btn-reset-code").addEventListener("click", () => loadEditorForDeck(editorDeckIdx));
+
+// =========================================================================
+// Master Transport, Clock, FX Chain & Recording Controls
+// =========================================================================
+$("btn-play-all").addEventListener("click", async () => {
+  try {
+    const anyPlaying = decks.some((d) => d.playing);
+    if (!anyPlaying) {
+      await startDeck(0);
+      await startDeck(1);
+    } else {
+      for (let i = 0; i < 4; i++) {
+        if (!decks[i].playing) await startDeck(i);
+      }
+    }
+  } catch (err) {
+    log("ERR: " + (err?.message || err));
+  }
+});
+
+$("btn-panic").addEventListener("click", () => {
+  for (let i = 0; i < 4; i++) stopDeck(i);
+});
+
+$("btn-rand-all").addEventListener("click", async () => {
+  const pool = filteredCatalog.length >= 4 ? filteredCatalog : catalog;
+  if (!pool.length) return;
+  for (let i = 0; i < 4; i++) {
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    await loadSketchIntoDeck(i, pick.id, true);
+  }
+  log("🎲 Vylosovány 4 nové skici do A/B/C/D");
+});
+
+$("m-bpm").addEventListener("input", (e) => {
+  master.bpm = parseInt(e.target.value, 10);
+  $("o-bpm").textContent = master.bpm;
+  syncMasterTempo();
+});
+
+document.querySelectorAll(".bpm-preset").forEach((b) => {
+  b.addEventListener("click", () => {
+    master.bpm = Number(b.dataset.bpm);
+    $("m-bpm").value = master.bpm;
+    $("o-bpm").textContent = master.bpm;
+    syncMasterTempo();
+  });
+});
+
+function handleTapTempo() {
+  const now = performance.now();
+  if (tapTimes.length && now - tapTimes[tapTimes.length - 1] > 2200) tapTimes = [];
+  tapTimes.push(now);
+  if (tapTimes.length > 6) tapTimes.shift();
+  if (tapTimes.length >= 2) {
+    let sum = 0;
+    for (let i = 1; i < tapTimes.length; i++) sum += tapTimes[i] - tapTimes[i - 1];
+    const avgMs = sum / (tapTimes.length - 1);
+    const bpm = Math.max(45, Math.min(210, Math.round(60000 / avgMs)));
+    master.bpm = bpm;
+    $("m-bpm").value = bpm;
+    $("o-bpm").textContent = bpm;
+    syncMasterTempo();
+  }
+}
+$("btn-tap").addEventListener("click", handleTapTempo);
+
+$("m-gain").addEventListener("input", (e) => {
+  master.gain = parseFloat(e.target.value);
+  $("o-mgain").textContent = master.gain.toFixed(2);
+  sendMixer("masterGain", master.gain);
+});
+
+$("m-decay").addEventListener("input", (e) => {
+  decay = parseFloat(e.target.value);
+  $("o-mdecay").textContent = decay.toFixed(2);
+});
+
+function setXfade(v) {
+  master.xfade = Math.max(-1, Math.min(1, v));
+  $("xfade").value = master.xfade;
+  sendMixer("xfade", master.xfade);
+}
+$("xfade").addEventListener("input", (e) => setXfade(parseFloat(e.target.value)));
+$("xf-left").addEventListener("click", () => setXfade(-1));
+$("xf-mid").addEventListener("click", () => setXfade(0));
+$("xf-right").addEventListener("click", () => setXfade(1));
+
+// Master FX Chain bindings
+function bindMasterFx(id, outId, key, oscParam) {
+  const el = $(id);
+  el.addEventListener("input", () => {
+    master[key] = parseFloat(el.value);
+    $(outId).textContent = master[key].toFixed(2);
+    sendMixer(oscParam, master[key]);
+  });
+}
+bindMasterFx("fx-comp",  "o-comp",  "compAmt",    "compAmt");
+bindMasterFx("fx-thr",   "o-thr",   "compThresh", "compThresh");
+bindMasterFx("fx-drive", "o-drive", "mDrive",     "mDrive");
+bindMasterFx("fx-mflt",  "o-mflt",  "mFlt",       "mFlt");
+bindMasterFx("fx-rev",   "o-rev",   "revMix",     "revMix");
+bindMasterFx("fx-room",  "o-room",  "revRoom",    "revRoom");
+bindMasterFx("fx-dubfb", "o-dubfb", "dubFb",      "dubFb");
+
+$("fx-mflt").addEventListener("dblclick", () => {
+  master.mFlt = 0;
+  $("fx-mflt").value = 0;
+  $("o-mflt").textContent = "0.00";
+  sendMixer("mFlt", 0);
+});
+
+document.querySelectorAll("#dub-div-seg button").forEach((b) => {
+  b.addEventListener("click", () => {
+    master.dubDiv = Number(b.dataset.div);
+    document.querySelectorAll("#dub-div-seg button").forEach((x) => x.classList.toggle("active", x === b));
+    syncMasterTempo();
+  });
+});
+
+$("btn-fx-reset").addEventListener("click", () => {
+  Object.assign(master, { compAmt: 0.55, compThresh: 0.35, mDrive: 1.20, mFlt: 0.0, revMix: 0.14, revRoom: 0.62, dubFb: 0.45 });
+  applyMasterUI();
+  sendMixer(
+    "compAmt", master.compAmt, "compThresh", master.compThresh,
+    "mDrive", master.mDrive, "mFlt", master.mFlt,
+    "revMix", master.revMix, "revRoom", master.revRoom, "dubFb", master.dubFb
+  );
+  log("master FX chain reset");
+});
+
+function applyMasterUI() {
+  $("m-bpm").value = master.bpm; $("o-bpm").textContent = master.bpm;
+  $("m-gain").value = master.gain; $("o-mgain").textContent = master.gain.toFixed(2);
+  $("xfade").value = master.xfade;
+  $("fx-comp").value = master.compAmt; $("o-comp").textContent = master.compAmt.toFixed(2);
+  $("fx-thr").value = master.compThresh; $("o-thr").textContent = master.compThresh.toFixed(2);
+  $("fx-drive").value = master.mDrive; $("o-drive").textContent = master.mDrive.toFixed(2);
+  $("fx-mflt").value = master.mFlt; $("o-mflt").textContent = master.mFlt.toFixed(2);
+  $("fx-rev").value = master.revMix; $("o-rev").textContent = master.revMix.toFixed(2);
+  $("fx-room").value = master.revRoom; $("o-room").textContent = master.revRoom.toFixed(2);
+  $("fx-dubfb").value = master.dubFb; $("o-dubfb").textContent = master.dubFb.toFixed(2);
+  document.querySelectorAll("#dub-div-seg button").forEach((x) => x.classList.toggle("active", Number(x.dataset.div) === master.dubDiv));
+  syncMasterTempo();
+}
+
+// Live Recording (MediaRecorder from WebAudio master stream)
+$("btn-rec").addEventListener("click", async () => {
+  const btn = $("btn-rec");
+  if (mediaRec && mediaRec.state === "recording") {
+    mediaRec.stop();
+    clearInterval(recTimer);
+    btn.classList.remove("warn", "active");
+    btn.textContent = "● REC";
+    return;
+  }
+  try {
+    await ensureBoot();
+    recChunks = [];
+    const mime = MediaRecorder.isTypeSupported("audio/webm;codecs=opus") ? "audio/webm;codecs=opus" : "audio/webm";
+    mediaRec = new MediaRecorder(recDest.stream, { mimeType: mime, audioBitsPerSecond: 192000 });
+    mediaRec.ondataavailable = (ev) => { if (ev.data.size > 0) recChunks.push(ev.data); };
+    mediaRec.onstop = () => {
+      const blob = new Blob(recChunks, { type: mime });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      const stamp = new Date().toISOString().replace(/[:T]/g, "-").slice(0, 16);
+      a.download = `kof-dj-set-${stamp}.webm`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      log(`REC uloženo: ${a.download} (${(blob.size / 1024).toFixed(0)} KB)`);
+    };
+    mediaRec.start(250);
+    recStart = Date.now();
+    btn.classList.add("warn", "active");
+    btn.textContent = "■ REC 00:00";
+    recTimer = setInterval(() => {
+      const sec = Math.floor((Date.now() - recStart) / 1000);
+      const mm = String(Math.floor(sec / 60)).padStart(2, "0");
+      const ss = String(sec % 60).padStart(2, "0");
+      btn.textContent = `■ REC ${mm}:${ss}`;
+    }, 500);
+    log("● REC spuštěno (WebM/Opus 192 kbps z master výstupu)");
+  } catch (err) {
+    log("ERR REC: " + (err?.message || err));
+  }
+});
+
+// Share entire 4-deck set via #set=<base64url(json)>
+function encodeSetHash(obj) {
+  const bytes = new TextEncoder().encode(JSON.stringify(obj));
+  let bin = "";
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function decodeSetHash(str) {
+  const pad = str.length % 4 ? "=".repeat(4 - (str.length % 4)) : "";
+  const bin = atob(str.replace(/-/g, "+").replace(/_/g, "/") + pad);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+
+$("btn-share-set").addEventListener("click", async () => {
+  const payload = {
+    m: master,
+    d: decks.map((d) => ({ s: d.sketchId, g: d.gain, f: d.flt, u: d.dub, p: d.spread, x: d.xf, r: d.mult }))
+  };
+  const hash = "#set=" + encodeSetHash(payload);
+  history.replaceState(null, "", hash);
+  try {
+    await navigator.clipboard.writeText(location.href);
+    setCompileStatus("ok", `Odkaz na 4-deck set zkopírován do schránky (${decks.map((d) => d.sketchId).join(" + ")} @ ${master.bpm} BPM).`);
+  } catch {
+    setCompileStatus("ok", "URL setu aktualizována v adresním řádku.");
+  }
+  log("share: #set= URL vytvořena");
+});
+
+// Keyboard performance shortcuts
+window.addEventListener("keydown", (e) => {
+  if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (k >= "1" && k <= "4") {
+    const i = Number(k) - 1;
+    if (decks[i].playing) stopDeck(i);
+    else startDeck(i).catch((err) => log("ERR: " + err.message));
+  } else if ("qwer".includes(k)) {
+    const i = "qwer".indexOf(k);
+    decks[i].mute = !decks[i].mute;
+    syncAllMixerGains();
+    updateDeckCardUI(i);
+  } else if (k === "t") {
+    handleTapTempo();
+  } else if (e.key === "Escape") {
+    for (let i = 0; i < 4; i++) stopDeck(i);
+  }
+});
+
+// Scope controls
+$("view-xy").addEventListener("click", () => { scopeMode = "xy"; $("view-xy").classList.add("active"); $("view-both").classList.remove("active"); });
+$("view-both").addEventListener("click", () => { scopeMode = "both"; $("view-both").classList.add("active"); $("view-xy").classList.remove("active"); });
+$("col-bw").addEventListener("click", () => { phosphor = [245, 245, 245]; $("col-bw").classList.add("active"); $("col-amber").classList.remove("active"); });
+$("col-amber").addEventListener("click", () => { phosphor = [255, 204, 0]; $("col-amber").classList.add("active"); $("col-bw").classList.remove("active"); });
+
+// =========================================================================
+// STRICT 50.00 Hz (20.0 ms PAL) Master XYScope + Per-Deck Live VU Meters
+// =========================================================================
+const REFRESH_HZ = 50;
+const FRAME_MS = 1000 / REFRESH_HZ;
+const canvas = $("xyscope");
+const ctx2d = canvas.getContext("2d");
+const W = canvas.width, H = canvas.height;
+const CX = W * 0.5, CY = H * 0.5, R = W * 0.43;
+let lastTs = 0, accum = 0, winStart = 0, winFrames = 0, idlePhase = 0, tickCount = 0;
+
+function updateDeckVUs() {
+  if (!booted || !sc) return;
+  let peaks = null;
+  try {
+    const raw = sc.getRawTree();
+    if (raw && Array.isArray(raw.nodes)) {
+      peaks = new Map();
+      for (const n of raw.nodes) {
+        if (typeof n.id === "number" && typeof n.outPeak === "number") {
+          peaks.set(n.id, n.outPeak);
+        }
+      }
+    }
+  } catch {}
+  for (let i = 0; i < 4; i++) {
+    const d = decks[i];
+    const target = (d.playing && d.nodeId !== null && peaks && peaks.has(d.nodeId))
+      ? Math.min(1, peaks.get(d.nodeId) * 1.4)
+      : (d.playing ? 0.35 : 0);
+    d.vu = target > d.vu ? target : d.vu * 0.84;
+    const bar = $(`d-vu-${i}`);
+    if (bar) bar.style.width = `${Math.round(d.vu * 100)}%`;
+  }
+}
+
+function drawScopeFrame() {
+  ctx2d.fillStyle = `rgba(5, 6, 5, ${decay})`;
+  ctx2d.fillRect(0, 0, W, H);
+  ctx2d.strokeStyle = "rgba(130, 145, 125, 0.14)";
+  ctx2d.lineWidth = 1;
+  ctx2d.beginPath();
+  ctx2d.moveTo(0, CY); ctx2d.lineTo(W, CY);
+  ctx2d.moveTo(CX, 0); ctx2d.lineTo(CX, H);
+  ctx2d.arc(CX, CY, R, 0, Math.PI * 2);
+  ctx2d.stroke();
+
+  const [cr, cg, cb] = phosphor;
+  const anyPlaying = decks.some((d) => d.playing);
+  if (anL && anR && anyPlaying) {
+    anL.getFloatTimeDomainData(bufL);
+    anR.getFloatTimeDomainData(bufR);
+    let peakL = 0, peakR = 0;
+    let px = CX + bufL[0] * R, py = CY - bufR[0] * R;
+    ctx2d.lineCap = "round";
+    for (let i = 1; i < N; i += 2) {
+      const l = bufL[i], r = bufR[i];
+      if (Math.abs(l) > peakL) peakL = Math.abs(l);
+      if (Math.abs(r) > peakR) peakR = Math.abs(r);
+      const x = CX + l * R, y = CY - r * R;
+      const spd = Math.hypot(x - px, y - py);
+      const alpha = Math.min(0.95, 0.16 + 2.3 / (1 + spd * 0.22));
+      ctx2d.strokeStyle = `rgba(${cr},${cg},${cb},${alpha.toFixed(3)})`;
+      ctx2d.lineWidth = spd < 6 ? 1.5 : 1.0;
+      ctx2d.beginPath();
+      ctx2d.moveTo(px, py); ctx2d.lineTo(x, y);
+      ctx2d.stroke();
+      px = x; py = y;
+    }
+    if (scopeMode === "both") {
+      ctx2d.lineWidth = 1.0;
+      ctx2d.strokeStyle = `rgba(${cr},${cg},${cb},0.65)`;
+      ctx2d.beginPath();
+      for (let i = 0; i < N; i += 4) {
+        const x = (i / N) * W, y = H * 0.12 - bufL[i] * 34;
+        i === 0 ? ctx2d.moveTo(x, y) : ctx2d.lineTo(x, y);
+      }
+      ctx2d.stroke();
+      ctx2d.strokeStyle = `rgba(${cr},${cg},${cb},0.45)`;
+      ctx2d.beginPath();
+      for (let i = 0; i < N; i += 4) {
+        const x = (i / N) * W, y = H * 0.88 - bufR[i] * 34;
+        i === 0 ? ctx2d.moveTo(x, y) : ctx2d.lineTo(x, y);
+      }
+      ctx2d.stroke();
+    }
+    if (++tickCount % 5 === 0) {
+      const db = (v) => (v > 1e-5 ? (20 * Math.log10(v)).toFixed(0) : "-∞");
+      meterEl.textContent = `L:${db(peakL)} R:${db(peakR)} dB`;
+    }
+  } else {
+    idlePhase += (Math.PI * 2) / (REFRESH_HZ * 5);
+    ctx2d.strokeStyle = `rgba(${cr},${cg},${cb},0.30)`;
+    ctx2d.lineWidth = 1.2;
+    ctx2d.beginPath();
+    for (let i = 0; i <= 140; i++) {
+      const a = (i / 140) * Math.PI * 2;
+      const x = CX + Math.sin(a * 3 + idlePhase) * (R * 0.28);
+      const y = CY + Math.sin(a * 2) * (R * 0.28);
+      i === 0 ? ctx2d.moveTo(x, y) : ctx2d.lineTo(x, y);
+    }
+    ctx2d.stroke();
+  }
+  updateDeckVUs();
+}
+
+function tick50Hz(ts) {
+  requestAnimationFrame(tick50Hz);
+  if (!lastTs) { lastTs = ts; winStart = ts; return; }
+  const dt = Math.min(100, ts - lastTs);
+  lastTs = ts;
+  accum += dt;
+  if (accum < FRAME_MS) return;
+  accum %= FRAME_MS;
+  drawScopeFrame();
+  winFrames++;
+  if (ts - winStart >= 1000) {
+    const actual = (winFrames * 1000) / (ts - winStart);
+    hzPill.textContent = `${actual.toFixed(1)} Hz / 50.0 Hz PAL`;
+    winFrames = 0;
+    winStart = ts;
+  }
+}
+
+async function init() {
+  try {
+    const r = await fetch("../catalog.json");
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const data = await r.json();
+    catalog = Array.isArray(data.entries) && data.entries.length ? data.entries : FALLBACK_CATALOG;
+  } catch {
+    catalog = FALLBACK_CATALOG;
+  }
+  catalogById = new Map(catalog.map((e) => [e.id, e]));
+
+  // Restore #set=... from URL if present
+  const mSet = location.hash.match(/#set=([A-Za-z0-9_-]+)/);
+  if (mSet) {
+    try {
+      const parsed = decodeSetHash(mSet[1]);
+      if (parsed.m) Object.assign(master, parsed.m);
+      if (Array.isArray(parsed.d)) {
+        parsed.d.slice(0, 4).forEach((item, i) => {
+          if (item.s && catalogById.has(item.s)) decks[i].sketchId = item.s;
+          if (typeof item.g === "number") decks[i].gain = item.g;
+          if (typeof item.f === "number") decks[i].flt = item.f;
+          if (typeof item.u === "number") decks[i].dub = item.u;
+          if (typeof item.p === "number") decks[i].spread = item.p;
+          if (typeof item.x === "number") decks[i].xf = item.x;
+          if (typeof item.r === "number") decks[i].mult = item.r;
+        });
+      }
+      log("url: načten uložený 4-deck set z #set=");
+    } catch {}
+  }
+
+  buildDecksUI();
+  applyMasterUI();
+  renderYearPills();
+  renderCatalog();
+  await loadEditorForDeck(0);
+  updateGlobalStatePill();
+}
+
+init();
+requestAnimationFrame(tick50Hz);
+</script>
+</body>
+</html>

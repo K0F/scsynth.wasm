@@ -1,7 +1,8 @@
 # scsynth.wasm — Core Text-Based Sound Synthesis in the Browser
 
 > Creative Commons Attribution-ShareAlike 4.0 International (**CC BY-SA 4.0**)  
-> Live demo: **https://kryštof.pešek.com/sc/**
+> Live single-deck archive: **https://kryštof.pešek.com/sc/**  
+> Live 4-deck DJ overlay mixer: **https://kryštof.pešek.com/sc/dj/**
 
 A minimal, zero-bloat, offline-first architecture for publishing **SuperCollider** sketches directly on the web without rendering audio files (no MP3, no FLAC, no WAV). Instead of streaming megabytes of pre-baked PCM waveforms, the server ships **pure text (`.scd`) and tiny compiled synthesis graphs (`.scsyndef`, 3–24 KB)**, while the browser computes real-time DSP inside an `AudioWorklet` running **`scsynth` in WebAssembly** — visualized on a strict **50.00 Hz (20.0 ms PAL)** phosphor **XYScope**.
 
@@ -76,6 +77,15 @@ SC_WORKERS=6 python3 ./bin/build-catalog.py
 ./bin/compile-boxc.sh
 ./bin/compile-boxc.sh --remote boxC
 ```
+
+---
+
+## 4-Deck Live Overlay DJ Mixer (`/sc/dj/`)
+
+- **Native SuperCollider DSP Mixer (`kof_dj_mixer.scsyndef`, 11.6 KB):** runs inside `scsynth.wasm` in `MIX_GROUP` after all four live deck synths (`SRC_GROUP` on private stereo buses `10`, `12`, `14`, `16`).
+- **Per-Deck Strip (A, B, C, D):** click-free `Lag.kr` level fader, `MUTE`/`SOLO`, live zero-copy VU meter (via SuperSonic `getRawTree().outPeak`), Pioneer/Xone-style bipolar `RLPF`/`RHPF` DJ filter, `X / THRU / Y` crossfader assignment, BPM sync ratio (`÷4`..`×4`), dub delay send, and per-deck live `.scd` hot-swap via `boxC`'s `bwrap` compiler without stopping the other three decks.
+- **Shared Master FX Chain & Glue Compressor:** BPM-synced dotted-eighth stereo Dub Echo (`CombL` + `LPF`/`HPF`) → `FreeVerb2` → Master Bipolar DJ Filter → normalized Tape Drive → `Compander` Glue Bus Compressor with automatic makeup → brickwall `Limiter`.
+- **Performance Tools:** Master BPM + Tap Tempo (`T`), keyboard triggers (`1–4` play, `Q/W/E/R` mute, `Esc` panic stop), direct browser recording (`● REC` → `.webm`/Opus), and full 4-deck `#set=` URL sharing.
 
 ---
 
