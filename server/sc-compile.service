@@ -1,0 +1,25 @@
+[Unit]
+Description=Bubblewrap-sandboxed headless sclang -> .scsyndef compiler for scsynth.wasm
+After=network.target
+
+[Service]
+Type=simple
+User=sc-compile
+Group=www-data
+RuntimeDirectory=sc-compile
+RuntimeDirectoryMode=0750
+ExecStart=/usr/bin/python3 /usr/local/bin/sc-compile-server.py
+Environment=SC_COMPILE_SOCKET=/run/sc-compile/compile.sock
+Environment=SC_COMPILE_BWRAP=1
+Restart=on-failure
+RestartSec=2
+
+# Daemon-level isolation (per-compile FS/net/PID isolation enforced by bwrap --unshare-all)
+PrivateNetwork=yes
+ProtectHome=yes
+ProtectSystem=full
+MemoryMax=1G
+TasksMax=256
+
+[Install]
+WantedBy=multi-user.target

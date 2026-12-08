@@ -270,6 +270,25 @@
     padding: 7px 10px;
   }
   .compile-hint code { background: var(--code-bg); padding: 1px 4px; color: var(--strong); }
+  #compile-status {
+    margin-top: 8px;
+    font-size: 11.5px;
+    white-space: pre-wrap;
+    display: none;
+    padding: 7px 10px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-alt);
+  }
+  #compile-status.err { display: block; color: var(--warn); border-color: var(--warn); background: #fff6f5; }
+  #compile-status.ok  { display: block; color: #1f5c34; border-color: #1f5c34; background: #f3fbf5; }
+  button.kbtn.compile-btn {
+    background: var(--strong);
+    color: #ffffff;
+    border-color: var(--strong);
+    font-weight: 700;
+  }
+  button.kbtn.compile-btn:hover { background: #ffffff; color: var(--strong); }
+  button.kbtn.compile-btn:disabled { opacity: 0.45; cursor: wait; }
 
   footer.meta-bar {
     margin-top: 22px;
@@ -380,7 +399,7 @@
     </div>
   </div>
 
-  <!-- EDITOVATELNÝ .SCD ARCHIV -->
+  <!-- EDITOVATELNÝ .SCD ARCHIV + LIVE BOXC BWRAP KOMPILÁTOR -->
   <section class="editor-section">
     <div class="editor-toolbar">
       <div>
@@ -389,14 +408,17 @@
         · <a id="def-raw-link" href="synthdefs/kof_symbol.scsyndef">kof_symbol.scsyndef</a>
       </div>
       <div class="tool-group">
+        <button class="kbtn mini compile-btn" id="btn-compile" type="button" title="Přeložit v bwrap sandboxu na boxC a hot-reloadnout do scsynth.wasm (Ctrl+Enter)">⚡ COMPILE &amp; RELOAD (Ctrl+Enter)</button>
+        <button class="kbtn mini" id="btn-template" type="button">šablona</button>
         <button class="kbtn mini" id="btn-copy" type="button">kopírovat</button>
         <button class="kbtn mini" id="btn-download" type="button">stáhnout .scd</button>
         <button class="kbtn mini" id="btn-reset" type="button">obnovit originál</button>
       </div>
     </div>
     <textarea id="scd-editor" spellcheck="false" aria-label="Editovatelný SuperCollider kód"></textarea>
+    <div id="compile-status" role="status"></div>
     <div class="compile-hint">
-      <strong>Textová syntéza bez MP3:</strong> úpravu si stáhni jako <code>.scd</code>, přelož lokálně nebo na <code>boxC</code> přes <code>./bin/compile-boxc.sh</code> (headless <code>sclang</code> → binární <code>.scsyndef</code>, ~3–24 KB) a nahraj zpět tlačítkem <code>+ nahrát .scsyndef</code> přímo do běžícího <code>scsynth.wasm</code>.
+      <strong>Live kompilace na <code>boxC</code> (<code>bwrap --unshare-all</code> sandbox):</strong> uprav kód výše (nebo napiš čistou funkci <code>{ SinOsc.ar([50, 50.2] * tempo) * 0.25 }</code> či <code>SynthDef(...)</code>) a stiskni <strong>Ctrl+Enter</strong> nebo <strong>COMPILE &amp; RELOAD</strong>. Izolovaný headless <code>sclang</code> na <code>boxC</code> bez sítě a bez <code>/home</code> přeloží <code>.scsyndef</code> a okamžitě ho pošle přes <code>/d_recv</code> do běžícího <code>scsynth.wasm</code>.
     </div>
   </section>
 
@@ -623,6 +645,73 @@ $("osc-form").addEventListener("submit", async (e) => {
   } catch (err) {
     log("ERR OSC: " + (err?.message || err));
   }
+});
+
+// Live sandboxed compile on boxC (/sc/api/compile -> bwrap sclang -> /d_recv hot-reload)
+const compileBtn = $("btn-compile");
+const compileStatus = $("compile-status");
+let compiling = false;
+
+function setCompileStatus(cls, text) {
+  compileStatus.className = cls || "";
+  compileStatus.textContent = text || "";
+  compileStatus.style.display = text ? "block" : "none";
+}
+
+async function compileAndReload() {
+  if (compiling) return;
+  const code = editorEl.value;
+  if (!code.trim()) return;
+  compiling = true;
+  compileBtn.disabled = true;
+  compileBtn.textContent = "⏳ kompiluji na boxC (bwrap)…";
+  setCompileStatus("", "Posílám .scd do izolovaného bwrap sclang sandboxu na boxC…");
+  log("→ POST ./api/compile (bwrap sclang na boxC)");
+  try {
+    const resp = await fetch("./api/compile", {
+      method: "POST",
+      headers: { "Content-Type": "text/plain; charset=utf-8" },
+      body: code
+    });
+    if (!resp.ok) {
+      let msg = `HTTP ${resp.status}`;
+      try {
+        const j = await resp.json();
+        if (j && j.error) msg = j.error;
+      } catch {}
+      setCompileStatus("err", msg);
+      log("← compile ERR: " + msg.split("\n")[0]);
+      return;
+    }
+    const defName = resp.headers.get("X-SynthDef-Name") || "kof_live";
+    const ms = resp.headers.get("X-Compile-Ms") || "?";
+    const cacheTag = resp.headers.get("X-Cache") || "MISS";
+    const sandbox = resp.headers.get("X-Sandbox") || "bwrap";
+    const bytes = new Uint8Array(await resp.arrayBuffer());
+    setCompileStatus("ok", `OK · ${defName}.scsyndef (${bytes.byteLength} B · ${ms} ms · ${sandbox} · cache ${cacheTag}) → hot-reload do scsynth.wasm`);
+    log(`← boxC OK: ${defName} (${bytes.byteLength} B, ${ms} ms, ${cacheTag})`);
+    await startSketch(defName, bytes);
+  } catch (err) {
+    const msg = err?.message || String(err);
+    setCompileStatus("err", "Síťová chyba při kompilaci: " + msg);
+    log("← compile NET ERR: " + msg);
+  } finally {
+    compiling = false;
+    compileBtn.disabled = false;
+    compileBtn.textContent = "⚡ COMPILE & RELOAD (Ctrl+Enter)";
+  }
+}
+
+compileBtn.addEventListener("click", compileAndReload);
+editorEl.addEventListener("keydown", (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+    e.preventDefault();
+    compileAndReload();
+  }
+});
+$("btn-template").addEventListener("click", () => {
+  editorEl.value = `// Čistá live šablona (stiskni Ctrl+Enter pro kompilaci v bwrap na boxC)\n{\n  var f = [50, 50.25, 100, 150.1] * tempo;\n  var mod = SinOsc.ar(f * 0.5, 0, LFNoise2.kr(tempo / 4 ! 4).range(0.2, 4pi));\n  var sig = SinOsc.ar(f, mod) * LFTri.kr(tempo / [1, 2, 3, 4]).range(0.1, 1);\n  Splay.ar(sig, spread, amp);\n}\n`;
+  setCompileStatus("", "Vložena čistá live šablona — stiskni Ctrl+Enter pro kompilaci a spuštění.");
 });
 
 // Editor buttons

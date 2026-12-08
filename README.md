@@ -70,11 +70,30 @@ Headless `sclang` compilation uses an isolated `HOME` (bypassing interactive `st
 
 ---
 
+## Live Sandboxed Online Compilation (`boxC` + `bubblewrap`)
+
+The web editor supports direct online compilation (`Ctrl+Enter` / **COMPILE & RELOAD**) via `POST /sc/api/compile`, backed by `server/sc-compile-server.py` and `server/sc-compile.service`:
+
+- **Ephemeral empty-rootfs micro-container (`bwrap --unshare-all`):** every `sclang` run executes inside a fresh user/PID/network/mount namespace with an empty `tmpfs` `/`, read-only `/usr`, zero `/home`, zero `/etc`, zero network interfaces, `--cap-drop ALL`, `--new-session`, `--die-with-parent`, and `prlimit --fsize=1048576 --cpu=20`.
+- **Daemon isolation:** `sc-compile.service` runs as a dedicated unprivileged `sc-compile` user with `PrivateNetwork=yes`, `ProtectHome=yes`, speaking to Nginx exclusively over a UNIX domain socket (`/run/sc-compile/compile.sock`).
+- **Pre-filter + SHA-256 LRU cache + rate limiting:** OS/file/socket primitives (`unixCmd`, `File`, `Pipe`, `NetAddr`, `Server`, …) are rejected before `sclang` launches; repeated hashes return from RAM cache in milliseconds.
+- **Hot-reload:** the compiled `SCgf` `.scsyndef` binary streams straight back to the browser and reloads live via `/d_recv` + `/n_free` + `/s_new` with zero page reload.
+
+---
+
 ## Nginx Configuration (SharedArrayBuffer / AudioWorklet)
 
 For lowest-latency zero-copy OSC transport (`SharedArrayBuffer`), serve `web/` over HTTPS with cross-origin isolation headers (without them, SuperSonic automatically falls back to `postMessage` mode):
 
 ```nginx
+location = /sc/api/compile {
+    client_max_body_size 16k;
+    proxy_pass http://unix:/run/sc-compile/compile.sock:/compile;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_read_timeout 30s;
+    add_header Cross-Origin-Resource-Policy "same-origin" always;
+}
+
 location /sc/ {
     add_header Cross-Origin-Opener-Policy "same-origin" always;
     add_header Cross-Origin-Embedder-Policy "require-corp" always;
