@@ -177,19 +177,24 @@
   }
   button.kbtn.primary {
     width: 100%;
-    padding: 8px 12px;
+    padding: 12px 14px;
+    font-size: 14px;
     font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     background: var(--strong);
-    color: var(--amber);
-    border-color: var(--strong);
+    color: #ffffff;
+    border: 2px solid var(--strong);
     margin-bottom: 12px;
   }
-  button.kbtn.primary:hover { background: #262622; }
+  button.kbtn.primary:hover { background: #ffffff; color: var(--strong); }
   button.kbtn.primary.running {
-    background: var(--warn);
-    border-color: var(--warn);
-    color: #ffffff;
+    background: #ffffff;
+    color: var(--strong);
+    border: 2px solid var(--strong);
+    box-shadow: inset 6px 0 0 var(--strong);
   }
+  button.kbtn.primary.running:hover { background: var(--hover); }
   .mini { padding: 2px 7px; font-size: 11px; }
 
   .ctrl {
@@ -309,11 +314,11 @@
       <canvas id="xyscope" width="512" height="512"></canvas>
       <div class="scope-foot">
         <div class="tool-group">
-          <button class="kbtn mini active" id="view-xy" type="button">XY</button>
-          <button class="kbtn mini" id="view-both" type="button">XY+L/R</button>
-          <button class="kbtn mini active" id="col-amber" type="button">#FFCC00</button>
+          <button class="kbtn mini" id="view-xy" type="button">XY</button>
+          <button class="kbtn mini active" id="view-both" type="button">XY+L/R</button>
+          <button class="kbtn mini active" id="col-white" type="button">B/W</button>
+          <button class="kbtn mini" id="col-amber" type="button">#FFCC00</button>
           <button class="kbtn mini" id="col-green" type="button">P31</button>
-          <button class="kbtn mini" id="col-white" type="button">WHT</button>
         </div>
         <span class="meter" id="meter">L: -∞ dB · R: -∞ dB</span>
       </div>
@@ -334,7 +339,7 @@
           <li><button class="sketch-btn" data-sketch="kof_reseter50" type="button"><span><strong>kof_reseter50</strong> · Jan02 2018</span><span class="sk-meta">4.8 KB · 50Hz Phase</span></button></li>
         </ul>
 
-        <button class="kbtn primary" id="play-btn" type="button">▶ BOOT &amp; PLAY (/s_new)</button>
+        <button class="kbtn primary" id="play-btn" type="button">▶ RUN (/s_new)</button>
 
         <div class="ctrl">
           <label for="p-tempo">tempo</label>
@@ -353,8 +358,8 @@
         </div>
         <div class="ctrl" style="margin-bottom:0">
           <label for="p-decay">fosfor</label>
-          <input id="p-decay" type="range" min="0.03" max="0.45" step="0.01" value="0.14">
-          <output id="o-decay">0.14</output>
+          <input id="p-decay" type="range" min="0.06" max="0.75" step="0.01" value="0.34">
+          <output id="o-decay">0.34</output>
         </div>
       </div>
 
@@ -435,10 +440,10 @@ const N = 1024;
 const bufL = new Float32Array(N);
 const bufR = new Float32Array(N);
 
-// Scope settings
-let scopeMode = "xy";
-let phosphor = [255, 204, 0];
-let decay = 0.14;
+// Scope settings (default: XY+L/R monochrome B/W, crisp shorter phosphor)
+let scopeMode = "both";
+let phosphor = [245, 245, 245];
+let decay = 0.34;
 
 function log(msg) {
   const ts = new Date().toISOString().slice(11, 19);
@@ -530,7 +535,7 @@ async function startSketch(name, customBytes = null) {
   $("osc-input").placeholder = `/n_set ${nodeId} tempo 2.0`;
   log(`→ /s_new ${name} ${nodeId} 0 0 tempo ${tempo.toFixed(2)} amp ${amp.toFixed(2)} spread ${spread.toFixed(2)}`);
   playing = true;
-  playBtn.textContent = "■ STOP (/n_free)";
+  playBtn.textContent = "■ STOP · RUNNING (/n_free)";
   playBtn.classList.add("running");
   statePill.textContent = `playing: ${name} (#${nodeId})`;
   statePill.className = "badge-on";
@@ -543,7 +548,7 @@ function stopSketch() {
     nodeId = null;
   }
   playing = false;
-  playBtn.textContent = "▶ PLAY (/s_new)";
+  playBtn.textContent = "▶ RUN (/s_new)";
   playBtn.classList.remove("running");
   statePill.textContent = "stopped";
   statePill.className = "";
@@ -652,9 +657,9 @@ $("view-both").addEventListener("click", () => {
   $("view-xy").classList.remove("active");
 });
 const colorBtns = [
+  ["col-white", [245, 245, 245]],
   ["col-amber", [255, 204, 0]],
-  ["col-green", [102, 255, 136]],
-  ["col-white", [244, 244, 239]]
+  ["col-green", [102, 255, 136]]
 ];
 for (const [id, rgb] of colorBtns) {
   $(id).addEventListener("click", () => {
@@ -724,20 +729,20 @@ function drawScopeFrame() {
     }
 
     if (scopeMode === "both") {
-      ctx2d.lineWidth = 1;
-      ctx2d.strokeStyle = `rgba(${cr},${cg},${cb},0.48)`;
+      ctx2d.lineWidth = 1.1;
+      ctx2d.strokeStyle = `rgba(${cr},${cg},${cb},0.65)`;
       ctx2d.beginPath();
       for (let i = 0; i < N; i += 2) {
         const x = (i / N) * W;
-        const y = H * 0.12 - bufL[i] * 36;
+        const y = H * 0.12 - bufL[i] * 42;
         i === 0 ? ctx2d.moveTo(x, y) : ctx2d.lineTo(x, y);
       }
       ctx2d.stroke();
-      ctx2d.strokeStyle = `rgba(${cr},${cg},${cb},0.30)`;
+      ctx2d.strokeStyle = `rgba(${cr},${cg},${cb},0.45)`;
       ctx2d.beginPath();
       for (let i = 0; i < N; i += 2) {
         const x = (i / N) * W;
-        const y = H * 0.88 - bufR[i] * 36;
+        const y = H * 0.88 - bufR[i] * 42;
         i === 0 ? ctx2d.moveTo(x, y) : ctx2d.lineTo(x, y);
       }
       ctx2d.stroke();
