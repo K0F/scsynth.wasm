@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>scsynth.wasm — text-based sound synthesis &amp; 50 Hz XYScope</title>
+<title>scsynth.wasm — NO SAMPLES MIX · text-based sound synthesis &amp; 50 Hz XYScope</title>
 <style>
   /* Katalogová estetika (shodná s /processing/katalog/ a /friendlyfire/):
      papír #f6f6f3, inkoust #181818, 1px ostré linky, Terminus/monospace,
@@ -55,6 +55,15 @@
   }
   .sketch-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
   h1 { margin: 0; font-size: 16px; font-weight: 700; color: var(--strong); letter-spacing: -0.01em; }
+  .manifesto-tag {
+    display: inline-block;
+    padding: 1px 6px;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    background: var(--strong);
+    color: #ffffff;
+  }
   .sketch-sub { font-size: 12px; color: var(--muted); }
   .sketch-nav { margin-left: auto; font-size: 12px; color: var(--muted); display: flex; gap: 12px; flex-wrap: wrap; }
   .sketch-nav a { color: var(--muted); text-decoration: none; }
@@ -77,20 +86,25 @@
 
   .stage-grid {
     display: grid;
-    grid-template-columns: 480px minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
     align-items: start;
   }
+  .stage-grid > * { min-width: 0; max-width: 100%; }
 
   /* 50 Hz CRT XYScope */
   .scope-box {
     border: 1px solid var(--border-strong);
     background: var(--surface);
     padding: 8px;
+    min-width: 0;
+    max-width: 100%;
   }
   canvas#xyscope {
     display: block;
     width: 100%;
+    max-width: 100%;
+    height: auto;
     aspect-ratio: 1 / 1;
     background: var(--crt-bg);
     border: 1px solid #1e221c;
@@ -393,7 +407,7 @@
   }
 
   @media (max-width: 860px) {
-    .stage-grid { grid-template-columns: 1fr; }
+    .stage-grid { grid-template-columns: minmax(0, 1fr); }
   }
 </style>
 </head>
@@ -402,6 +416,7 @@
   <header class="sketch-header">
     <div class="sketch-title">
       <h1>scsynth.wasm</h1>
+      <span class="manifesto-tag">NO SAMPLES MIX</span>
       <span class="sketch-sub">core text-based sound synthesis · sclang (boxC) → WASM AudioWorklet → 50 Hz XYScope</span>
     </div>
     <nav class="sketch-nav" aria-label="Navigace">
