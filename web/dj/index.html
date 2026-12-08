@@ -428,6 +428,35 @@
     line-height: 1.4;
   }
 
+  .qr-panel {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 18px;
+  }
+  .qr-frame {
+    flex: 0 0 auto;
+    padding: 4px;
+    background: #ffffff;
+    border: 1px solid var(--strong);
+    line-height: 0;
+  }
+  .qr-frame svg { display: block; image-rendering: pixelated; }
+  .qr-info { flex: 1 1 280px; min-width: 0; }
+  .qr-url {
+    display: block;
+    margin: 6px 0 8px;
+    padding: 5px 8px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--strong);
+    word-break: break-all;
+    max-height: 54px;
+    overflow-y: auto;
+  }
+
   footer.meta-bar {
     margin-top: 18px;
     padding-top: 10px;
@@ -639,6 +668,26 @@
     <pre id="osc-log">[ready] scsynth.wasm / dj · 4 stereo overlay busy (10,12,14,16) → kof_dj_mixer → Master FX &amp; Compander</pre>
   </section>
 
+  <!-- LIVE QR SHARING PANEL -->
+  <section class="panel qr-panel" aria-label="QR sdílení setu">
+    <div class="qr-frame" id="qr-box"></div>
+    <div class="qr-info">
+      <div class="panel-head" style="margin-bottom:6px">
+        <span>QR kód pro sdílení živého setu (self-hosted SVG · 0 CDN)</span>
+        <div class="seg">
+          <button class="kbtn mini active" id="qr-mode-set" type="button">aktuální set (#set=)</button>
+          <button class="kbtn mini" id="qr-mode-base" type="button">čistý link (/sc/dj/)</button>
+        </div>
+      </div>
+      <div class="sub" id="qr-meta">Naskenuj mobilem a otevřeš přesně tento 4-deck setup (skici, BPM, fader, Master FX).</div>
+      <a class="qr-url" id="qr-url" href="./" target="_blank" rel="noopener"></a>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="kbtn mini active" id="btn-qr-copy" type="button">kopírovat odkaz</button>
+        <button class="kbtn mini" id="btn-qr-refresh" type="button">aktualizovat QR</button>
+      </div>
+    </div>
+  </section>
+
   <footer class="meta-bar">
     <div>4-Deck Mixer, UI, XYScope &amp; 415 skic: <strong>CC BY-SA 4.0</strong> (Kryštof Pešek / kof) · Audio engine: SuperSonic / SuperCollider <code>scsynth.wasm</code> (GPLv3)</div>
     <div>--τέχνη &amp; kof</div>
@@ -647,6 +696,7 @@
 
 <script type="module">
 import { SuperSonic, osc } from "../ss/supersonic.js";
+import { qrToSvg } from "../js/qr.js";
 
 const DECK_LETTERS = ["A", "B", "C", "D"];
 const DECK_BUSES = [10, 12, 14, 16];
@@ -778,6 +828,7 @@ function syncMasterTempo() {
   const dt = dubTimeSec();
   $("dub-ms").textContent = `${Math.round(dt * 1000)} ms`;
   sendMixer("dubTime", dt);
+  renderShareQR();
   for (const d of decks) {
     if (d.playing && d.nodeId !== null && sc) {
       sc.send("/n_set", d.nodeId, "tempo", deckTempoHz(d));
@@ -922,6 +973,7 @@ async function loadSketchIntoDeck(i, sketchId, autoPlayIfPlaying = true) {
   d.sketchId = sketchId;
   d.customDef = null;
   updateDeckCardUI(i);
+  renderShareQR();
   if (editorDeckIdx === i) {
     await loadEditorForDeck(i);
   }
@@ -1413,6 +1465,7 @@ function setXfade(v) {
   master.xfade = Math.max(-1, Math.min(1, v));
   $("xfade").value = master.xfade;
   sendMixer("xfade", master.xfade);
+  renderShareQR();
 }
 $("xfade").addEventListener("input", (e) => setXfade(parseFloat(e.target.value)));
 $("xf-left").addEventListener("click", () => setXfade(-1));
@@ -1534,20 +1587,88 @@ function decodeSetHash(str) {
   return JSON.parse(new TextDecoder().decode(bytes));
 }
 
-$("btn-share-set").addEventListener("click", async () => {
+function buildShareSetUrl() {
+  const r2 = (n) => Math.round(n * 100) / 100;
   const payload = {
-    m: master,
-    d: decks.map((d) => ({ s: d.sketchId, g: d.gain, f: d.flt, u: d.dub, p: d.spread, x: d.xf, r: d.mult }))
+    m: {
+      bpm: master.bpm, gain: r2(master.gain), xfade: r2(master.xfade),
+      compAmt: r2(master.compAmt), compThresh: r2(master.compThresh),
+      mDrive: r2(master.mDrive), mFlt: r2(master.mFlt),
+      revMix: r2(master.revMix), revRoom: r2(master.revRoom),
+      dubFb: r2(master.dubFb), dubDiv: master.dubDiv
+    },
+    d: decks.map((d) => ({ s: d.sketchId, g: r2(d.gain), f: r2(d.flt), u: r2(d.dub), p: r2(d.spread), x: d.xf, r: d.mult }))
   };
-  const hash = "#set=" + encodeSetHash(payload);
-  history.replaceState(null, "", hash);
+  const base = location.origin + location.pathname;
+  return base + "#set=" + encodeSetHash(payload);
+}
+
+let qrMode = "set";
+let qrDebounce = null;
+function renderShareQR(immediate = false) {
+  const doRender = () => {
+    const base = location.origin + location.pathname;
+    const url = qrMode === "set" ? buildShareSetUrl() : base;
+    const svg = qrToSvg(url, { pxSize: 152, margin: 4 });
+    const box = $("qr-box");
+    const linkEl = $("qr-url");
+    const metaEl = $("qr-meta");
+    if (svg) {
+      box.innerHTML = svg;
+      linkEl.href = url;
+      linkEl.textContent = url;
+      metaEl.textContent = qrMode === "set"
+        ? `Naskenuj pro přesný 4-deck set: ${decks.map((d) => d.sketchId).join(" + ")} @ ${master.bpm} BPM (${url.length} znaků).`
+        : `Krátký QR odkaz na /sc/dj/ — ideální na projektor / zeď (${url.length} znaků).`;
+    } else {
+      const fallbackSvg = qrToSvg(base, { pxSize: 152, margin: 4 });
+      box.innerHTML = fallbackSvg || "";
+      linkEl.href = url;
+      linkEl.textContent = url;
+      metaEl.textContent = `Set URL je příliš dlouhá pro QR (${url.length} B) — zobrazen čistý QR odkaz na /sc/dj/.`;
+    }
+  };
+  if (immediate) { clearTimeout(qrDebounce); doRender(); return; }
+  clearTimeout(qrDebounce);
+  qrDebounce = setTimeout(doRender, 180);
+}
+
+$("qr-mode-set").addEventListener("click", () => {
+  qrMode = "set";
+  $("qr-mode-set").classList.add("active");
+  $("qr-mode-base").classList.remove("active");
+  renderShareQR(true);
+});
+$("qr-mode-base").addEventListener("click", () => {
+  qrMode = "base";
+  $("qr-mode-base").classList.add("active");
+  $("qr-mode-set").classList.remove("active");
+  renderShareQR(true);
+});
+$("btn-qr-refresh").addEventListener("click", () => renderShareQR(true));
+$("btn-qr-copy").addEventListener("click", async () => {
+  const url = $("qr-url").href;
+  history.replaceState(null, "", url);
   try {
-    await navigator.clipboard.writeText(location.href);
-    setCompileStatus("ok", `Odkaz na 4-deck set zkopírován do schránky (${decks.map((d) => d.sketchId).join(" + ")} @ ${master.bpm} BPM).`);
+    await navigator.clipboard.writeText(url);
+    log("qr: odkaz zkopírován do schránky");
+  } catch {}
+});
+
+$("btn-share-set").addEventListener("click", async () => {
+  const url = buildShareSetUrl();
+  history.replaceState(null, "", url);
+  qrMode = "set";
+  $("qr-mode-set").classList.add("active");
+  $("qr-mode-base").classList.remove("active");
+  renderShareQR(true);
+  try {
+    await navigator.clipboard.writeText(url);
+    setCompileStatus("ok", `Odkaz na 4-deck set zkopírován do schránky i zapsán do QR kódu dole (${decks.map((d) => d.sketchId).join(" + ")} @ ${master.bpm} BPM).`);
   } catch {
-    setCompileStatus("ok", "URL setu aktualizována v adresním řádku.");
+    setCompileStatus("ok", "URL setu aktualizována v adresním řádku i v QR kódu dole.");
   }
-  log("share: #set= URL vytvořena");
+  log("share: #set= URL + QR aktualizovány");
 });
 
 // Keyboard performance shortcuts
@@ -1741,6 +1862,7 @@ async function init() {
   renderCatalog();
   await loadEditorForDeck(0);
   updateGlobalStatePill();
+  renderShareQR(true);
 }
 
 init();
