@@ -550,15 +550,17 @@
     <div class="panel">
       <div class="panel-head">
         <span>Master Clock &amp; Crossfader</span>
-        <span>Klávesy: 1–4 play · QWER mute · S sync · T tap · Esc stop</span>
+        <span>Klávesy: 1–4 play · QWER mute · A auto-dj · S sync · T tap · Esc stop</span>
       </div>
       <div class="transport-row">
         <button class="kbtn run-all" id="btn-play-all" type="button">▶ START LIVE SET (A+B)</button>
+        <button class="kbtn" id="btn-auto-dj" type="button" title="Nekonečný Auto-DJ: každých 15 s plynule prolnutím vymění 1/4 stop v kruhu A→B→C→D (Klávesa A)">∞ AUTO-DJ 15s [A]</button>
         <button class="kbtn amber" id="btn-sync-now" type="button" title="Okamžitě fázově sesynchronizovat všechny hrající stopy do jednoho samplu (Klávesa S)">⟳ SYNC NOW [S]</button>
         <button class="kbtn warn" id="btn-panic" type="button" title="Okamžitě zastavit všechny 4 decky (Esc)">■ STOP ALL</button>
         <button class="kbtn" id="btn-rec" type="button" title="Nahrát živý výstup z prohlížeče do .webm/opus">● REC</button>
         <button class="kbtn" id="btn-share-set" type="button" title="Zkopírovat URL celého 4-deck setu (#set=)">sdílet set</button>
       </div>
+      <div id="auto-dj-bar" class="sub" style="display:none;margin:-4px 0 8px;padding:4px 7px;background:var(--surface-alt);border:1px solid var(--border-strong);color:var(--strong)"></div>
 
       <div class="ctrl">
         <label for="m-bpm">MASTER BPM</label>
@@ -1435,7 +1437,188 @@ $("btn-sync-now").addEventListener("click", () => {
 });
 
 $("btn-panic").addEventListener("click", () => {
+  stopAutoDj();
   for (let i = 0; i < 4; i++) stopDeck(i);
+});
+
+// =========================================================================
+// AUTO-DJ MODE: 15-second round-robin fade replacing 1/4 deck in circle A→B→C→D
+// =========================================================================
+const AUTO_CYCLE_MS = 15000;
+const AUTO_FADE_OUT_MS = 5000;
+const AUTO_FADE_IN_MS = 5000;
+const autoDj = {
+  active: false,
+  deckIdx: 0,
+  cycleStart: 0,
+  swapped: false,
+  swapping: false,
+  startGain: 0.85,
+  targetGain: 0.85,
+  baseDub: 0.14,
+  recent: []
+};
+
+function pickNextAutoSketch() {
+  const pool = filteredCatalog.length >= 4 ? filteredCatalog : catalog;
+  if (!pool.length) return null;
+  const activeIds = new Set(decks.map((d) => d.sketchId));
+  const recentSet = new Set(autoDj.recent.slice(-24));
+  let cands = pool.filter((e) => !activeIds.has(e.id) && !recentSet.has(e.id));
+  if (!cands.length) cands = pool.filter((e) => !activeIds.has(e.id));
+  if (!cands.length) cands = pool;
+  const pick = cands[Math.floor(Math.random() * cands.length)];
+  autoDj.recent.push(pick.id);
+  if (autoDj.recent.length > 40) autoDj.recent.shift();
+  return pick;
+}
+
+function updateAutoDjBar(text) {
+  const bar = $("auto-dj-bar");
+  const btn = $("btn-auto-dj");
+  if (!autoDj.active) {
+    bar.style.display = "none";
+    btn.classList.remove("amber");
+    btn.textContent = "∞ AUTO-DJ 15s [A]";
+    return;
+  }
+  bar.style.display = "block";
+  bar.textContent = text;
+  btn.classList.add("amber");
+  btn.textContent = `■ AUTO-DJ ON (${DECK_LETTERS[autoDj.deckIdx]})`;
+}
+
+async function startAutoDj() {
+  if (autoDj.active) { stopAutoDj(); return; }
+  await ensureBoot();
+  setXfade(0); // center crossfader so all 4 decks breathe evenly
+  for (let i = 0; i < 4; i++) {
+    decks[i].mute = false;
+    decks[i].solo = false;
+    if (decks[i].gain < 0.55) decks[i].gain = 0.82;
+    updateDeckCardUI(i);
+  }
+  syncAllMixerGains();
+
+  // Start any non-playing decks atomically so all 4 layers enter locked in phase
+  const missing = decks.filter((d) => !d.playing).map((d) => d.idx);
+  if (missing.length === 4) {
+    await syncDecksAtomic([0, 1, 2, 3]);
+  } else if (missing.length > 0) {
+    await syncDecksAtomic(missing);
+  }
+
+  autoDj.active = true;
+  autoDj.deckIdx = 0;
+  autoDj.cycleStart = performance.now();
+  autoDj.swapped = false;
+  autoDj.swapping = false;
+  autoDj.startGain = decks[0].gain || 0.85;
+  autoDj.targetGain = 0.85;
+  autoDj.baseDub = decks[0].dub;
+  log("∞ AUTO-DJ spuštěn: 15s cyklické prolnutí 1/4 v kruhu A → B → C → D");
+  updateAutoDjBar("∞ AUTO-DJ · kruh A → B → C → D · právě prolíná DECK A…");
+}
+
+function stopAutoDj() {
+  if (!autoDj.active) return;
+  autoDj.active = false;
+  autoDj.swapping = false;
+  // Restore clean audible level on currently faded deck if caught mid-fade
+  const d = decks[autoDj.deckIdx];
+  if (d && d.gain < 0.5) {
+    d.gain = autoDj.targetGain || 0.82;
+    d.dub = autoDj.baseDub;
+    sendMixer(`dub${d.idx}`, d.dub);
+    syncAllMixerGains();
+    updateDeckCardUI(d.idx);
+  }
+  updateAutoDjBar("");
+  log("■ AUTO-DJ zastaven (ruční řízení obnoveno)");
+}
+
+function stepAutoDj(nowTs) {
+  if (!autoDj.active) return;
+  const elapsed = Math.max(0, nowTs - autoDj.cycleStart);
+  const i = autoDj.deckIdx;
+  const d = decks[i];
+  const L = DECK_LETTERS[i];
+  const nextL = DECK_LETTERS[(i + 1) % 4];
+  const remSec = Math.max(0, Math.ceil((AUTO_CYCLE_MS - elapsed) / 1000));
+
+  if (elapsed < AUTO_FADE_OUT_MS) {
+    // 0..5 s: smooth cosine fade-out + subtle dub echo tail throw
+    const u = elapsed / AUTO_FADE_OUT_MS;
+    const w = 0.5 * (1 + Math.cos(Math.PI * u)); // 1 -> 0
+    d.gain = autoDj.startGain * w;
+    const dubThrow = Math.min(0.65, autoDj.baseDub + (1 - w) * 0.22);
+    d.dub = dubThrow;
+    sendMixer(`gain${i}`, effectiveDeckGain(i), `dub${i}`, dubThrow);
+    const gEl = $(`d-gain-${i}`);
+    if (gEl) { gEl.value = d.gain; $(`d-ogain-${i}`).textContent = d.gain.toFixed(2); }
+    const dubEl = $(`d-dub-${i}`);
+    if (dubEl) { dubEl.value = d.dub; $(`d-odub-${i}`).textContent = d.dub.toFixed(2); }
+    updateAutoDjBar(`∞ AUTO-DJ · [1/4] DECK ${L} fade-out (${Math.ceil((AUTO_FADE_OUT_MS - elapsed) / 1000)}s) → výměna → další ${nextL}`);
+  } else if (!autoDj.swapped) {
+    // 5.0 s: hold silent & swap deck i to a fresh sketch click-free
+    d.gain = 0;
+    sendMixer(`gain${i}`, 0);
+    if (!autoDj.swapping) {
+      autoDj.swapping = true;
+      const pick = pickNextAutoSketch();
+      if (pick) {
+        const multPool = [0.5, 1.0, 1.0, 1.0, 2.0];
+        d.mult = multPool[Math.floor(Math.random() * multPool.length)];
+        d.dub = 0.08 + Math.random() * 0.18;
+        d.flt = 0;
+        sendMixer(`flt${i}`, 0, `dub${i}`, d.dub);
+        autoDj.targetGain = 0.76 + Math.random() * 0.16;
+        loadSketchIntoDeck(i, pick.id, true)
+          .then(() => {
+            autoDj.swapped = true;
+            autoDj.swapping = false;
+            log(`∞ AUTO-DJ SWAP DECK ${L} → ${pick.label || pick.id} (${d.mult}×)`);
+          })
+          .catch(() => {
+            autoDj.swapped = true;
+            autoDj.swapping = false;
+          });
+      } else {
+        autoDj.swapped = true;
+        autoDj.swapping = false;
+      }
+    }
+    updateAutoDjBar(`∞ AUTO-DJ · [1/4] DECK ${L} tichá výměna skicy…`);
+  } else if (elapsed < AUTO_FADE_OUT_MS + AUTO_FADE_IN_MS) {
+    // 5..10 s: smooth cosine fade-in of incoming sketch
+    const u = (elapsed - AUTO_FADE_OUT_MS) / AUTO_FADE_IN_MS;
+    const w = 0.5 * (1 - Math.cos(Math.PI * u)); // 0 -> 1
+    d.gain = autoDj.targetGain * w;
+    sendMixer(`gain${i}`, effectiveDeckGain(i));
+    const gEl = $(`d-gain-${i}`);
+    if (gEl) { gEl.value = d.gain; $(`d-ogain-${i}`).textContent = d.gain.toFixed(2); }
+    updateAutoDjBar(`∞ AUTO-DJ · [1/4] DECK ${L} fade-in (${d.sketchId}) · další ${nextL} za ${remSec}s`);
+  } else if (elapsed < AUTO_CYCLE_MS) {
+    // 10..15 s: full 4-deck quartet breathing before advancing the circle
+    if (Math.abs(d.gain - autoDj.targetGain) > 0.01) {
+      d.gain = autoDj.targetGain;
+      sendMixer(`gain${i}`, effectiveDeckGain(i));
+      updateDeckCardUI(i);
+    }
+    updateAutoDjBar(`∞ AUTO-DJ · 4/4 kvartet hraje · další výměna: DECK ${nextL} za ${remSec}s`);
+  } else {
+    // Advance round-robin circle: A -> B -> C -> D -> A
+    autoDj.deckIdx = (autoDj.deckIdx + 1) % 4;
+    autoDj.cycleStart = nowTs;
+    autoDj.swapped = false;
+    autoDj.swapping = false;
+    autoDj.startGain = decks[autoDj.deckIdx].gain || 0.85;
+    autoDj.baseDub = decks[autoDj.deckIdx].dub;
+  }
+}
+
+$("btn-auto-dj").addEventListener("click", () => {
+  startAutoDj().catch((err) => log("ERR AUTO-DJ: " + (err?.message || err)));
 });
 
 $("btn-rand-all").addEventListener("click", async () => {
@@ -1716,11 +1899,14 @@ window.addEventListener("keydown", (e) => {
     decks[i].mute = !decks[i].mute;
     syncAllMixerGains();
     updateDeckCardUI(i);
+  } else if (k === "a") {
+    startAutoDj().catch((err) => log("ERR AUTO-DJ: " + err.message));
   } else if (k === "s") {
     syncNow().catch((err) => log("ERR SYNC: " + err.message));
   } else if (k === "t") {
     handleTapTempo();
   } else if (e.key === "Escape") {
+    stopAutoDj();
     for (let i = 0; i < 4; i++) stopDeck(i);
   }
 });
@@ -1790,6 +1976,7 @@ function tick50Hz(ts) {
   accum += dt;
   if (accum < FRAME_MS) return;
   accum %= FRAME_MS;
+  stepAutoDj(ts);
   drawScopeFrame();
   winFrames++;
   if (ts - winStart >= 1000) {
