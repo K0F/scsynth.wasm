@@ -11,10 +11,10 @@ A minimal, zero-bloat, offline-first architecture for publishing **SuperCollider
 
 Recorded audio is a frozen shadow of a process. A SuperCollider sketch is a **compact, executable mathematical description of sound**:
 
-| Representation | Size (5 infinite generative sketches) | Editable / Live-Modulable | Determinism & Longevity |
+| Representation | Size (415 infinite generative sketches, 2015–2026) | Editable / Live-Modulable | Determinism & Longevity |
 | :--- | ---: | :--- | :--- |
-| Pre-rendered FLAC / MP3 | 50 – 250 MB | No (static playback) | Fixed take |
-| **Plain text `.scd` + `.scsyndef` + `scsynth.wasm`** | **66 KB** (+ 2.7 MB shared engine, cached once) | **Yes** (live OSC `/n_set`, editable `.scd`, custom `/d_recv`) | Real-time DSP computed directly on the listener's CPU |
+| Pre-rendered FLAC / MP3 | 4 – 20 GB | No (static playback) | Fixed take |
+| **Plain text `.scd` + `.scsyndef` + `scsynth.wasm`** | **2.81 MB** (avg **6.9 KB/sketch** + 2.7 MB shared engine) | **Yes** (live OSC `/n_set`, sandboxed online `sclang`, `#code=` URL sharing) | Real-time DSP computed directly on the listener's CPU |
 
 By restricting sketches to **core SuperCollider UGens** (`SinOsc`, `LFSaw`, `VarSaw`, `LFPulse`, `Pulse`, `Formant`, `PinkNoise`, `WhiteNoise`, `BrownNoise`, `GrayNoise`, `Duty`, `Dseq`, `TWChoose`, `Select`/`SelectX`, `CombN`/`CombL`, `AllpassL`, `LPF`/`HPF`/`BPF`, `Compander`, `Normalizer`, `LeakDC`, `Decay2`, `RandSeed`, `Splay`), a single self-hosted `scsynth.wasm` binary can execute decades of archival live-coding sketches identically across platforms.
 
@@ -42,9 +42,17 @@ browser: AudioWorklet (clockwork-scsynth.wasm) + live OSC (/d_recv, /s_new, /n_s
 
 ---
 
-## Included Sketch Archive (`sketches/`)
+## Full Verified Sketch Catalog (`415` sketches · 2015–2026)
 
-All five archival sketches originate from `~/src/sc/kof/` (2017–2018) and compile cleanly on headless `sclang`:
+`bin/build-catalog.py` batch-compiles all standalone core-UGen sketches from `~/src/sc/kof/` (2015–2026, authentic git creation dates), parses every emitted `SCgf` binary SynthDef to extract exact UGen class names, and cross-checks every single UGen against null-terminated symbols (including LLVM suffix-merged literals) inside `web/core/wasm/clockwork-scsynth.wasm`.
+
+- **415 verified sketches** (5 hand-tuned flagship sketches + 410 batch-compiled archival sketches across **12 years: 2015–2026**) — **2.81 MB total** (`web/catalog.json`).
+- **Searchable web UI:** instant filter by sketch name, proxy, filename, UGen tags (`CombN`, `Formant`, `Duty`, `GVerb`, …), year pills (`2015`–`2026`), and one-click randomizer (`náhodná`).
+- **Live URL sharing (`sdílet URL`):**
+  - `#s=<id>` (plus optional `&t=&a=&sp=`) deep-links directly to any sketch in the 415-sketch catalog (e.g. `https://kryštof.pešek.com/sc/#s=kof_punktum_23_03_10`).
+  - `#code=<base64url>` embeds arbitrary UTF-8 `.scd` edits directly inside the URL hash — opening the link loads the code and compiles & plays it live via `boxC`'s `bwrap` sandbox on the first `▶ RUN` click.
+
+### Flagship Sketches (Pinned at Top)
 
 | SynthDef | Source `.scd` | `.scsyndef` | Core UGen Architecture |
 | :--- | :--- | ---: | :--- |
@@ -56,15 +64,16 @@ All five archival sketches originate from `~/src/sc/kof/` (2017–2018) and comp
 
 ---
 
-## Compiling `.scd` → `.scsyndef` (Locally or on `boxC`)
+## Compiling `.scd` → `.scsyndef` (Catalog Batch or Single Flagship)
 
-Headless `sclang` compilation uses an isolated `HOME` (bypassing interactive `startup.scd` / server boot), `DISPLAY=`, `QT_QPA_PLATFORM=offscreen`, and a dedicated UDP port (`-u 57199`):
+Headless `sclang` compilation uses an isolated `HOME` (bypassing interactive `startup.scd` / server boot), `DISPLAY=`, `QT_QPA_PLATFORM=offscreen`, and dedicated UDP ports:
 
 ```bash
-# Compile locally
-./bin/compile-boxc.sh
+# Batch-compile & UGen-verify the entire ~/src/sc/kof/ archive into web/catalog.json
+SC_WORKERS=6 python3 ./bin/build-catalog.py
 
-# Compile directly on Raspberry Pi 4 (boxC) and pull .scsyndef back (~1.35 s)
+# Compile flagship set locally or directly on Raspberry Pi 4 (boxC, ~1.35 s)
+./bin/compile-boxc.sh
 ./bin/compile-boxc.sh --remote boxC
 ```
 

@@ -1,0 +1,8191 @@
+{
+  "name": "scsynth.wasm — Kof SuperCollider Text-Based Synthesis Archive",
+  "license": "CC BY-SA 4.0",
+  "generated": "2026-12-08T12:33:13Z",
+  "count": 415,
+  "total_bytes": 2950181,
+  "years": [
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+  ],
+  "entries": [
+    {
+      "id": "kof_switch1",
+      "label": "kof_switch1 ★",
+      "proxy": "switch1",
+      "file": "1500985784_Jul25_Tue_kof17.scd",
+      "date": "2017-07-25",
+      "year": "2017",
+      "tempo": 1.0,
+      "spread": 0.95,
+      "amp": 0.35,
+      "featured": true,
+      "bytes": 3434,
+      "ugens": [
+        "CombL",
+        "CombN",
+        "Impulse",
+        "LFPulse",
+        "LFSaw",
+        "LeakDC",
+        "Pan2",
+        "RandSeed"
+      ]
+    },
+    {
+      "id": "kof_symbol",
+      "label": "kof_symbol ★",
+      "proxy": "symbol",
+      "file": "1501119427_Jul27_Thu_kof17.scd",
+      "date": "2017-07-27",
+      "year": "2017",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "featured": true,
+      "bytes": 11731,
+      "ugens": [
+        "AllpassL",
+        "Clip",
+        "CombN",
+        "Compander",
+        "Dseq",
+        "Duty",
+        "Impulse",
+        "LFSaw"
+      ]
+    },
+    {
+      "id": "kof_jedna",
+      "label": "kof_jedna ★",
+      "proxy": "jedna",
+      "file": "1501325628_Jul29_Sat_kof17.scd",
+      "date": "2017-07-29",
+      "year": "2017",
+      "tempo": 4.0,
+      "spread": 0.5,
+      "amp": 0.35,
+      "featured": true,
+      "bytes": 22070,
+      "ugens": [
+        "Clip",
+        "CombN",
+        "Formant",
+        "Impulse",
+        "LFNoise2",
+        "LFTri",
+        "LPF",
+        "LeakDC"
+      ]
+    },
+    {
+      "id": "kof_primes",
+      "label": "kof_primes ★",
+      "proxy": "primes",
+      "file": "1509803404_Nov04_Sat_kof17.scd",
+      "date": "2017-11-04",
+      "year": "2017",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.3,
+      "featured": true,
+      "bytes": 23711,
+      "ugens": [
+        "Clip",
+        "Decay2",
+        "Dseq",
+        "Duty",
+        "Impulse",
+        "LFNoise2",
+        "LeakDC",
+        "Pan2"
+      ]
+    },
+    {
+      "id": "kof_reseter50",
+      "label": "kof_reseter50 ★",
+      "proxy": "reseter50",
+      "file": "1514848789_Jan02_Tue_kof18.scd",
+      "date": "2018-01-02",
+      "year": "2018",
+      "tempo": 1.05,
+      "spread": 0.5,
+      "amp": 0.3,
+      "featured": true,
+      "bytes": 4886,
+      "ugens": [
+        "BrownNoise",
+        "Dseq",
+        "Duty",
+        "GrayNoise",
+        "Impulse",
+        "LFSaw",
+        "LeakDC",
+        "Pan2"
+      ]
+    },
+    {
+      "id": "kof_creepy_voices",
+      "label": "creepy_voices (~gen)",
+      "proxy": "gen",
+      "file": "creepy_voices.scd",
+      "date": "2015-05-14",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 5446,
+      "ugens": [
+        "BPF",
+        "Compander",
+        "DelayN",
+        "GVerb",
+        "Gendy1",
+        "HPF",
+        "LFNoise2",
+        "LPF"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_alex_bday_song",
+      "label": "alex_bday_song (~happybirthdaysong)",
+      "proxy": "happybirthdaysong",
+      "file": "alex_bday_song.scd",
+      "date": "2015-06-24",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 5648,
+      "ugens": [
+        "Dseq",
+        "Duty",
+        "GVerb",
+        "LFSaw",
+        "Lag",
+        "LinExp",
+        "Resonz",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_calm_basses",
+      "label": "calm_basses (~bm)",
+      "proxy": "bm",
+      "file": "calm_basses.scd",
+      "date": "2015-06-26",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 8680,
+      "ugens": [
+        "AllpassC",
+        "Dseq",
+        "Duty",
+        "EnvGen",
+        "Impulse",
+        "LFSaw",
+        "LPF",
+        "LinExp"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_useless_sng",
+      "label": "useless_sng (~saw)",
+      "proxy": "saw",
+      "file": "useless_sng.scd",
+      "date": "2015-07-03",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 11827,
+      "ugens": [
+        "AllpassN",
+        "BPF",
+        "Decay",
+        "Impulse",
+        "LFSaw",
+        "LPF",
+        "Limiter",
+        "LinExp"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_hand_organ",
+      "label": "hand_organ (~lalal)",
+      "proxy": "lalal",
+      "file": "hand_organ.scd",
+      "date": "2015-07-04",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 4922,
+      "ugens": [
+        "Dseq",
+        "Duty",
+        "EnvGen",
+        "GVerb",
+        "Impulse",
+        "LFDNoise1",
+        "LFSaw",
+        "Lag"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_mad_synth",
+      "label": "mad_synth (~aaa)",
+      "proxy": "aaa",
+      "file": "mad_synth.scd",
+      "date": "2015-07-05",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 12082,
+      "ugens": [
+        "Clip",
+        "Compander",
+        "Decay",
+        "DelayN",
+        "GVerb",
+        "HPZ1",
+        "LFDNoise0",
+        "LFSaw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_schizo_delays",
+      "label": "schizo_delays (~demon)",
+      "proxy": "demon",
+      "file": "schizo_delays.scd",
+      "date": "2015-07-05",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3274,
+      "ugens": [
+        "LFSaw",
+        "LPF",
+        "LinExp",
+        "Pulse",
+        "VarSaw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_hardOne",
+      "label": "hardOne (~aaa)",
+      "proxy": "aaa",
+      "file": "hardOne.scd",
+      "date": "2015-07-13",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1432,
+      "ugens": [
+        "Decay",
+        "Impulse",
+        "RLPF"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_atmo_orkestra",
+      "label": "atmo_orkestra (~high)",
+      "proxy": "high",
+      "file": "atmo_orkestra.scd",
+      "date": "2015-07-13",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2042,
+      "ugens": [
+        "LFSaw",
+        "LinExp",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_classic",
+      "label": "classic (~imp1)",
+      "proxy": "imp1",
+      "file": "classic.scd",
+      "date": "2015-07-13",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2152,
+      "ugens": [
+        "Impulse",
+        "RLPF"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_midi_note_read",
+      "label": "midi_note_read (~pilse)",
+      "proxy": "pilse",
+      "file": "midi_note_read.scd",
+      "date": "2015-07-13",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3145,
+      "ugens": [
+        "EnvGen",
+        "Impulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_falling_cosmos_dry",
+      "label": "falling_cosmos_dry (~synbthe)",
+      "proxy": "synbthe",
+      "file": "falling_cosmos_dry.scd",
+      "date": "2015-07-13",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2079,
+      "ugens": [
+        "Clip",
+        "Decay",
+        "Dseq",
+        "Duty",
+        "Impulse",
+        "RLPF"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_flutes_with_noises",
+      "label": "flutes_with_noises (~aa)",
+      "proxy": "aa",
+      "file": "flutes_with_noises.scd",
+      "date": "2015-07-14",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 8979,
+      "ugens": [
+        "BPF",
+        "Dseq",
+        "Duty",
+        "EnvGen",
+        "Formant",
+        "Impulse",
+        "LFSaw",
+        "LinExp"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_intuition",
+      "label": "intuition (~feedback)",
+      "proxy": "feedback",
+      "file": "intuition.scd",
+      "date": "2015-07-14",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 14826,
+      "ugens": [
+        "BPF",
+        "CombN",
+        "Compander",
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "FreeVerb2",
+        "GVerb"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_kick_lfoed",
+      "label": "kick_lfoed (~lfos)",
+      "proxy": "lfos",
+      "file": "kick_lfoed.scd",
+      "date": "2015-07-14",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 14339,
+      "ugens": [
+        "BrownNoise",
+        "Compander",
+        "DelayN",
+        "EnvGen",
+        "GVerb",
+        "Impulse",
+        "Resonz",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_kick_lfoed_ramped",
+      "label": "kick_lfoed_ramped (~lfos)",
+      "proxy": "lfos",
+      "file": "kick_lfoed_ramped.scd",
+      "date": "2015-07-14",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 15324,
+      "ugens": [
+        "BrownNoise",
+        "Compander",
+        "DelayN",
+        "EnvGen",
+        "GVerb",
+        "Impulse",
+        "LFSaw",
+        "LinExp"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_time_domain_mild_tones",
+      "label": "time_domain_mild_tones (~t)",
+      "proxy": "t",
+      "file": "time_domain_mild_tones.scd",
+      "date": "2015-07-14",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 518,
+      "ugens": [
+        "LinExp",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_time_domain_mild_tones_rechoed",
+      "label": "time_domain_mild_tones_rechoed (~t)",
+      "proxy": "t",
+      "file": "time_domain_mild_tones_rechoed.scd",
+      "date": "2015-07-14",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 526,
+      "ugens": [
+        "LinExp",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_tiny_high_freqs",
+      "label": "tiny_high_freqs (~lala)",
+      "proxy": "lala",
+      "file": "tiny_high_freqs.scd",
+      "date": "2015-07-16",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 5212,
+      "ugens": [
+        "LFSaw",
+        "LinExp",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_techno_hard",
+      "label": "techno_hard (~kick)",
+      "proxy": "kick",
+      "file": "techno_hard.scd",
+      "date": "2015-07-18",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 63567,
+      "ugens": [
+        "Compander",
+        "DelayN",
+        "EnvGen",
+        "HPF",
+        "Impulse",
+        "LFSaw",
+        "LinExp",
+        "Normalizer"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_studio3",
+      "label": "studio3 (~dustyy)",
+      "proxy": "dustyy",
+      "file": "studio3.scd",
+      "date": "2015-07-20",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1007,
+      "ugens": [
+        "LFPulse",
+        "LFSaw",
+        "LPF",
+        "Pulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_studio2",
+      "label": "studio2 (~four)",
+      "proxy": "four",
+      "file": "studio2.scd",
+      "date": "2015-07-20",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3530,
+      "ugens": [
+        "BPF",
+        "LFPulse",
+        "LFSaw",
+        "Pulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_studio1",
+      "label": "studio1 (~one)",
+      "proxy": "one",
+      "file": "studio1.scd",
+      "date": "2015-07-20",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 5112,
+      "ugens": [
+        "LFSaw",
+        "LinExp",
+        "RLPF",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_flippingCoins",
+      "label": "flippingCoins (~brown)",
+      "proxy": "brown",
+      "file": "flippingCoins.scd",
+      "date": "2015-07-22",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 11690,
+      "ugens": [
+        "CoinGate",
+        "Compander",
+        "Decay",
+        "DelayN",
+        "Dust",
+        "GVerb",
+        "Impulse",
+        "LFDNoise1"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_studio5",
+      "label": "studio5 (~brown)",
+      "proxy": "brown",
+      "file": "studio5.scd",
+      "date": "2015-07-22",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 7058,
+      "ugens": [
+        "BPF",
+        "Compander",
+        "DelayN",
+        "Dust",
+        "GVerb",
+        "HPF",
+        "LFDNoise1",
+        "LFPulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_studio6",
+      "label": "studio6 (~freq)",
+      "proxy": "freq",
+      "file": "studio6.scd",
+      "date": "2015-07-22",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1270,
+      "ugens": [
+        "BrownNoise",
+        "GVerb",
+        "LFSaw",
+        "LPF",
+        "Select",
+        "SinOsc",
+        "WhiteNoise"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_studio7",
+      "label": "studio7 (~random)",
+      "proxy": "random",
+      "file": "studio7.scd",
+      "date": "2015-07-22",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 14998,
+      "ugens": [
+        "BPF",
+        "BrownNoise",
+        "CoinGate",
+        "Compander",
+        "DelayN",
+        "EnvGen",
+        "GVerb",
+        "Impulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_formantBass",
+      "label": "formantBass (~formant)",
+      "proxy": "formant",
+      "file": "formantBass.scd",
+      "date": "2015-07-23",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 49183,
+      "ugens": [
+        "Compander",
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "Formant",
+        "GVerb",
+        "LFSaw",
+        "LPF"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_voices",
+      "label": "voices (~starting_one)",
+      "proxy": "starting_one",
+      "file": "voices.scd",
+      "date": "2015-07-23",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 9303,
+      "ugens": [
+        "EnvGen",
+        "Formant",
+        "GVerb",
+        "HPF",
+        "Impulse",
+        "LFSaw",
+        "LPF",
+        "LinExp"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_zilina_five",
+      "label": "zilina_five (~alal)",
+      "proxy": "alal",
+      "file": "zilina_five.scd",
+      "date": "2015-07-25",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1859,
+      "ugens": [
+        "EnvGen",
+        "Impulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_zilina_three",
+      "label": "zilina_three (~pulse)",
+      "proxy": "pulse",
+      "file": "zilina_three.scd",
+      "date": "2015-07-25",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 4488,
+      "ugens": [
+        "GVerb",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_zilina_two",
+      "label": "zilina_two (~saw)",
+      "proxy": "saw",
+      "file": "zilina_two.scd",
+      "date": "2015-07-25",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 6518,
+      "ugens": [
+        "EnvGen",
+        "GVerb",
+        "Impulse",
+        "LFSaw",
+        "LPF",
+        "LinExp"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_boring_one",
+      "label": "boring_one (~morda)",
+      "proxy": "morda",
+      "file": "boring_one.scd",
+      "date": "2015-07-28",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2541,
+      "ugens": [
+        "DelayN",
+        "Formant",
+        "GrayNoise",
+        "LFNoise2",
+        "LFSaw",
+        "Pulse",
+        "Select",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_slow_ticks",
+      "label": "slow_ticks (~time)",
+      "proxy": "time",
+      "file": "slow_ticks.scd",
+      "date": "2015-08-10",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 518,
+      "ugens": [
+        "LFSaw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_paranormal2",
+      "label": "paranormal2 (~paranormal)",
+      "proxy": "paranormal",
+      "file": "paranormal2.scd",
+      "date": "2015-08-14",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 6336,
+      "ugens": [
+        "Compander",
+        "DelayN",
+        "LFNoise2",
+        "Resonz",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_paranormal",
+      "label": "paranormal (~paranormal3)",
+      "proxy": "paranormal3",
+      "file": "paranormal.scd",
+      "date": "2015-08-14",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 21781,
+      "ugens": [
+        "CombN",
+        "Compander",
+        "DelayN",
+        "LFNoise2",
+        "LFPar",
+        "Normalizer",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_techno_min",
+      "label": "techno_min (~src_noise)",
+      "proxy": "src_noise",
+      "file": "techno_min.scd",
+      "date": "2015-08-28",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 914,
+      "ugens": [
+        "LFNoise2",
+        "WhiteNoise"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_algo_melod",
+      "label": "algo_melod (~kick)",
+      "proxy": "kick",
+      "file": "algo_melod.scd",
+      "date": "2015-08-31",
+      "year": "2015",
+      "tempo": 2.0,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 473,
+      "ugens": [
+        "DC"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_bytebeat_simple",
+      "label": "bytebeat_simple (~bb)",
+      "proxy": "bb",
+      "file": "bytebeat_simple.scd",
+      "date": "2015-09-08",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 15724,
+      "ugens": [
+        "Compander",
+        "DelayN",
+        "Impulse",
+        "Lag",
+        "Normalizer",
+        "PulseCount",
+        "Resonz",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_materia_10_8",
+      "label": "materia_10_8 (~voice)",
+      "proxy": "voice",
+      "file": "materia_10_8.scd",
+      "date": "2015-10-08",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 4534,
+      "ugens": [
+        "LFSaw",
+        "LinExp",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_deep_whistle",
+      "label": "deep_whistle (~a)",
+      "proxy": "a",
+      "file": "deep_whistle.scd",
+      "date": "2015-10-19",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 12688,
+      "ugens": [
+        "CombL",
+        "DelayN",
+        "LFNoise2",
+        "LFSaw",
+        "LPF",
+        "LinExp",
+        "Resonz",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_mld_fifths_fourths",
+      "label": "mld_fifths_fourths (~mld)",
+      "proxy": "mld",
+      "file": "mld_fifths_fourths.scd",
+      "date": "2015-11-02",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2220,
+      "ugens": [
+        "Dseq",
+        "Duty",
+        "LFSaw",
+        "LFTri",
+        "LPF",
+        "LinExp"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_simple_tune",
+      "label": "simple_tune (~one)",
+      "proxy": "one",
+      "file": "simple_tune.scd",
+      "date": "2015-11-02",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 6999,
+      "ugens": [
+        "AllpassN",
+        "Dseq",
+        "Duty",
+        "LFNoise2",
+        "LFTri",
+        "LPF",
+        "LinExp",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_tone_bassses",
+      "label": "tone_bassses (~pulsar)",
+      "proxy": "pulsar",
+      "file": "tone_bassses.scd",
+      "date": "2015-11-02",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2296,
+      "ugens": [
+        "LFPulse",
+        "LFSaw",
+        "Lag",
+        "LinExp",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_hopeless_permutations",
+      "label": "hopeless_permutations (~one)",
+      "proxy": "one",
+      "file": "hopeless_permutations.scd",
+      "date": "2015-11-06",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 16630,
+      "ugens": [
+        "AllpassN",
+        "BrownNoise",
+        "CombN",
+        "Compander",
+        "DelayN",
+        "LFNoise2",
+        "LFSaw",
+        "LFTri"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_conglomerate",
+      "label": "conglomerate (~one)",
+      "proxy": "one",
+      "file": "conglomerate.scd",
+      "date": "2015-11-13",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 16617,
+      "ugens": [
+        "AllpassN",
+        "BrownNoise",
+        "CombN",
+        "Compander",
+        "DelayN",
+        "LFNoise2",
+        "LFSaw",
+        "LFTri"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_mute",
+      "label": "mute (~a)",
+      "proxy": "a",
+      "file": "mute.scd",
+      "date": "2015-11-16",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 470,
+      "ugens": [
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_memory_def",
+      "label": "memory_def (~d)",
+      "proxy": "d",
+      "file": "memory_def.scd",
+      "date": "2015-11-16",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 431,
+      "ugens": [
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_savestates",
+      "label": "savestates (~test)",
+      "proxy": "test",
+      "file": "savestates.scd",
+      "date": "2015-11-16",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1288,
+      "ugens": [
+        "LFSaw",
+        "Pulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_monster_and_ticks",
+      "label": "monster_and_ticks (~aa)",
+      "proxy": "aa",
+      "file": "monster_and_ticks.scd",
+      "date": "2015-12-07",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1008,
+      "ugens": [
+        "Dseq",
+        "Duty",
+        "Lag",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_talkative",
+      "label": "talkative (~one)",
+      "proxy": "one",
+      "file": "talkative.scd",
+      "date": "2015-12-11",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2892,
+      "ugens": [
+        "CombN",
+        "LFNoise2",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_kiev",
+      "label": "kiev (~one)",
+      "proxy": "one",
+      "file": "kiev.scd",
+      "date": "2015-12-13",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 714,
+      "ugens": [
+        "LFNoise2"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_boring",
+      "label": "boring (~seven)",
+      "proxy": "seven",
+      "file": "boring.scd",
+      "date": "2015-12-17",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 5051,
+      "ugens": [
+        "CombN",
+        "Dust",
+        "LFNoise2",
+        "LFSaw",
+        "LinExp",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_dark_one",
+      "label": "dark_one (~voice)",
+      "proxy": "voice",
+      "file": "dark_one.scd",
+      "date": "2015-12-22",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3065,
+      "ugens": [
+        "Compander",
+        "DelayN",
+        "LFSaw",
+        "LinExp",
+        "Resonz",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_very_moog",
+      "label": "very_moog (~moog)",
+      "proxy": "moog",
+      "file": "very_moog.scd",
+      "date": "2015-12-29",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 37121,
+      "ugens": [
+        "BrownNoise",
+        "Clip",
+        "Compander",
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "EnvGen",
+        "GVerb"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_mini_switch",
+      "label": "mini_switch (~one)",
+      "proxy": "one",
+      "file": "mini_switch.scd",
+      "date": "2015-12-29",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 10037,
+      "ugens": [
+        "CombN",
+        "Compander",
+        "DelayN",
+        "Dseq",
+        "Dust",
+        "Duty",
+        "LFNoise2",
+        "LFPulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_materia2",
+      "label": "materia2 (~one)",
+      "proxy": "one",
+      "file": "materia2.scd",
+      "date": "2016-01-06",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1986,
+      "ugens": [
+        "Decay2",
+        "Impulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_some_saws",
+      "label": "some_saws (~saw)",
+      "proxy": "saw",
+      "file": "some_saws.scd",
+      "date": "2016-01-12",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 19456,
+      "ugens": [
+        "Compander",
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "GVerb",
+        "LFNoise2",
+        "LFTri",
+        "LPF"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_some_sines",
+      "label": "some_sines (~saw)",
+      "proxy": "saw",
+      "file": "some_sines.scd",
+      "date": "2016-01-12",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 19457,
+      "ugens": [
+        "Compander",
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "GVerb",
+        "LFNoise2",
+        "LFTri",
+        "LPF"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_localFeed",
+      "label": "localFeed (~ome)",
+      "proxy": "ome",
+      "file": "localFeed.scd",
+      "date": "2016-01-24",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 6625,
+      "ugens": [
+        "Compander",
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "GVerb",
+        "LFSaw",
+        "Lag",
+        "LocalIn"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_sync",
+      "label": "sync (~send)",
+      "proxy": "send",
+      "file": "sync.scd",
+      "date": "2016-01-29",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3023,
+      "ugens": [
+        "Blip",
+        "Dseq",
+        "Duty",
+        "EnvGen",
+        "Impulse",
+        "SendTrig"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_january",
+      "label": "january (~aa)",
+      "proxy": "aa",
+      "file": "january.scd",
+      "date": "2016-02-01",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 998,
+      "ugens": [
+        "Dseq",
+        "Duty",
+        "Lag",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_simpletron",
+      "label": "simpletron (~ss)",
+      "proxy": "ss",
+      "file": "simpletron.scd",
+      "date": "2016-02-12",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 7194,
+      "ugens": [
+        "CombN",
+        "Dseq",
+        "Duty",
+        "LFNoise2",
+        "Lag",
+        "LinExp",
+        "Pulse",
+        "Resonz"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_deep_hisses",
+      "label": "deep_hisses (~ss)",
+      "proxy": "ss",
+      "file": "deep_hisses.scd",
+      "date": "2016-02-22",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 6891,
+      "ugens": [
+        "Compander",
+        "DelayN",
+        "Formant",
+        "GVerb",
+        "LFTri",
+        "LPF",
+        "Resonz",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_vector_screen",
+      "label": "vector_screen (~one)",
+      "proxy": "one",
+      "file": "vector_screen.scd",
+      "date": "2016-04-09",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1023,
+      "ugens": [
+        "LFNoise2",
+        "Pulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_athmos2",
+      "label": "athmos2 (~atmo)",
+      "proxy": "atmo",
+      "file": "athmos2.scd",
+      "date": "2016-04-22",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 8434,
+      "ugens": [
+        "Compander",
+        "DelayN",
+        "LFSaw",
+        "LPF",
+        "Limiter",
+        "Resonz",
+        "Vibrato"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_deeps_strums",
+      "label": "deeps_strums (~one)",
+      "proxy": "one",
+      "file": "deeps_strums.scd",
+      "date": "2016-04-22",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 5835,
+      "ugens": [
+        "AllpassN",
+        "CombN",
+        "Compander",
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "GVerb",
+        "LFNoise2"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_highTones",
+      "label": "highTones (~pp)",
+      "proxy": "pp",
+      "file": "highTones.scd",
+      "date": "2016-04-22",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 36597,
+      "ugens": [
+        "AllpassN",
+        "Compander",
+        "Decay",
+        "DelayN",
+        "Impulse",
+        "LFNoise1",
+        "LFNoise2",
+        "LFSaw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_ccll",
+      "label": "ccll (~sel)",
+      "proxy": "sel",
+      "file": "ccll.scd",
+      "date": "2016-04-22",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 424,
+      "ugens": [
+        "LFTri"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_coinflipping",
+      "label": "coinflipping (~coin)",
+      "proxy": "coin",
+      "file": "coinflipping.scd",
+      "date": "2016-04-25",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 13988,
+      "ugens": [
+        "CoinGate",
+        "CombN",
+        "Compander",
+        "Decay2",
+        "DelayN",
+        "Impulse",
+        "LPF",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_interferences",
+      "label": "interferences",
+      "proxy": "interferences",
+      "file": "interferences.scd",
+      "date": "2016-05-05",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3195,
+      "ugens": [
+        "BrownNoise",
+        "CombN",
+        "LFSaw",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_file_writer",
+      "label": "file_writer (~kick)",
+      "proxy": "kick",
+      "file": "file_writer.scd",
+      "date": "2016-05-05",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 474,
+      "ugens": [
+        "DC"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_street_jam",
+      "label": "street_jam (~puls)",
+      "proxy": "puls",
+      "file": "street_jam.scd",
+      "date": "2016-05-11",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2347,
+      "ugens": [
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_monotone",
+      "label": "monotone",
+      "proxy": "monotone",
+      "file": "monotone.scd",
+      "date": "2016-06-01",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 4783,
+      "ugens": [
+        "AllpassN",
+        "CoinGate",
+        "ExpRand",
+        "GVerb",
+        "Impulse",
+        "Limiter",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_monotone2",
+      "label": "monotone2 (~monotone)",
+      "proxy": "monotone",
+      "file": "monotone2.scd",
+      "date": "2016-06-06",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 13678,
+      "ugens": [
+        "AllpassN",
+        "BrownNoise",
+        "CoinGate",
+        "Compander",
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "GVerb"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_impulses_filtered",
+      "label": "impulses_filtered (~dusts)",
+      "proxy": "dusts",
+      "file": "impulses_filtered.scd",
+      "date": "2016-06-10",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 8749,
+      "ugens": [
+        "Compander",
+        "DelayN",
+        "Dust",
+        "LFNoise0",
+        "Resonz"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_noises",
+      "label": "noises (~two)",
+      "proxy": "two",
+      "file": "noises.scd",
+      "date": "2016-06-14",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1245,
+      "ugens": [
+        "LFNoise2",
+        "LFSaw",
+        "LinExp",
+        "Pulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_brums",
+      "label": "brums (~blipp)",
+      "proxy": "blipp",
+      "file": "brums.scd",
+      "date": "2016-06-17",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3550,
+      "ugens": [
+        "Blip",
+        "Compander",
+        "DelayN",
+        "LFNoise2",
+        "LFTri",
+        "Limiter",
+        "MoogFF"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_grains",
+      "label": "grains (~high)",
+      "proxy": "high",
+      "file": "grains.scd",
+      "date": "2016-06-17",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1240,
+      "ugens": [
+        "LFPulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_chiptune",
+      "label": "chiptune",
+      "proxy": "chiptune",
+      "file": "chiptune.scd",
+      "date": "2016-06-19",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3073,
+      "ugens": [
+        "Dseq",
+        "Duty",
+        "LFPulse",
+        "LFTri"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_misenska_no2",
+      "label": "misenska_no2 (~lflfl)",
+      "proxy": "lflfl",
+      "file": "misenska_no2.scd",
+      "date": "2016-06-28",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1365,
+      "ugens": [
+        "LFPulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_prime_modulos",
+      "label": "prime_modulos (~once)",
+      "proxy": "once",
+      "file": "prime_modulos.scd",
+      "date": "2016-07-07",
+      "year": "2016",
+      "tempo": 1.04,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 23192,
+      "ugens": [
+        "BPF",
+        "Compander",
+        "Decay",
+        "DelayN",
+        "Dseq",
+        "Dust",
+        "Duty",
+        "Impulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_nnz",
+      "label": "nnz (~one2)",
+      "proxy": "one2",
+      "file": "nnz.scd",
+      "date": "2016-07-14",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1280,
+      "ugens": [
+        "Impulse",
+        "RLPF"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_desert",
+      "label": "desert (~five)",
+      "proxy": "five",
+      "file": "desert.scd",
+      "date": "2016-07-28",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1967,
+      "ugens": [
+        "LFPulse",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_melbass",
+      "label": "melbass (~one)",
+      "proxy": "one",
+      "file": "melbass.scd",
+      "date": "2016-07-28",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2618,
+      "ugens": [
+        "Dseq",
+        "Duty",
+        "LFNoise0",
+        "LFPulse",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_desrt_data",
+      "label": "desrt_data (~doung)",
+      "proxy": "doung",
+      "file": "desrt_data.scd",
+      "date": "2016-07-30",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3603,
+      "ugens": [
+        "Formant",
+        "LFTri"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_harmonics_feedbacks",
+      "label": "harmonics_feedbacks (~little)",
+      "proxy": "little",
+      "file": "harmonics_feedbacks.scd",
+      "date": "2016-08-06",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 8885,
+      "ugens": [
+        "BPF",
+        "BrownNoise",
+        "CombN",
+        "Compander",
+        "DelayN",
+        "Impulse",
+        "LFNoise2",
+        "LFSaw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_harmonics_feedbacks2",
+      "label": "harmonics_feedbacks2 (~little)",
+      "proxy": "little",
+      "file": "harmonics_feedbacks2.scd",
+      "date": "2016-08-14",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 10946,
+      "ugens": [
+        "BPF",
+        "BrownNoise",
+        "CombN",
+        "Compander",
+        "DelayN",
+        "GVerb",
+        "Impulse",
+        "LFNoise2"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_chlum",
+      "label": "chlum (~one2)",
+      "proxy": "one2",
+      "file": "chlum.scd",
+      "date": "2016-08-14",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1241,
+      "ugens": [
+        "Pulse",
+        "WhiteNoise"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_juicy_filter",
+      "label": "juicy_filter (~pls)",
+      "proxy": "pls",
+      "file": "juicy_filter.scd",
+      "date": "2016-08-14",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 820,
+      "ugens": [
+        "LFPulse",
+        "Pulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_stiavnica",
+      "label": "stiavnica (~pls)",
+      "proxy": "pls",
+      "file": "stiavnica.scd",
+      "date": "2016-08-14",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 817,
+      "ugens": [
+        "LFPulse",
+        "Pulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_ingition",
+      "label": "ingition (~oo)",
+      "proxy": "oo",
+      "file": "ingition.scd",
+      "date": "2016-08-19",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 4902,
+      "ugens": [
+        "Compander",
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "Formant",
+        "Impulse",
+        "LFPulse",
+        "LFSaw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_karplus",
+      "label": "karplus (~olne)",
+      "proxy": "olne",
+      "file": "karplus.scd",
+      "date": "2016-08-21",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1781,
+      "ugens": [
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "LPF",
+        "LocalIn",
+        "LocalOut",
+        "Normalizer",
+        "Pulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_mirenicka_well",
+      "label": "mirenicka_well (~one)",
+      "proxy": "one",
+      "file": "mirenicka_well.scd",
+      "date": "2016-08-30",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1230,
+      "ugens": [
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_perl_karplus",
+      "label": "perl_karplus (~low)",
+      "proxy": "low",
+      "file": "perl_karplus.scd",
+      "date": "2016-09-07",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 973,
+      "ugens": [
+        "LFTri",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_ctjb_pre",
+      "label": "ctjb_pre (~one)",
+      "proxy": "one",
+      "file": "ctjb_pre.scd",
+      "date": "2016-09-07",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1385,
+      "ugens": [
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_uprise",
+      "label": "uprise (~one)",
+      "proxy": "one",
+      "file": "uprise.scd",
+      "date": "2016-09-07",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2282,
+      "ugens": [
+        "Compander",
+        "DelayN",
+        "LFSaw",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_tins",
+      "label": "tins (~pulsar)",
+      "proxy": "pulsar",
+      "file": "tins.scd",
+      "date": "2016-09-07",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 5363,
+      "ugens": [
+        "CombN",
+        "Compander",
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "LFSaw",
+        "LFTri",
+        "LPF"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_esp",
+      "label": "esp (~a)",
+      "proxy": "a",
+      "file": "esp.scd",
+      "date": "2016-09-21",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 548,
+      "ugens": [
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_harm2",
+      "label": "harm2 (~harm)",
+      "proxy": "harm",
+      "file": "harm2.scd",
+      "date": "2016-09-21",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 17507,
+      "ugens": [
+        "Compander",
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "Formant",
+        "Impulse",
+        "LFNoise2",
+        "LFTri"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_harm3",
+      "label": "harm3 (~harm)",
+      "proxy": "harm",
+      "file": "harm3.scd",
+      "date": "2016-09-21",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 12389,
+      "ugens": [
+        "AllpassN",
+        "CombN",
+        "Compander",
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "LFSaw",
+        "LFTri"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_harm_generator",
+      "label": "harm_generator (~harm)",
+      "proxy": "harm",
+      "file": "harm_generator.scd",
+      "date": "2016-09-21",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 46408,
+      "ugens": [
+        "Compander",
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "Formant",
+        "Impulse",
+        "LFTri",
+        "MoogFF"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_harm_noiser3",
+      "label": "harm_noiser3 (~harm)",
+      "proxy": "harm",
+      "file": "harm_noiser3.scd",
+      "date": "2016-09-21",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 11141,
+      "ugens": [
+        "AllpassN",
+        "BrownNoise",
+        "CombN",
+        "Compander",
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "LFTri"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_slowDown",
+      "label": "slowDown (~one)",
+      "proxy": "one",
+      "file": "slowDown.scd",
+      "date": "2016-09-21",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 4457,
+      "ugens": [
+        "CombN",
+        "Compander",
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "Formant",
+        "LFTri",
+        "Lag"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_stead_insted",
+      "label": "stead_insted (~one)",
+      "proxy": "one",
+      "file": "stead_insted.scd",
+      "date": "2016-09-21",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1467,
+      "ugens": [
+        "LFSaw",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_vltavska_zmj",
+      "label": "vltavska_zmj (~one)",
+      "proxy": "one",
+      "file": "vltavska_zmj.scd",
+      "date": "2016-09-21",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1187,
+      "ugens": [
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_boreborebore",
+      "label": "boreborebore (~postal)",
+      "proxy": "postal",
+      "file": "boreborebore.scd",
+      "date": "2016-09-21",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3773,
+      "ugens": [
+        "Compander",
+        "DelayN",
+        "LFSaw",
+        "Pulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_karplusBase",
+      "label": "karplusBase (~karplus)",
+      "proxy": "karplus",
+      "file": "karplusBase.scd",
+      "date": "2016-10-02",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 5553,
+      "ugens": [
+        "BPF",
+        "Compander",
+        "DelayN",
+        "Impulse",
+        "LFNoise2",
+        "LFPulse",
+        "LocalIn",
+        "LocalOut"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_bufCleans",
+      "label": "bufCleans (~lin)",
+      "proxy": "lin",
+      "file": "bufCleans.scd",
+      "date": "2016-10-05",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3098,
+      "ugens": [
+        "BrownNoise",
+        "LFNoise2",
+        "LFSaw",
+        "Pulse",
+        "SinOsc",
+        "WhiteNoise"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_buf_karplus_beast",
+      "label": "buf_karplus_beast (~sinsin)",
+      "proxy": "sinsin",
+      "file": "buf_karplus_beast.scd",
+      "date": "2016-10-05",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1102,
+      "ugens": [
+        "BrownNoise",
+        "CombN",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_juice",
+      "label": "juice (~one)",
+      "proxy": "one",
+      "file": "juice.scd",
+      "date": "2016-10-24",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 4402,
+      "ugens": [
+        "CombN",
+        "Compander",
+        "DelayN",
+        "LFDNoise1",
+        "LFNoise2",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_lame",
+      "label": "lame",
+      "proxy": "lame",
+      "file": "lame.scd",
+      "date": "2016-11-07",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 20780,
+      "ugens": [
+        "Compander",
+        "DelayN",
+        "Impulse",
+        "LFCub",
+        "LFNoise2",
+        "LFPulse",
+        "LFSaw",
+        "Pulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_banal",
+      "label": "banal (~one)",
+      "proxy": "one",
+      "file": "banal.scd",
+      "date": "2016-11-07",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1977,
+      "ugens": [
+        "Clip",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_aliens_knocks",
+      "label": "aliens_knocks (~kick)",
+      "proxy": "kick",
+      "file": "aliens_knocks.scd",
+      "date": "2016-11-22",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2619,
+      "ugens": [
+        "LFPulse",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_native",
+      "label": "native (~one)",
+      "proxy": "one",
+      "file": "native.scd",
+      "date": "2016-12-12",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 839,
+      "ugens": [
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_integrator_fugue",
+      "label": "integrator_fugue (~one)",
+      "proxy": "one",
+      "file": "integrator_fugue.scd",
+      "date": "2016-12-20",
+      "year": "2016",
+      "tempo": 2.17,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3388,
+      "ugens": [
+        "Dseq",
+        "Duty",
+        "Integrator",
+        "LFSaw",
+        "LFTri",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_gamu1",
+      "label": "gamu1 (~one)",
+      "proxy": "one",
+      "file": "gamu1.scd",
+      "date": "2017-01-14",
+      "year": "2017",
+      "tempo": 2.0,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 914,
+      "ugens": [
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_simpleSteps",
+      "label": "simpleSteps (~simpleOne)",
+      "proxy": "simpleOne",
+      "file": "simpleSteps.scd",
+      "date": "2017-01-14",
+      "year": "2017",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2592,
+      "ugens": [
+        "DelayN",
+        "LFNoise0",
+        "Pulse",
+        "Resonz",
+        "SinOsc",
+        "WhiteNoise"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_idio_sound",
+      "label": "idio_sound (~tone)",
+      "proxy": "tone",
+      "file": "idio_sound.scd",
+      "date": "2017-01-14",
+      "year": "2017",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 895,
+      "ugens": [
+        "LFPulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_weekend",
+      "label": "weekend (~simple_thing)",
+      "proxy": "simple_thing",
+      "file": "weekend.scd",
+      "date": "2017-01-21",
+      "year": "2017",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 11294,
+      "ugens": [
+        "Decay",
+        "Dust",
+        "Impulse",
+        "LFPar",
+        "Pulse",
+        "Select",
+        "SinOsc",
+        "VarSaw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_tired_and_half_awake",
+      "label": "tired_and_half_awake (~gem)",
+      "proxy": "gem",
+      "file": "tired_and_half_awake.scd",
+      "date": "2017-02-01",
+      "year": "2017",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 26143,
+      "ugens": [
+        "BPF",
+        "Compander",
+        "DelayN",
+        "HPF",
+        "LFNoise0",
+        "LFNoise2",
+        "LFPulse",
+        "LFTri"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_tickles",
+      "label": "tickles (~one)",
+      "proxy": "one",
+      "file": "tickles.scd",
+      "date": "2017-02-01",
+      "year": "2017",
+      "tempo": 2.0,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3217,
+      "ugens": [
+        "Decay2",
+        "Dseq",
+        "Duty",
+        "Impulse",
+        "LFPulse",
+        "LFTri",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_heavy_stuff",
+      "label": "heavy_stuff (~silent_one)",
+      "proxy": "silent_one",
+      "file": "heavy_stuff.scd",
+      "date": "2017-02-01",
+      "year": "2017",
+      "tempo": 1.88,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2044,
+      "ugens": [
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_engine_gold",
+      "label": "engine_gold (~engine)",
+      "proxy": "engine",
+      "file": "engine_gold.scd",
+      "date": "2017-02-21",
+      "year": "2017",
+      "tempo": 2.0,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 806,
+      "ugens": [
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_perlin_tone_delayorama",
+      "label": "perlin_tone_delayorama (~formann)",
+      "proxy": "formann",
+      "file": "perlin_tone_delayorama.scd",
+      "date": "2017-02-21",
+      "year": "2017",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 20883,
+      "ugens": [
+        "Formant",
+        "LPF",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_dynKlangs",
+      "label": "dynKlangs (~one)",
+      "proxy": "one",
+      "file": "dynKlangs.scd",
+      "date": "2017-02-21",
+      "year": "2017",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1564,
+      "ugens": [
+        "LFSaw",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_idiotic",
+      "label": "idiotic (~two)",
+      "proxy": "two",
+      "file": "idiotic.scd",
+      "date": "2017-02-21",
+      "year": "2017",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 6640,
+      "ugens": [
+        "Decay2",
+        "Dseq",
+        "Duty",
+        "Formlet",
+        "Impulse",
+        "Select",
+        "TWindex",
+        "VarSaw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_clean_tones",
+      "label": "clean_tones (~one)",
+      "proxy": "one",
+      "file": "clean_tones.scd",
+      "date": "2017-03-04",
+      "year": "2017",
+      "tempo": 0.75,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1285,
+      "ugens": [
+        "Dust",
+        "HPF",
+        "Pulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_dust_tickles",
+      "label": "dust_tickles (~one)",
+      "proxy": "one",
+      "file": "dust_tickles.scd",
+      "date": "2017-03-04",
+      "year": "2017",
+      "tempo": 0.75,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1286,
+      "ugens": [
+        "Dust",
+        "HPF",
+        "Pulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_harms_sweet",
+      "label": "harms_sweet (~one)",
+      "proxy": "one",
+      "file": "harms_sweet.scd",
+      "date": "2017-03-04",
+      "year": "2017",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1967,
+      "ugens": [
+        "LFTri",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_birds_beats",
+      "label": "birds_beats (~stereo_one)",
+      "proxy": "stereo_one",
+      "file": "birds_beats.scd",
+      "date": "2017-03-15",
+      "year": "2017",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 15711,
+      "ugens": [
+        "CombN",
+        "LFNoise2",
+        "LFTri",
+        "Pulse",
+        "Select",
+        "SinOsc",
+        "VarSaw",
+        "XFade2"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_three_quarter",
+      "label": "three_quarter (~ninety_threequarter)",
+      "proxy": "ninety_threequarter",
+      "file": "three_quarter.scd",
+      "date": "2017-03-22",
+      "year": "2017",
+      "tempo": 2.0,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1587,
+      "ugens": [
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_dirtHarmonies",
+      "label": "dirtHarmonies (~one)",
+      "proxy": "one",
+      "file": "dirtHarmonies.scd",
+      "date": "2017-03-26",
+      "year": "2017",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 8449,
+      "ugens": [
+        "BrownNoise",
+        "CombN",
+        "Dust",
+        "Impulse",
+        "LFNoise2",
+        "LFPulse",
+        "LFSaw",
+        "LFTri"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_miracle_grid",
+      "label": "miracle_grid (~dyn)",
+      "proxy": "dyn",
+      "file": "miracle_grid.scd",
+      "date": "2017-03-28",
+      "year": "2017",
+      "tempo": 2.0,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2853,
+      "ugens": [
+        "Klang",
+        "LFNoise2",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_highFreqTicks",
+      "label": "highFreqTicks (~one)",
+      "proxy": "one",
+      "file": "highFreqTicks.scd",
+      "date": "2017-03-28",
+      "year": "2017",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1570,
+      "ugens": [
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_rhytmic_video_ctl",
+      "label": "rhytmic_video_ctl (~kick)",
+      "proxy": "kick",
+      "file": "rhytmic_video_ctl.scd",
+      "date": "2017-04-03",
+      "year": "2017",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 480,
+      "ugens": [
+        "DC"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_remoteOpenObject",
+      "label": "remoteOpenObject (~one)",
+      "proxy": "one",
+      "file": "remoteOpenObject.scd",
+      "date": "2017-04-03",
+      "year": "2017",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 771,
+      "ugens": [
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_sevens",
+      "label": "sevens",
+      "proxy": "sevens",
+      "file": "sevens.scd",
+      "date": "2017-04-09",
+      "year": "2017",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 9773,
+      "ugens": [
+        "CombN",
+        "Compander",
+        "DelayN",
+        "Impulse",
+        "LFNoise0",
+        "LFSaw",
+        "Lag",
+        "LinExp"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_div_seven_beta",
+      "label": "div_seven_beta (~seventh_wave)",
+      "proxy": "seventh_wave",
+      "file": "div_seven_beta.scd",
+      "date": "2017-04-09",
+      "year": "2017",
+      "tempo": 1.17,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2421,
+      "ugens": [
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_jitro",
+      "label": "jitro (~atmo)",
+      "proxy": "atmo",
+      "file": "jitro.scd",
+      "date": "2017-06-14",
+      "year": "2017",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 8424,
+      "ugens": [
+        "Compander",
+        "DelayN",
+        "LFSaw",
+        "LPF",
+        "Limiter",
+        "Resonz",
+        "Vibrato"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_pau2",
+      "label": "pau2 (~one)",
+      "proxy": "one",
+      "file": "pau2.scd",
+      "date": "2017-06-14",
+      "year": "2017",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 789,
+      "ugens": [
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_strange_meetings",
+      "label": "strange_meetings (~one)",
+      "proxy": "one",
+      "file": "strange_meetings.scd",
+      "date": "2017-06-14",
+      "year": "2017",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 876,
+      "ugens": [
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_today",
+      "label": "today (~one)",
+      "proxy": "one",
+      "file": "today.scd",
+      "date": "2017-07-02",
+      "year": "2017",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 6337,
+      "ugens": [
+        "AllpassN",
+        "BPF",
+        "CombN",
+        "Formant",
+        "Impulse",
+        "LFNoise0",
+        "LFNoise1",
+        "LFNoise2"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_luhacovic",
+      "label": "luhacovic (~two)",
+      "proxy": "two",
+      "file": "luhacovic.scd",
+      "date": "2017-07-02",
+      "year": "2017",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3539,
+      "ugens": [
+        "BrownNoise",
+        "Dseq",
+        "Duty",
+        "LFNoise1",
+        "Pulse",
+        "Select",
+        "SinOsc",
+        "VarSaw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_klang",
+      "label": "klang (~one)",
+      "proxy": "one",
+      "file": "klang.scd",
+      "date": "2017-07-23",
+      "year": "2017",
+      "tempo": 1.95,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 4607,
+      "ugens": [
+        "CombN",
+        "Compander",
+        "DelayN",
+        "HPF",
+        "Impulse",
+        "LFNoise2",
+        "LFTri",
+        "Pulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_synchro",
+      "label": "synchro (~one)",
+      "proxy": "one",
+      "file": "synchro.scd",
+      "date": "2017-07-23",
+      "year": "2017",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2782,
+      "ugens": [
+        "CombN",
+        "Compander",
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_polyformat",
+      "label": "polyformat",
+      "proxy": "polyformat",
+      "file": "polyformat.scd",
+      "date": "2017-07-23",
+      "year": "2017",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 14137,
+      "ugens": [
+        "BPF",
+        "Blip",
+        "CombN",
+        "Dseq",
+        "Duty",
+        "HPF",
+        "Impulse",
+        "LFSaw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_deep_awake",
+      "label": "deep_awake (~puls)",
+      "proxy": "puls",
+      "file": "deep_awake.scd",
+      "date": "2017-07-23",
+      "year": "2017",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 5683,
+      "ugens": [
+        "CombC",
+        "HPF",
+        "LFNoise0",
+        "LFPulse",
+        "LinExp",
+        "Pulse",
+        "SinOsc",
+        "Vibrato"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_dustAndBandpass",
+      "label": "dustAndBandpass (~simple)",
+      "proxy": "simple",
+      "file": "dustAndBandpass.scd",
+      "date": "2017-07-23",
+      "year": "2017",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 21251,
+      "ugens": [
+        "BPF",
+        "CombN",
+        "Compander",
+        "DelayN",
+        "Dseq",
+        "Dust",
+        "Duty",
+        "Impulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2017_noiseSaw_0146",
+      "label": "~noiseSaw",
+      "proxy": "noiseSaw",
+      "file": "1501340146_Jul29_Sat_kof17.scd",
+      "date": "2017-07-29",
+      "year": "2017",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 8399,
+      "ugens": [
+        "Dseq",
+        "Duty",
+        "HPF",
+        "LFNoise0",
+        "LPF",
+        "Lag",
+        "Resonz",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2017_one_7413",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1501357413_Jul29_Sat_kof17.scd",
+      "date": "2017-07-29",
+      "year": "2017",
+      "tempo": 1.27,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1631,
+      "ugens": [
+        "Impulse",
+        "Pulse",
+        "ToggleFF"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_midiNotes",
+      "label": "midiNotes (~beep)",
+      "proxy": "beep",
+      "file": "midiNotes.scd",
+      "date": "2017-07-30",
+      "year": "2017",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 880,
+      "ugens": [
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2017_voice_9987",
+      "label": "~voice",
+      "proxy": "voice",
+      "file": "1501589987_Aug01_Tue_kof17.scd",
+      "date": "2017-08-01",
+      "year": "2017",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 35926,
+      "ugens": [
+        "LFNoise2",
+        "LPF",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2017_pulsar_1273",
+      "label": "~pulsar",
+      "proxy": "pulsar",
+      "file": "1502051273_Aug06_Sun_kof17.scd",
+      "date": "2017-08-06",
+      "year": "2017",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1392,
+      "ugens": [
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_cents",
+      "label": "cents (~one)",
+      "proxy": "one",
+      "file": "cents.scd",
+      "date": "2017-09-07",
+      "year": "2017",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 10703,
+      "ugens": [
+        "Impulse",
+        "LFTri",
+        "Select",
+        "SinOsc",
+        "TIRand"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2017_rara_1815",
+      "label": "~rara",
+      "proxy": "rara",
+      "file": "1504971815_Sep09_Sat_kof17.scd",
+      "date": "2017-09-09",
+      "year": "2017",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 799,
+      "ugens": [
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_fibFreq",
+      "label": "fibFreq (~one)",
+      "proxy": "one",
+      "file": "fibFreq.scd",
+      "date": "2017-09-23",
+      "year": "2017",
+      "tempo": 0.8,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 9811,
+      "ugens": [
+        "Compander",
+        "Decay",
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "Impulse",
+        "LFTri",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2017_dust_3737",
+      "label": "~dust",
+      "proxy": "dust",
+      "file": "1507163737_Oct05_Thu_kof17.scd",
+      "date": "2017-10-05",
+      "year": "2017",
+      "tempo": 1.47,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 21250,
+      "ugens": [
+        "BPF",
+        "CombN",
+        "Compander",
+        "DelayN",
+        "Dseq",
+        "Dust",
+        "Duty",
+        "Impulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_compositions",
+      "label": "compositions (~one)",
+      "proxy": "one",
+      "file": "compositions.scd",
+      "date": "2017-10-07",
+      "year": "2017",
+      "tempo": 1.47,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1920,
+      "ugens": [
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_geneve",
+      "label": "geneve (~one)",
+      "proxy": "one",
+      "file": "geneve.scd",
+      "date": "2017-10-07",
+      "year": "2017",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 726,
+      "ugens": [
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_workshop",
+      "label": "workshop (~one)",
+      "proxy": "one",
+      "file": "workshop.scd",
+      "date": "2017-10-07",
+      "year": "2017",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3117,
+      "ugens": [
+        "CombL",
+        "Compander",
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "Impulse",
+        "Pulse",
+        "Select"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2017_sel_2589",
+      "label": "~sel",
+      "proxy": "sel",
+      "file": "1508102589_Oct15_Sun_kof17.scd",
+      "date": "2017-10-15",
+      "year": "2017",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1044,
+      "ugens": [
+        "LFSaw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2017_one_8155",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1508188155_Oct16_Mon_kof17.scd",
+      "date": "2017-10-16",
+      "year": "2017",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 849,
+      "ugens": [
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_switcherChain",
+      "label": "switcherChain (~sel1)",
+      "proxy": "sel1",
+      "file": "switcherChain.scd",
+      "date": "2017-10-16",
+      "year": "2017",
+      "tempo": 1.47,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1208,
+      "ugens": [
+        "LFSaw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2017_ignorants_8182",
+      "label": "~ignorants",
+      "proxy": "ignorants",
+      "file": "1510358182_Nov11_Sat_kof17.scd",
+      "date": "2017-11-10",
+      "year": "2017",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 4539,
+      "ugens": [
+        "LFNoise2",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2017_one_6621",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1510936621_Nov17_Fri_kof17.scd",
+      "date": "2017-11-17",
+      "year": "2017",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 946,
+      "ugens": [
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2017_one_6768",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1510936768_Nov17_Fri_kof17.scd",
+      "date": "2017-11-17",
+      "year": "2017",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 25686,
+      "ugens": [
+        "AllpassN",
+        "CombN",
+        "LFNoise2",
+        "LFTri",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2017_one_1476",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1510941476_Nov17_Fri_kof17.scd",
+      "date": "2017-11-17",
+      "year": "2017",
+      "tempo": 2.17,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 28503,
+      "ugens": [
+        "AllpassN",
+        "CombN",
+        "Impulse",
+        "LFNoise1",
+        "LFTri",
+        "Resonz",
+        "Select",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2017_one_2712",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1511182712_Nov20_Mon_kof17.scd",
+      "date": "2017-11-20",
+      "year": "2017",
+      "tempo": 2.0,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1090,
+      "ugens": [
+        "Decay",
+        "Impulse",
+        "SendTrig",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2017_bbb_1457",
+      "label": "~bbb",
+      "proxy": "bbb",
+      "file": "1511711457_Nov26_Sun_kof17.scd",
+      "date": "2017-11-26",
+      "year": "2017",
+      "tempo": 2.15,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 6226,
+      "ugens": [
+        "CombN",
+        "Dseq",
+        "Duty",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_beatTracker",
+      "label": "beatTracker (~one)",
+      "proxy": "one",
+      "file": "beatTracker.scd",
+      "date": "2017-11-26",
+      "year": "2017",
+      "tempo": 2.12,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1088,
+      "ugens": [
+        "Decay",
+        "Impulse",
+        "SendTrig",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_abs_4712",
+      "label": "~abs",
+      "proxy": "abs",
+      "file": "1514844712_Jan01_Mon_kof18.scd",
+      "date": "2018-01-01",
+      "year": "2018",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 804,
+      "ugens": [
+        "LFDNoise1",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_tempo_tap",
+      "label": "tempo_tap (~beep)",
+      "proxy": "beep",
+      "file": "tempo_tap.scd",
+      "date": "2018-01-08",
+      "year": "2018",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1201,
+      "ugens": [
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_prime_modulos_3",
+      "label": "prime_modulos_3 (~once)",
+      "proxy": "once",
+      "file": "prime_modulos_3.scd",
+      "date": "2018-01-08",
+      "year": "2018",
+      "tempo": 1.52,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 23830,
+      "ugens": [
+        "BPF",
+        "Compander",
+        "Decay",
+        "DelayN",
+        "Dseq",
+        "Dust",
+        "Duty",
+        "Impulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_prime_modulos_4",
+      "label": "prime_modulos_4 (~once2)",
+      "proxy": "once2",
+      "file": "prime_modulos_4.scd",
+      "date": "2018-01-08",
+      "year": "2018",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 15957,
+      "ugens": [
+        "BPF",
+        "Compander",
+        "Decay",
+        "DelayN",
+        "Dust",
+        "Impulse",
+        "LFTri",
+        "LinExp"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_ticky_9336",
+      "label": "~ticky",
+      "proxy": "ticky",
+      "file": "1516319336_Jan19_Fri_kof18.scd",
+      "date": "2018-01-18",
+      "year": "2018",
+      "tempo": 2.02,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 4856,
+      "ugens": [
+        "CombN",
+        "Compander",
+        "DelayN",
+        "PinkNoise",
+        "Pulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_tricking_9239",
+      "label": "~tricking",
+      "proxy": "tricking",
+      "file": "1517669239_Feb03_Sat_kof18.scd",
+      "date": "2018-02-03",
+      "year": "2018",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1435,
+      "ugens": [
+        "LFSaw",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_bit_0968",
+      "label": "~bit",
+      "proxy": "bit",
+      "file": "1517790968_Feb05_Mon_kof18.scd",
+      "date": "2018-02-05",
+      "year": "2018",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 813,
+      "ugens": [
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_one_5027",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1518235027_Feb10_Sat_kof18.scd",
+      "date": "2018-02-10",
+      "year": "2018",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 925,
+      "ugens": [
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_freedom_check",
+      "label": "freedom_check (~one)",
+      "proxy": "one",
+      "file": "freedom_check.scd",
+      "date": "2018-02-10",
+      "year": "2018",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 925,
+      "ugens": [
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_circa_2423",
+      "label": "~circa",
+      "proxy": "circa",
+      "file": "1519362423_Feb23_Fri_kof18.scd",
+      "date": "2018-02-23",
+      "year": "2018",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 938,
+      "ugens": [
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_scheduled_8519",
+      "label": "~scheduled",
+      "proxy": "scheduled",
+      "file": "1519468519_Feb24_Sat_kof18.scd",
+      "date": "2018-02-24",
+      "year": "2018",
+      "tempo": 1.92,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 804,
+      "ugens": [
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_testing_git_8801",
+      "label": "~testing_git",
+      "proxy": "testing_git",
+      "file": "1519468801_Feb24_Sat_kof18.scd",
+      "date": "2018-02-24",
+      "year": "2018",
+      "tempo": 2.0,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 776,
+      "ugens": [
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_cingrlatko_9945",
+      "label": "~cingrlatko",
+      "proxy": "cingrlatko",
+      "file": "1520109945_Mar03_Sat_kof18.scd",
+      "date": "2018-03-03",
+      "year": "2018",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 889,
+      "ugens": [
+        "BrownNoise",
+        "LFSaw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_reborn_1942",
+      "label": "~reborn",
+      "proxy": "reborn",
+      "file": "1520091942_Mar03_Sat_kof18.scd",
+      "date": "2018-03-03",
+      "year": "2018",
+      "tempo": 1.47,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 948,
+      "ugens": [
+        "Formant",
+        "LFSaw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_one_1282",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1520781282_Mar11_Sun_kof18.scd",
+      "date": "2018-03-11",
+      "year": "2018",
+      "tempo": 1.17,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 813,
+      "ugens": [
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_low_6055",
+      "label": "~low",
+      "proxy": "low",
+      "file": "1523176055_Apr08_Sun_kof18.scd",
+      "date": "2018-04-08",
+      "year": "2018",
+      "tempo": 1.22,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2881,
+      "ugens": [
+        "EnvGen",
+        "Impulse",
+        "SinOsc",
+        "VarSaw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_test_2016",
+      "label": "~test",
+      "proxy": "test",
+      "file": "1523822016_Apr15_Sun_kof18.scd",
+      "date": "2018-04-15",
+      "year": "2018",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 4173,
+      "ugens": [
+        "Pulse",
+        "SinOsc",
+        "WhiteNoise"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_one_0121",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1525040121_Apr30_Mon_kof18.scd",
+      "date": "2018-04-29",
+      "year": "2018",
+      "tempo": 1.49,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 27261,
+      "ugens": [
+        "Clip",
+        "Compander",
+        "DelayN",
+        "LFDNoise1",
+        "LFNoise2",
+        "LFSaw",
+        "Lag",
+        "Pulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_one_9463",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1525159463_May01_Tue_kof18.scd",
+      "date": "2018-05-01",
+      "year": "2018",
+      "tempo": 2.03,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3645,
+      "ugens": [
+        "CombN",
+        "LFTri",
+        "LinExp",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_one_7113",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1525267113_May02_Wed_kof18.scd",
+      "date": "2018-05-02",
+      "year": "2018",
+      "tempo": 2.0,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1161,
+      "ugens": [
+        "LFTri",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_one_7634",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1525337634_May03_Thu_kof18.scd",
+      "date": "2018-05-03",
+      "year": "2018",
+      "tempo": 0.75,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1004,
+      "ugens": [
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_one_8277",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1525618277_May06_Sun_kof18.scd",
+      "date": "2018-05-06",
+      "year": "2018",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3778,
+      "ugens": [
+        "LinExp",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_one_5497",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1527325497_May26_Sat_kof18.scd",
+      "date": "2018-05-26",
+      "year": "2018",
+      "tempo": 2.02,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 10410,
+      "ugens": [
+        "Decay",
+        "Dseq",
+        "Duty",
+        "Impulse",
+        "SinOsc",
+        "VarSaw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_one_0616",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1527760616_May31_Thu_kof18.scd",
+      "date": "2018-05-31",
+      "year": "2018",
+      "tempo": 2.0,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 798,
+      "ugens": [
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_one_8785",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1528318785_Jun06_Wed_kof18.scd",
+      "date": "2018-06-06",
+      "year": "2018",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 7159,
+      "ugens": [
+        "BPF",
+        "CombC",
+        "Dseq",
+        "Duty",
+        "Impulse",
+        "LFPulse",
+        "LFTri",
+        "LPF"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_one_3525",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1528383525_Jun07_Thu_kof18.scd",
+      "date": "2018-06-07",
+      "year": "2018",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 947,
+      "ugens": [
+        "SinOsc",
+        "WhiteNoise"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_one_0179",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1528390179_Jun07_Thu_kof18.scd",
+      "date": "2018-06-07",
+      "year": "2018",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 862,
+      "ugens": [
+        "Pulse",
+        "VarSaw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_oneone_1611",
+      "label": "~oneone",
+      "proxy": "oneone",
+      "file": "1528501611_Jun09_Sat_kof18.scd",
+      "date": "2018-06-08",
+      "year": "2018",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1433,
+      "ugens": [
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_switcherDox",
+      "label": "switcherDox (~one)",
+      "proxy": "one",
+      "file": "switcherDox.scd",
+      "date": "2018-06-09",
+      "year": "2018",
+      "tempo": 2.0,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 945,
+      "ugens": [
+        "SinOsc",
+        "WhiteNoise"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_one_1656",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1529171656_Jun16_Sat_kof18.scd",
+      "date": "2018-06-16",
+      "year": "2018",
+      "tempo": 2.0,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 8086,
+      "ugens": [
+        "BPF",
+        "Dseq",
+        "Duty",
+        "LFTri",
+        "LPF",
+        "Lag",
+        "LinExp",
+        "Normalizer"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_one_8825",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1529348825_Jun18_Mon_kof18.scd",
+      "date": "2018-06-18",
+      "year": "2018",
+      "tempo": 2.0,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 5571,
+      "ugens": [
+        "BPF",
+        "BrownNoise",
+        "Compander",
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "LocalIn",
+        "LocalOut"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_one_3523",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1529753523_Jun23_Sat_kof18.scd",
+      "date": "2018-06-23",
+      "year": "2018",
+      "tempo": 2.0,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 7025,
+      "ugens": [
+        "BPF",
+        "Dseq",
+        "Duty",
+        "LFSaw",
+        "Pulse",
+        "RLPF",
+        "SinOsc",
+        "VarSaw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_one_0233",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1531080233_Jul08_Sun_kof18.scd",
+      "date": "2018-07-08",
+      "year": "2018",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 11099,
+      "ugens": [
+        "CombC",
+        "Dseq",
+        "Duty",
+        "Formant",
+        "LFSaw",
+        "LPF",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_one_6452",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1531496452_Jul13_Fri_kof18.scd",
+      "date": "2018-07-13",
+      "year": "2018",
+      "tempo": 1.25,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 5356,
+      "ugens": [
+        "AllpassN",
+        "Compander",
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "LFSaw",
+        "LPF",
+        "LinExp"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_test_5159",
+      "label": "~test",
+      "proxy": "test",
+      "file": "1531515159_Jul13_Fri_kof18.scd",
+      "date": "2018-07-13",
+      "year": "2018",
+      "tempo": 1.56,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 8707,
+      "ugens": [
+        "BrownNoise",
+        "CombC",
+        "Dseq",
+        "Duty",
+        "LFNoise1",
+        "LFNoise2",
+        "LFPulse",
+        "LFSaw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_larpa_8990",
+      "label": "~larpa",
+      "proxy": "larpa",
+      "file": "1531618990_Jul15_Sun_kof18.scd",
+      "date": "2018-07-15",
+      "year": "2018",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 22603,
+      "ugens": [
+        "LFTri",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_asd_1947",
+      "label": "~asd",
+      "proxy": "asd",
+      "file": "1532521947_Jul25_Wed_kof18.scd",
+      "date": "2018-07-25",
+      "year": "2018",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 35057,
+      "ugens": [
+        "AllpassC",
+        "CombC",
+        "HPF",
+        "LFNoise2",
+        "LFPulse",
+        "LFSaw",
+        "LPF",
+        "Normalizer"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_one_5119",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1532625119_Jul26_Thu_kof18.scd",
+      "date": "2018-07-26",
+      "year": "2018",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 768,
+      "ugens": [
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_one_3623",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1532803623_Jul28_Sat_kof18.scd",
+      "date": "2018-07-28",
+      "year": "2018",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 12714,
+      "ugens": [
+        "AllpassC",
+        "Formant",
+        "LFNoise1",
+        "LFTri",
+        "LPF",
+        "SinOsc",
+        "WhiteNoise"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_highDetune_8560",
+      "label": "~highDetune",
+      "proxy": "highDetune",
+      "file": "1533318560_Aug03_Fri_kof18.scd",
+      "date": "2018-08-03",
+      "year": "2018",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3645,
+      "ugens": [
+        "Dseq",
+        "Duty",
+        "FSinOsc",
+        "Select",
+        "SinOsc",
+        "XFade2"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_kick_6100",
+      "label": "~kick",
+      "proxy": "kick",
+      "file": "1533926100_Aug10_Fri_kof18.scd",
+      "date": "2018-08-10",
+      "year": "2018",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3893,
+      "ugens": [
+        "BPF",
+        "CombL",
+        "Dseq",
+        "Duty",
+        "LFPulse",
+        "LFSaw",
+        "LFTri",
+        "Pulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_one_2146",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1534022146_Aug11_Sat_kof18.scd",
+      "date": "2018-08-11",
+      "year": "2018",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 4624,
+      "ugens": [
+        "LFSaw",
+        "Pulse",
+        "SinOsc",
+        "WhiteNoise"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_writer_0274",
+      "label": "~writer",
+      "proxy": "writer",
+      "file": "1533980274_Aug11_Sat_kof18.scd",
+      "date": "2018-08-11",
+      "year": "2018",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 39787,
+      "ugens": [
+        "AllpassC",
+        "Compander",
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "Pulse",
+        "RLPF"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_atanInv_2006",
+      "label": "~atanInv",
+      "proxy": "atanInv",
+      "file": "1535352006_Aug27_Mon_kof18.scd",
+      "date": "2018-08-27",
+      "year": "2018",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 28797,
+      "ugens": [
+        "CombC",
+        "Compander",
+        "DelayN",
+        "Dust",
+        "LFTri",
+        "LPF",
+        "LinExp",
+        "Normalizer"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_dart_6698",
+      "label": "~dart",
+      "proxy": "dart",
+      "file": "1536786698_Sep12_Wed_kof18.scd",
+      "date": "2018-09-12",
+      "year": "2018",
+      "tempo": 1.12,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1180,
+      "ugens": [
+        "EnvGen",
+        "Impulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_one_3710",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1539193710_Oct10_Wed_kof18.scd",
+      "date": "2018-10-10",
+      "year": "2018",
+      "tempo": 2.02,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 4445,
+      "ugens": [
+        "CombL",
+        "Dseq",
+        "Duty",
+        "Impulse",
+        "LFNoise2",
+        "LPF",
+        "MoogFF",
+        "Pluck"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_one_4861",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1540664861_Oct27_Sat_kof18.scd",
+      "date": "2018-10-27",
+      "year": "2018",
+      "tempo": 2.02,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 925,
+      "ugens": [
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_a_2881",
+      "label": "~a",
+      "proxy": "a",
+      "file": "1542592881_Nov19_Mon_kof18.scd",
+      "date": "2018-11-19",
+      "year": "2018",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1592,
+      "ugens": [
+        "CombN",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_aa_4575",
+      "label": "~aa",
+      "proxy": "aa",
+      "file": "1542834575_Nov21_Wed_kof18.scd",
+      "date": "2018-11-21",
+      "year": "2018",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 767,
+      "ugens": [
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_ode_0312",
+      "label": "~ode",
+      "proxy": "ode",
+      "file": "1542950312_Nov23_Fri_kof18.scd",
+      "date": "2018-11-23",
+      "year": "2018",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1332,
+      "ugens": [
+        "LFSaw",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_snth_1134",
+      "label": "~snth",
+      "proxy": "snth",
+      "file": "1543081134_Nov24_Sat_kof18.scd",
+      "date": "2018-11-24",
+      "year": "2018",
+      "tempo": 2.12,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1218,
+      "ugens": [
+        "ClipNoise",
+        "LFPulse",
+        "LFSaw",
+        "Normalizer",
+        "Pulse",
+        "Resonz"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2018_reco_7501",
+      "label": "~reco",
+      "proxy": "reco",
+      "file": "1544637501_Dec12_Wed_kof18.scd",
+      "date": "2018-12-12",
+      "year": "2018",
+      "tempo": 2.0,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 768,
+      "ugens": [
+        "LFSaw",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2dFieldVosc",
+      "label": "2dFieldVosc (~one)",
+      "proxy": "one",
+      "file": "2dFieldVosc.scd",
+      "date": "2018-12-21",
+      "year": "2018",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 7262,
+      "ugens": [
+        "BPF",
+        "LFSaw",
+        "Select",
+        "SinOsc",
+        "VOsc",
+        "XFade2"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2019_one_6644",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1547586644_Jan15_Tue_kof19.scd",
+      "date": "2019-01-15",
+      "year": "2019",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 60080,
+      "ugens": [
+        "Compander",
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "LFTri",
+        "LPF",
+        "Select",
+        "VOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_asd",
+      "label": "asd (~one)",
+      "proxy": "one",
+      "file": "asd.scd",
+      "date": "2019-01-19",
+      "year": "2019",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 20766,
+      "ugens": [
+        "BPF",
+        "Compander",
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "LFTri",
+        "Lag",
+        "Normalizer"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2019_one_5274",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1552775274_Mar16_Sat_kof19.scd",
+      "date": "2019-03-16",
+      "year": "2019",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 852,
+      "ugens": [
+        "LFSaw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2019_one2_5274",
+      "label": "~one2",
+      "proxy": "one2",
+      "file": "1553795274_Mar28_Thu_kof19.scd",
+      "date": "2019-03-28",
+      "year": "2019",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2081,
+      "ugens": [
+        "LFSaw",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2019_one_4412",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1555094412_Apr12_Fri_kof19.scd",
+      "date": "2019-04-12",
+      "year": "2019",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2864,
+      "ugens": [
+        "BrownNoise",
+        "Compander",
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "HPF",
+        "Impulse",
+        "LFNoise1"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2019_puls_9821",
+      "label": "~puls",
+      "proxy": "puls",
+      "file": "1555359821_Apr15_Mon_kof19.scd",
+      "date": "2019-04-15",
+      "year": "2019",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 47967,
+      "ugens": [
+        "BPF",
+        "LFPulse",
+        "Pulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2019_one_7561",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1555527561_Apr17_Wed_kof19.scd",
+      "date": "2019-04-17",
+      "year": "2019",
+      "tempo": 2.06,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1148,
+      "ugens": [
+        "LFSaw",
+        "Pulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2019_one_8467",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1556468467_Apr28_Sun_kof19.scd",
+      "date": "2019-04-28",
+      "year": "2019",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1347,
+      "ugens": [
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2019_a_5725",
+      "label": "~a",
+      "proxy": "a",
+      "file": "1558375725_May20_Mon_kof19.scd",
+      "date": "2019-05-20",
+      "year": "2019",
+      "tempo": 2.01,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 4250,
+      "ugens": [
+        "LinExp",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2019_litmus_3548",
+      "label": "~litmus",
+      "proxy": "litmus",
+      "file": "1558383548_May20_Mon_kof19.scd",
+      "date": "2019-05-20",
+      "year": "2019",
+      "tempo": 2.0,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 4472,
+      "ugens": [
+        "Dseq",
+        "Duty",
+        "Select",
+        "SinOsc",
+        "XFade2"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2019_one_8549",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1558378549_May20_Mon_kof19.scd",
+      "date": "2019-05-20",
+      "year": "2019",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 951,
+      "ugens": [
+        "HPF",
+        "LPF",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2019_one_7890",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1559417890_Jun01_Sat_kof19.scd",
+      "date": "2019-06-01",
+      "year": "2019",
+      "tempo": 2.0,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2483,
+      "ugens": [
+        "CombL",
+        "Dseq",
+        "Duty",
+        "LFNoise1",
+        "LFSaw",
+        "Pulse",
+        "Resonz"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2019_one_9918",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1559599918_Jun04_Tue_kof19.scd",
+      "date": "2019-06-03",
+      "year": "2019",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 5293,
+      "ugens": [
+        "BrownNoise",
+        "CombL",
+        "Dseq",
+        "Duty",
+        "Impulse",
+        "Pluck",
+        "Select",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2019_saw_4091",
+      "label": "~saw",
+      "proxy": "saw",
+      "file": "1560694091_Jun16_Sun_kof19.scd",
+      "date": "2019-06-16",
+      "year": "2019",
+      "tempo": 2.02,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3446,
+      "ugens": [
+        "Compander",
+        "DelayN",
+        "LFNoise1",
+        "LFSaw",
+        "LPF",
+        "Resonz",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2019_one_1645",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1561381645_Jun24_Mon_kof19.scd",
+      "date": "2019-06-24",
+      "year": "2019",
+      "tempo": 2.02,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2062,
+      "ugens": [
+        "LFSaw",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_nagraCompensator",
+      "label": "nagraCompensator (~pilot)",
+      "proxy": "pilot",
+      "file": "nagraCompensator.scd",
+      "date": "2019-07-17",
+      "year": "2019",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 568,
+      "ugens": [
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2019_one_6935",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1563796935_Jul22_Mon_kof19.scd",
+      "date": "2019-07-22",
+      "year": "2019",
+      "tempo": 2.08,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 733,
+      "ugens": [
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2019_one_0028",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1563880028_Jul23_Tue_kof19.scd",
+      "date": "2019-07-23",
+      "year": "2019",
+      "tempo": 0.83,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 42868,
+      "ugens": [
+        "CombN",
+        "Dust",
+        "LFSaw",
+        "LFTri",
+        "LinExp",
+        "Normalizer",
+        "Pulse",
+        "Resonz"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2019_one_4051",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1563904051_Jul23_Tue_kof19.scd",
+      "date": "2019-07-23",
+      "year": "2019",
+      "tempo": 2.0,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 5054,
+      "ugens": [
+        "LFTri",
+        "LPF",
+        "SinOsc",
+        "WhiteNoise"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2019_drive_9428",
+      "label": "~drive",
+      "proxy": "drive",
+      "file": "1565669428_Aug13_Tue_kof19.scd",
+      "date": "2019-08-13",
+      "year": "2019",
+      "tempo": 2.0,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 5252,
+      "ugens": [
+        "CombL",
+        "LFSaw",
+        "Pulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2019_one_2719",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1566132719_Aug18_Sun_kof19.scd",
+      "date": "2019-08-18",
+      "year": "2019",
+      "tempo": 1.47,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 17016,
+      "ugens": [
+        "CombL",
+        "GVerb",
+        "LFPulse",
+        "LFTri",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2019_one_7014",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1568157014_Sep11_Wed_kof19.scd",
+      "date": "2019-09-10",
+      "year": "2019",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 768,
+      "ugens": [
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2019_one_0693",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1568490693_Sep14_Sat_kof19.scd",
+      "date": "2019-09-14",
+      "year": "2019",
+      "tempo": 1.16,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 14229,
+      "ugens": [
+        "AllpassN",
+        "BPF",
+        "BrownNoise",
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "LFTri",
+        "Lag"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2019_one_3620",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1569053620_Sep21_Sat_kof19.scd",
+      "date": "2019-09-21",
+      "year": "2019",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 6532,
+      "ugens": [
+        "CombC",
+        "CombN",
+        "DelayL",
+        "Dust",
+        "LFSaw",
+        "LPF",
+        "MoogFF",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2019_one_5002",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1569675002_Sep28_Sat_kof19.scd",
+      "date": "2019-09-28",
+      "year": "2019",
+      "tempo": 2.31,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 7052,
+      "ugens": [
+        "DelayL",
+        "GrayNoise",
+        "LFSaw",
+        "LinExp",
+        "Pulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2019_one_5630",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1569875630_Sep30_Mon_kof19.scd",
+      "date": "2019-09-30",
+      "year": "2019",
+      "tempo": 2.31,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 12521,
+      "ugens": [
+        "CombL",
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "GrayNoise",
+        "LPF",
+        "Lag",
+        "LocalIn"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2019_one_0772",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1573330772_Nov09_Sat_kof19.scd",
+      "date": "2019-11-09",
+      "year": "2019",
+      "tempo": 1.47,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 6527,
+      "ugens": [
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "LFTri",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_hol",
+      "label": "hol (~one)",
+      "proxy": "one",
+      "file": "hol.scd",
+      "date": "2019-11-09",
+      "year": "2019",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3073,
+      "ugens": [
+        "Dseq",
+        "Duty",
+        "LFSaw",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2019_one_8466",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1574488466_Nov23_Sat_kof19.scd",
+      "date": "2019-11-23",
+      "year": "2019",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1929,
+      "ugens": [
+        "Dseq",
+        "Duty",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2019_glasses_1441",
+      "label": "~glasses",
+      "proxy": "glasses",
+      "file": "1575071441_Nov30_Sat_kof19.scd",
+      "date": "2019-11-29",
+      "year": "2019",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 810,
+      "ugens": [
+        "LFSaw",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2019_lr_1278",
+      "label": "~lr",
+      "proxy": "lr",
+      "file": "1575211278_Dec01_Sun_kof19.scd",
+      "date": "2019-12-01",
+      "year": "2019",
+      "tempo": 2.02,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1385,
+      "ugens": [
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2019_saw_1233",
+      "label": "~saw",
+      "proxy": "saw",
+      "file": "1576071233_Dec11_Wed_kof19.scd",
+      "date": "2019-12-11",
+      "year": "2019",
+      "tempo": 2.25,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1671,
+      "ugens": [
+        "Dseq",
+        "Duty",
+        "LFSaw",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2020_one_7422",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1578767422_Jan11_Sat_kof20.scd",
+      "date": "2020-01-11",
+      "year": "2020",
+      "tempo": 2.02,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 4548,
+      "ugens": [
+        "LFPulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2020_one_6890",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1579096890_Jan15_Wed_kof20.scd",
+      "date": "2020-01-15",
+      "year": "2020",
+      "tempo": 1.48,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2264,
+      "ugens": [
+        "Dseq",
+        "Duty",
+        "LFTri",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2020_one_0908",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1580600908_Feb02_Sun_kof20.scd",
+      "date": "2020-02-01",
+      "year": "2020",
+      "tempo": 2.13,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 9470,
+      "ugens": [
+        "Dseq",
+        "Duty",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2020_four_3444",
+      "label": "~four",
+      "proxy": "four",
+      "file": "1581283444_Feb09_Sun_kof20.scd",
+      "date": "2020-02-09",
+      "year": "2020",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1371,
+      "ugens": [
+        "LFPulse",
+        "LFSaw",
+        "LFTri",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_today2",
+      "label": "today2 (~a)",
+      "proxy": "a",
+      "file": "today2.scd",
+      "date": "2020-02-16",
+      "year": "2020",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 39005,
+      "ugens": [
+        "LFSaw",
+        "LFTri",
+        "LPF",
+        "Lag",
+        "Normalizer",
+        "PinkNoise",
+        "Select",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2020_one_1306",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1582021306_Feb18_Tue_kof20.scd",
+      "date": "2020-02-18",
+      "year": "2020",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 798,
+      "ugens": [
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_astralUnit3",
+      "label": "astralUnit3 (~three)",
+      "proxy": "three",
+      "file": "astralUnit3.scd",
+      "date": "2020-03-09",
+      "year": "2020",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 766,
+      "ugens": [
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2020_dron_4487",
+      "label": "~dron",
+      "proxy": "dron",
+      "file": "1584464487_Mar17_Tue_kof20.scd",
+      "date": "2020-03-17",
+      "year": "2020",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2406,
+      "ugens": [
+        "CombN",
+        "Dseq",
+        "Duty",
+        "LFTri",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2020_one_6332",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1584576332_Mar19_Thu_kof20.scd",
+      "date": "2020-03-19",
+      "year": "2020",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2509,
+      "ugens": [
+        "Compander",
+        "DelayN",
+        "LFSaw",
+        "LFTri",
+        "Pulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2020_tunelog_7321",
+      "label": "~tunelog",
+      "proxy": "tunelog",
+      "file": "1584577321_Mar19_Thu_kof20.scd",
+      "date": "2020-03-19",
+      "year": "2020",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 10960,
+      "ugens": [
+        "Decay",
+        "Dseq",
+        "Duty",
+        "Impulse",
+        "LFNoise1",
+        "LFTri",
+        "Lag",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2020_asus_googles_test_3199",
+      "label": "~asus_googles_test",
+      "proxy": "asus_googles_test",
+      "file": "1585783199_Apr02_Thu_kof20.scd",
+      "date": "2020-04-01",
+      "year": "2020",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 518,
+      "ugens": [
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2020_one_3776",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1585753776_Apr01_Wed_kof20.scd",
+      "date": "2020-04-01",
+      "year": "2020",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 526,
+      "ugens": [
+        "LFPulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2020_test_1385",
+      "label": "~test",
+      "proxy": "test",
+      "file": "1585901385_Apr03_Fri_kof20.scd",
+      "date": "2020-04-03",
+      "year": "2020",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 726,
+      "ugens": [
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2020_one_1002",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1598941002_Sep01_Tue_kof20.scd",
+      "date": "2020-09-01",
+      "year": "2020",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1778,
+      "ugens": [
+        "LFSaw",
+        "LinExp",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2020_one_0690",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1602140690_Oct08_Thu_kof20.scd",
+      "date": "2020-10-08",
+      "year": "2020",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 8558,
+      "ugens": [
+        "CombL",
+        "LFSaw",
+        "LPF",
+        "LinExp",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2020_one_4182",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1603904182_Oct28_Wed_kof20.scd",
+      "date": "2020-10-28",
+      "year": "2020",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 6238,
+      "ugens": [
+        "LFPulse",
+        "LFSaw",
+        "LPF",
+        "LinExp",
+        "Pulse",
+        "Select",
+        "XFade2"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2020_pulse_0203",
+      "label": "~pulse",
+      "proxy": "pulse",
+      "file": "1605370203_Nov14_Sat_kof20.scd",
+      "date": "2020-11-14",
+      "year": "2020",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1218,
+      "ugens": [
+        "LFSaw",
+        "Pulse",
+        "RLPF",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2020_one_9091",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1606299091_Nov25_Wed_kof20.scd",
+      "date": "2020-11-25",
+      "year": "2020",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 11103,
+      "ugens": [
+        "LFPulse",
+        "Lag",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2021_one_1124",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1609621124_Jan02_Sat_kof21.scd",
+      "date": "2021-01-02",
+      "year": "2021",
+      "tempo": 0.73,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3994,
+      "ugens": [
+        "CombL",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2021_one_3681",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1610223681_Jan09_Sat_kof21.scd",
+      "date": "2021-01-09",
+      "year": "2021",
+      "tempo": 1.07,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 31078,
+      "ugens": [
+        "LFSaw",
+        "LPF",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2021_lf_4199",
+      "label": "~lf",
+      "proxy": "lf",
+      "file": "1612434199_Feb04_Thu_kof21.scd",
+      "date": "2021-02-04",
+      "year": "2021",
+      "tempo": 2.0,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2698,
+      "ugens": [
+        "HPF",
+        "LFPulse",
+        "LFSaw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2021_one_2957",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1614792957_Mar03_Wed_kof21.scd",
+      "date": "2021-03-03",
+      "year": "2021",
+      "tempo": 0.99,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2497,
+      "ugens": [
+        "DelayL",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2021_one_9749",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1615229749_Mar08_Mon_kof21.scd",
+      "date": "2021-03-08",
+      "year": "2021",
+      "tempo": 0.99,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3209,
+      "ugens": [
+        "CombL",
+        "LFSaw",
+        "LFTri",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_nevim",
+      "label": "nevim (~a)",
+      "proxy": "a",
+      "file": "nevim.scd",
+      "date": "2021-03-13",
+      "year": "2021",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3452,
+      "ugens": [
+        "AllpassC",
+        "LFTri",
+        "LinExp",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2021_one_9732",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1615629732_Mar13_Sat_kof21.scd",
+      "date": "2021-03-13",
+      "year": "2021",
+      "tempo": 1.01,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2975,
+      "ugens": [
+        "Dseq",
+        "Duty",
+        "LFTri",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2021_one_7836",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1616247836_Mar20_Sat_kof21.scd",
+      "date": "2021-03-20",
+      "year": "2021",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2054,
+      "ugens": [
+        "LFSaw",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2021_one_8302",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1616528302_Mar23_Tue_kof21.scd",
+      "date": "2021-03-23",
+      "year": "2021",
+      "tempo": 2.02,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 37082,
+      "ugens": [
+        "LFTri",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2021_harmonics_3513",
+      "label": "~harmonics",
+      "proxy": "harmonics",
+      "file": "1616603513_Mar24_Wed_kof21.scd",
+      "date": "2021-03-24",
+      "year": "2021",
+      "tempo": 2.02,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 4705,
+      "ugens": [
+        "LFTri",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2021_one_7472",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1616787472_Mar26_Fri_kof21.scd",
+      "date": "2021-03-26",
+      "year": "2021",
+      "tempo": 1.01,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 4548,
+      "ugens": [
+        "CombN",
+        "Decay2",
+        "Dseq",
+        "Duty",
+        "Impulse",
+        "SinOsc",
+        "Vibrato"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2021_one_6239",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1617386239_Apr02_Fri_kof21.scd",
+      "date": "2021-04-02",
+      "year": "2021",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1717,
+      "ugens": [
+        "Decay",
+        "Impulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2021_one_3441",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1628533441_srp09_Po_kof21.scd",
+      "date": "2021-08-09",
+      "year": "2021",
+      "tempo": 2.06,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 6051,
+      "ugens": [
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2021_dry_6497",
+      "label": "~dry",
+      "proxy": "dry",
+      "file": "1628786497_srp12_Čt_kof21.scd",
+      "date": "2021-08-12",
+      "year": "2021",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1900,
+      "ugens": [
+        "Pulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2021_one_1257",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1633201257_Oct02_Sat_kof21.scd",
+      "date": "2021-10-02",
+      "year": "2021",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2320,
+      "ugens": [
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2021_one_7434",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1633547434_Oct06_Wed_kof21.scd",
+      "date": "2021-10-06",
+      "year": "2021",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 932,
+      "ugens": [
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2021_one_7245",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1637587245_Nov22_Mon_kof21.scd",
+      "date": "2021-11-22",
+      "year": "2021",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 768,
+      "ugens": [
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2021_one_6013",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1637606013_Nov22_Mon_kof21.scd",
+      "date": "2021-11-22",
+      "year": "2021",
+      "tempo": 0.97,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 8134,
+      "ugens": [
+        "CombL",
+        "Dseq",
+        "Duty",
+        "HPF",
+        "LFPulse",
+        "LFSaw",
+        "LPF",
+        "Pulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2021_one_6723",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1638126723_Nov28_Sun_kof21.scd",
+      "date": "2021-11-28",
+      "year": "2021",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 5393,
+      "ugens": [
+        "CombL",
+        "Dseq",
+        "Duty",
+        "LFNoise2",
+        "LFTri",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2021_player_6094",
+      "label": "~player",
+      "proxy": "player",
+      "file": "1638716094_Dec05_Sun_kof21.scd",
+      "date": "2021-12-05",
+      "year": "2021",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 21584,
+      "ugens": [
+        "Compander",
+        "Decay",
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "Impulse",
+        "LFSaw",
+        "Pulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2021_one_1051",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1639771051_Dec17_Fri_kof21.scd",
+      "date": "2021-12-17",
+      "year": "2021",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2527,
+      "ugens": [
+        "Dseq",
+        "Duty",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2021_one_0537",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1640790537_Dec29_Wed_kof21.scd",
+      "date": "2021-12-29",
+      "year": "2021",
+      "tempo": 2.02,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 6598,
+      "ugens": [
+        "CombL",
+        "Dseq",
+        "Duty",
+        "LFNoise2",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2022_one_9241",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1642779241_Jan21_Fri_kof22.scd",
+      "date": "2022-01-21",
+      "year": "2022",
+      "tempo": 2.02,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 20203,
+      "ugens": [
+        "BPF",
+        "CombL",
+        "Dseq",
+        "Duty",
+        "GVerb",
+        "LFNoise2",
+        "LinExp",
+        "Pulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2022_one_0389",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1644090389_Feb05_Sat_kof22.scd",
+      "date": "2022-02-05",
+      "year": "2022",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 768,
+      "ugens": [
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2022_one_7599",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1644927599_Feb15_Tue_kof22.scd",
+      "date": "2022-02-15",
+      "year": "2022",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 849,
+      "ugens": [
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2022_one_6834",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1644936834_Feb15_Tue_kof22.scd",
+      "date": "2022-02-15",
+      "year": "2022",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 954,
+      "ugens": [
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2022_one_9402",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1645559402_Feb22_Tue_kof22.scd",
+      "date": "2022-02-22",
+      "year": "2022",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 814,
+      "ugens": [
+        "Pulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2022_one_3614",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1646213614_Mar02_Wed_kof22.scd",
+      "date": "2022-03-02",
+      "year": "2022",
+      "tempo": 2.02,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1297,
+      "ugens": [
+        "CombN",
+        "LFSaw",
+        "Lag",
+        "LinExp",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2022_one_2595",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1647182595_Mar13_Sun_kof22.scd",
+      "date": "2022-03-13",
+      "year": "2022",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 766,
+      "ugens": [
+        "Impulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2022_one_5911",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1647425911_Mar16_Wed_kof22.scd",
+      "date": "2022-03-16",
+      "year": "2022",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2990,
+      "ugens": [
+        "Decay",
+        "Dseq",
+        "Duty",
+        "Impulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2022_one_1814",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1647431814_Mar16_Wed_kof22.scd",
+      "date": "2022-03-16",
+      "year": "2022",
+      "tempo": 2.02,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 4313,
+      "ugens": [
+        "Decay2",
+        "Dseq",
+        "Duty",
+        "Impulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2022_one_2840",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1650232840_Apr18_Mon_kof22.scd",
+      "date": "2022-04-17",
+      "year": "2022",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 798,
+      "ugens": [
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2022_one_8968",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1652728968_May16_Mon_kof22.scd",
+      "date": "2022-05-16",
+      "year": "2022",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 7108,
+      "ugens": [
+        "CombN",
+        "Decay",
+        "Dseq",
+        "Duty",
+        "Impulse",
+        "LFSaw",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2022_cosmic_3129",
+      "label": "~cosmic",
+      "proxy": "cosmic",
+      "file": "1655313129_Jun15_Wed_kof22.scd",
+      "date": "2022-06-15",
+      "year": "2022",
+      "tempo": 0.86,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1704,
+      "ugens": [
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2022_one_9197",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1656519197_Jun29_Wed_kof22.scd",
+      "date": "2022-06-29",
+      "year": "2022",
+      "tempo": 2.23,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3876,
+      "ugens": [
+        "Compander",
+        "Dseq",
+        "Duty",
+        "LFTri",
+        "Lag",
+        "LinExp",
+        "PinkNoise",
+        "Pulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2022_one_0119",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1657810119_Jul14_Thu_kof22.scd",
+      "date": "2022-07-14",
+      "year": "2022",
+      "tempo": 2.02,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 884,
+      "ugens": [
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2022_one_7968",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1658147968_Jul18_Mon_kof22.scd",
+      "date": "2022-07-18",
+      "year": "2022",
+      "tempo": 0.99,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2408,
+      "ugens": [
+        "Decay",
+        "Dust",
+        "Impulse",
+        "Pulse",
+        "SinOsc",
+        "WhiteNoise"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2022_one_8088",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1664478088_Sep29_Thu_kof22.scd",
+      "date": "2022-09-29",
+      "year": "2022",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 65389,
+      "ugens": [
+        "CombL",
+        "Compander",
+        "Decay",
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "GVerb",
+        "HPF"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2022_wiki_9585",
+      "label": "~wiki",
+      "proxy": "wiki",
+      "file": "1664619585_Oct01_Sat_kof22.scd",
+      "date": "2022-10-01",
+      "year": "2022",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3471,
+      "ugens": [
+        "Dseq",
+        "Duty",
+        "EnvGen",
+        "Impulse",
+        "Select",
+        "SinOsc",
+        "TIRand"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2022_one_3007",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1668153007_Nov11_Fri_kof22.scd",
+      "date": "2022-11-11",
+      "year": "2022",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 4843,
+      "ugens": [
+        "LFSaw",
+        "RLPF",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_primerun",
+      "label": "primerun (~one)",
+      "proxy": "one",
+      "file": "primerun.scd",
+      "date": "2022-11-11",
+      "year": "2022",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 65384,
+      "ugens": [
+        "CombL",
+        "Compander",
+        "Decay",
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "GVerb",
+        "HPF"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2022_test_0823",
+      "label": "~test",
+      "proxy": "test",
+      "file": "1670880823_Dec12_Mon_kof22.scd",
+      "date": "2022-12-12",
+      "year": "2022",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 14082,
+      "ugens": [
+        "Compander",
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "GVerb",
+        "LPF",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2022_one_1486",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1671961486_Dec25_Sun_kof22.scd",
+      "date": "2022-12-25",
+      "year": "2022",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3336,
+      "ugens": [
+        "Dseq",
+        "Duty",
+        "LFSaw",
+        "LPF",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2022_titi_5485",
+      "label": "~titi",
+      "proxy": "titi",
+      "file": "1672045485_Dec26_Mon_kof22.scd",
+      "date": "2022-12-26",
+      "year": "2022",
+      "tempo": 1.83,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2390,
+      "ugens": [
+        "Decay2",
+        "Impulse",
+        "LFNoise1",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2022_one_2888",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1672162888_Dec27_Tue_kof22.scd",
+      "date": "2022-12-27",
+      "year": "2022",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2483,
+      "ugens": [
+        "Decay",
+        "Dseq",
+        "Duty",
+        "Impulse",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2022_one_4913",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1672414913_Dec30_Fri_kof22.scd",
+      "date": "2022-12-30",
+      "year": "2022",
+      "tempo": 1.83,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3380,
+      "ugens": [
+        "Decay",
+        "Impulse",
+        "LFNoise2",
+        "LFSaw",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2023_one_7802",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1672687802_Jan02_Mon_kof23.scd",
+      "date": "2023-01-02",
+      "year": "2023",
+      "tempo": 1.83,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 12920,
+      "ugens": [
+        "CombL",
+        "Compander",
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "LFTri",
+        "LPF",
+        "Lag"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2023_one_6840",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1673686840_Jan14_Sat_kof23.scd",
+      "date": "2023-01-14",
+      "year": "2023",
+      "tempo": 1.83,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 768,
+      "ugens": [
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2023_one_5355",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1674325355_Jan21_Sat_kof23.scd",
+      "date": "2023-01-21",
+      "year": "2023",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 4242,
+      "ugens": [
+        "Dseq",
+        "Duty",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2023_one_4615",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1675374615_Feb02_Thu_kof23.scd",
+      "date": "2023-02-02",
+      "year": "2023",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 768,
+      "ugens": [
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2023_tritone_6995",
+      "label": "~tritone",
+      "proxy": "tritone",
+      "file": "1675366995_Feb02_Thu_kof23.scd",
+      "date": "2023-02-02",
+      "year": "2023",
+      "tempo": 1.83,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 43834,
+      "ugens": [
+        "CombL",
+        "Compander",
+        "Decay",
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "Impulse",
+        "LFNoise1"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2023_twohun_3596",
+      "label": "~twohun",
+      "proxy": "twohun",
+      "file": "1675443596_Feb03_Fri_kof23.scd",
+      "date": "2023-02-03",
+      "year": "2023",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 619,
+      "ugens": [
+        "LFPulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2023_large_0650",
+      "label": "~large",
+      "proxy": "large",
+      "file": "1676650650_Feb17_Fri_kof23.scd",
+      "date": "2023-02-17",
+      "year": "2023",
+      "tempo": 1.83,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 20456,
+      "ugens": [
+        "Dseq",
+        "Duty",
+        "LFSaw",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2023_one_7710",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1678097710_Mar06_Mon_kof23.scd",
+      "date": "2023-03-06",
+      "year": "2023",
+      "tempo": 1.83,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 768,
+      "ugens": [
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_punktum_23_03_10",
+      "label": "punktum_23_03_10 (~one)",
+      "proxy": "one",
+      "file": "punktum_23_03_10.scd",
+      "date": "2023-03-10",
+      "year": "2023",
+      "tempo": 1.83,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3451,
+      "ugens": [
+        "GVerb",
+        "LPF",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_punktum_23_03_10_c",
+      "label": "punktum_23_03_10_c (~select)",
+      "proxy": "select",
+      "file": "punktum_23_03_10_c.scd",
+      "date": "2023-03-10",
+      "year": "2023",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1322,
+      "ugens": [
+        "DC",
+        "LFSaw",
+        "Select",
+        "SinOsc",
+        "WhiteNoise"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2023_overtones_8069",
+      "label": "~overtones",
+      "proxy": "overtones",
+      "file": "1678738069_Mar13_Mon_kof23.scd",
+      "date": "2023-03-13",
+      "year": "2023",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 24273,
+      "ugens": [
+        "CombC",
+        "Compander",
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "GVerb",
+        "HPF",
+        "LFNoise1"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2023_unity_8745",
+      "label": "~unity",
+      "proxy": "unity",
+      "file": "1679148745_Mar18_Sat_kof23.scd",
+      "date": "2023-03-18",
+      "year": "2023",
+      "tempo": 1.0,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 5958,
+      "ugens": [
+        "CombN",
+        "Dseq",
+        "Duty",
+        "GVerb",
+        "LFSaw",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2023_one_9744",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1685619744_01_06_W22_kof23.scd",
+      "date": "2023-06-01",
+      "year": "2023",
+      "tempo": 0.92,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 7052,
+      "ugens": [
+        "Compander",
+        "DelayN",
+        "GVerb",
+        "LFNoise1",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_harmonics_semitones",
+      "label": "harmonics_semitones (~tone)",
+      "proxy": "tone",
+      "file": "harmonics_semitones.scd",
+      "date": "2023-06-13",
+      "year": "2023",
+      "tempo": 0.92,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 16038,
+      "ugens": [
+        "Decay2",
+        "Dseq",
+        "Duty",
+        "Impulse",
+        "LFCub",
+        "LFSaw",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2023_prga_4893",
+      "label": "~prga",
+      "proxy": "prga",
+      "file": "1686744893_2023_06_14_W24_kof23.scd",
+      "date": "2023-06-14",
+      "year": "2023",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3881,
+      "ugens": [
+        "Compander",
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "GVerb",
+        "LFSaw",
+        "LFTri",
+        "Lag"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2023_two_2011",
+      "label": "~two",
+      "proxy": "two",
+      "file": "1686732011_2023_06_14_W24_kof23.scd",
+      "date": "2023-06-14",
+      "year": "2023",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 4390,
+      "ugens": [
+        "BPF",
+        "CombL",
+        "Compander",
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "LFNoise1",
+        "LFSaw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2023_one_4892",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1687014892_2023_06_17_W24_kof23.scd",
+      "date": "2023-06-17",
+      "year": "2023",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1339,
+      "ugens": [
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2023_one_3222",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1687533222_2023_06_23_W25_kof23.scd",
+      "date": "2023-06-23",
+      "year": "2023",
+      "tempo": 1.83,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 5584,
+      "ugens": [
+        "CombC",
+        "Compander",
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "GVerb",
+        "LFTri",
+        "LPF"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2023_one_4548",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1687544548_2023_06_23_W25_kof23.scd",
+      "date": "2023-06-23",
+      "year": "2023",
+      "tempo": 2.0,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 969,
+      "ugens": [
+        "Dseq",
+        "Duty",
+        "Pulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2023_one_5607",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1687545607_2023_06_23_W25_kof23.scd",
+      "date": "2023-06-23",
+      "year": "2023",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1010,
+      "ugens": [
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2023_pulse_2693",
+      "label": "~pulse",
+      "proxy": "pulse",
+      "file": "1687532693_2023_06_23_W25_kof23.scd",
+      "date": "2023-06-23",
+      "year": "2023",
+      "tempo": 2.0,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2958,
+      "ugens": [
+        "LFPulse",
+        "Pulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2023_luck_6270",
+      "label": "~luck",
+      "proxy": "luck",
+      "file": "1688316270_2023_07_02_W26_kof23.scd",
+      "date": "2023-07-02",
+      "year": "2023",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2155,
+      "ugens": [
+        "Dseq",
+        "Duty",
+        "LFSaw",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2023_one_3726",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1688833726_2023_07_08_W27_kof23.scd",
+      "date": "2023-07-08",
+      "year": "2023",
+      "tempo": 0.46,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 51350,
+      "ugens": [
+        "CombC",
+        "Compander",
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "GVerb",
+        "HPF",
+        "LFSaw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2023_one_1201",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1689441201_2023_07_15_W28_kof23.scd",
+      "date": "2023-07-15",
+      "year": "2023",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2150,
+      "ugens": [
+        "BPF",
+        "CombL",
+        "LFSaw",
+        "LPF",
+        "Pulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2023_one_6784",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1689496784_2023_07_16_W28_kof23.scd",
+      "date": "2023-07-16",
+      "year": "2023",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2674,
+      "ugens": [
+        "Dseq",
+        "Duty",
+        "LFSaw",
+        "LFTri",
+        "Vibrato"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2023_one_0234",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1689860234_2023_07_20_W29_kof23.scd",
+      "date": "2023-07-20",
+      "year": "2023",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3104,
+      "ugens": [
+        "CombN",
+        "LFSaw",
+        "LinExp",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2023_one_4808",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1690904808_2023_08_01_W31_kof23.scd",
+      "date": "2023-08-01",
+      "year": "2023",
+      "tempo": 0.92,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2480,
+      "ugens": [
+        "CombN",
+        "Dseq",
+        "Duty",
+        "LFNoise1",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2023_one_8936",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1690908936_2023_08_01_W31_kof23.scd",
+      "date": "2023-08-01",
+      "year": "2023",
+      "tempo": 0.92,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 5397,
+      "ugens": [
+        "CombL",
+        "Dseq",
+        "Duty",
+        "GVerb",
+        "HPF",
+        "In",
+        "LFNoise1",
+        "LPF"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2023_one_2480",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1692812480_2023_08_23_W34_kof23.scd",
+      "date": "2023-08-23",
+      "year": "2023",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1250,
+      "ugens": [
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2023_one_4007",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1693064007_2023_08_26_W34_kof23.scd",
+      "date": "2023-08-26",
+      "year": "2023",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 8427,
+      "ugens": [
+        "CombL",
+        "Compander",
+        "Dseq",
+        "Duty",
+        "GVerb",
+        "HPF",
+        "LFSaw",
+        "LPF"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2023_one_9216",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1694119216_2023_09_07_W36_kof23.scd",
+      "date": "2023-09-07",
+      "year": "2023",
+      "tempo": 0.92,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 7565,
+      "ugens": [
+        "CombL",
+        "CombN",
+        "Compander",
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "GVerb",
+        "HPF"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2023_swipe_0006",
+      "label": "~swipe",
+      "proxy": "swipe",
+      "file": "1694800006_2023_09_15_W37_kof23.scd",
+      "date": "2023-09-15",
+      "year": "2023",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1588,
+      "ugens": [
+        "LFSaw",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2023_one_7750",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1695387750_2023_09_22_W38_kof23.scd",
+      "date": "2023-09-22",
+      "year": "2023",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 27513,
+      "ugens": [
+        "BPF",
+        "CombN",
+        "Compander",
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "GVerb",
+        "LFSaw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2023_zero_1768",
+      "label": "~zero",
+      "proxy": "zero",
+      "file": "1702761768_2023_12_16_W50_kof23.scd",
+      "date": "2023-12-16",
+      "year": "2023",
+      "tempo": 1.83,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1656,
+      "ugens": [
+        "LFSaw",
+        "LinExp",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2023_one_2386",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1703192386_2023_12_21_W51_kof23.scd",
+      "date": "2023-12-21",
+      "year": "2023",
+      "tempo": 0.92,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 5024,
+      "ugens": [
+        "CombL",
+        "Compander",
+        "GVerb",
+        "LFPulse",
+        "LPF",
+        "Limiter",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2024_one_8549",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1704128549_2024_01_01_W01_kof24.scd",
+      "date": "2024-01-01",
+      "year": "2024",
+      "tempo": 0.92,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1291,
+      "ugens": [
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2024_lala_0805",
+      "label": "~lala",
+      "proxy": "lala",
+      "file": "1704990805_2024_01_11_W02_kof24.scd",
+      "date": "2024-01-11",
+      "year": "2024",
+      "tempo": 1.83,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1791,
+      "ugens": [
+        "CombN",
+        "LFSaw",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2024_one_4895",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1705224895_2024_01_14_W02_kof24.scd",
+      "date": "2024-01-14",
+      "year": "2024",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1436,
+      "ugens": [
+        "Fold",
+        "LFSaw",
+        "LPF"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2024_one_9648",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1706359648_2024_01_27_W04_kof24.scd",
+      "date": "2024-01-27",
+      "year": "2024",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 11467,
+      "ugens": [
+        "Decay",
+        "Dseq",
+        "Duty",
+        "GVerb",
+        "Impulse",
+        "LFNoise1",
+        "LFSaw",
+        "LPF"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2024_water_7207",
+      "label": "~water",
+      "proxy": "water",
+      "file": "1708417207_2024_02_20_W08_kof24.scd",
+      "date": "2024-02-20",
+      "year": "2024",
+      "tempo": 0.92,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 29272,
+      "ugens": [
+        "Compander",
+        "DelayN",
+        "Dust",
+        "GVerb",
+        "LFNoise1",
+        "LFSaw",
+        "LFTri",
+        "LinExp"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2024_one_8518",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1709318518_2024_03_01_W09_kof24.scd",
+      "date": "2024-03-01",
+      "year": "2024",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1561,
+      "ugens": [
+        "LFSaw",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2024_pulse_6270",
+      "label": "~pulse",
+      "proxy": "pulse",
+      "file": "1711216270_2024_03_23_W12_kof24.scd",
+      "date": "2024-03-23",
+      "year": "2024",
+      "tempo": 0.92,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 842,
+      "ugens": [
+        "Pulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_zaboSynth",
+      "label": "zaboSynth (~water)",
+      "proxy": "water",
+      "file": "zaboSynth.scd",
+      "date": "2024-03-25",
+      "year": "2024",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 29266,
+      "ugens": [
+        "Compander",
+        "DelayN",
+        "Dust",
+        "GVerb",
+        "LFNoise1",
+        "LFSaw",
+        "LFTri",
+        "LinExp"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2024_one_6454",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1712136454_2024_04_03_W14_kof24.scd",
+      "date": "2024-04-03",
+      "year": "2024",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 733,
+      "ugens": [
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2024_one_2167",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1712162167_2024_04_03_W14_kof24.scd",
+      "date": "2024-04-03",
+      "year": "2024",
+      "tempo": 1.74,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 5322,
+      "ugens": [
+        "CombL",
+        "Dseq",
+        "Duty",
+        "GVerb",
+        "LFSaw",
+        "LPF",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2024_ptnc_5542",
+      "label": "~ptnc",
+      "proxy": "ptnc",
+      "file": "1713045542_2024_04_13_W15_kof24.scd",
+      "date": "2024-04-13",
+      "year": "2024",
+      "tempo": 0.92,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1624,
+      "ugens": [
+        "Decay",
+        "Impulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2024_earth_2631",
+      "label": "~earth",
+      "proxy": "earth",
+      "file": "1714422631_2024_04_29_W18_kof24.scd",
+      "date": "2024-04-29",
+      "year": "2024",
+      "tempo": 1.18,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1452,
+      "ugens": [
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2024_one_6475",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1714366475_2024_04_29_W18_kof24.scd",
+      "date": "2024-04-29",
+      "year": "2024",
+      "tempo": 0.92,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1389,
+      "ugens": [
+        "LFSaw",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2024_centuner_5290",
+      "label": "~centuner",
+      "proxy": "centuner",
+      "file": "1714735290_2024_05_03_W18_kof24.scd",
+      "date": "2024-05-03",
+      "year": "2024",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1126,
+      "ugens": [
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2024_one_2936",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1716232936_2024_05_20_W21_kof24.scd",
+      "date": "2024-05-20",
+      "year": "2024",
+      "tempo": 0.92,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2097,
+      "ugens": [
+        "Blip",
+        "Formlet",
+        "Impulse",
+        "SinOsc",
+        "XLine"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2024_one_0421",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1718500421_2024_06_16_W24_kof24.scd",
+      "date": "2024-06-16",
+      "year": "2024",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 4269,
+      "ugens": [
+        "Decay2",
+        "Dseq",
+        "Duty",
+        "GVerb",
+        "Impulse",
+        "LFNoise2",
+        "Lag",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2024_one_7238",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1718637238_2024_06_17_W25_kof24.scd",
+      "date": "2024-06-17",
+      "year": "2024",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 4597,
+      "ugens": [
+        "Decay2",
+        "Dseq",
+        "Duty",
+        "GVerb",
+        "Impulse",
+        "LFNoise2",
+        "Lag",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2024_swipe_6904",
+      "label": "~swipe",
+      "proxy": "swipe",
+      "file": "1719126904_2024_06_23_W25_kof24.scd",
+      "date": "2024-06-23",
+      "year": "2024",
+      "tempo": 1.83,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1125,
+      "ugens": [
+        "LFSaw",
+        "LinExp",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2024_divisor_9539",
+      "label": "~divisor",
+      "proxy": "divisor",
+      "file": "1719509539_2024_06_27_W26_kof24.scd",
+      "date": "2024-06-27",
+      "year": "2024",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3014,
+      "ugens": [
+        "Dseq",
+        "Duty",
+        "LFTri",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2024_one_6527",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1719676527_2024_06_29_W26_kof24.scd",
+      "date": "2024-06-29",
+      "year": "2024",
+      "tempo": 0.96,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1254,
+      "ugens": [
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2024_one_6046",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1721936046_2024_07_25_W30_kof24.scd",
+      "date": "2024-07-25",
+      "year": "2024",
+      "tempo": 1.44,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1875,
+      "ugens": [
+        "Dseq",
+        "Duty",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2024_one_7841",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1722457841_2024_07_31_W31_kof24.scd",
+      "date": "2024-07-31",
+      "year": "2024",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 15686,
+      "ugens": [
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2024_one_1119",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1730751119_2024_11_04_W45_kof24.scd",
+      "date": "2024-11-04",
+      "year": "2024",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 768,
+      "ugens": [
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_working",
+      "label": "working (~simple)",
+      "proxy": "simple",
+      "file": "working.scd",
+      "date": "2024-12-03",
+      "year": "2024",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 9613,
+      "ugens": [
+        "CombL",
+        "GVerb",
+        "LFSaw",
+        "LFTri",
+        "LinExp",
+        "Pulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2025_one_1272",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1740561272_2025_02_26_W09_kof25.scd",
+      "date": "2025-02-26",
+      "year": "2025",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 925,
+      "ugens": [
+        "LFNoise1",
+        "LFSaw",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2025_sweep_7581",
+      "label": "~sweep",
+      "proxy": "sweep",
+      "file": "1750477581_2025_06_21_W25_kof25.scd",
+      "date": "2025-06-21",
+      "year": "2025",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 896,
+      "ugens": [
+        "LFSaw",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2025_one_7195",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1761387195_2025_10_25_W43_kof25.scd",
+      "date": "2025-10-25",
+      "year": "2025",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2295,
+      "ugens": [
+        "CombN",
+        "Dseq",
+        "Duty",
+        "LFSaw",
+        "LinExp",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2026_one_5300",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1769605300_2026_01_28_W05_kof26.scd",
+      "date": "2026-01-28",
+      "year": "2026",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 733,
+      "ugens": [
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2026_one_3853",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1770823853_2026_02_11_W07_kof26.scd",
+      "date": "2026-02-11",
+      "year": "2026",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 6048,
+      "ugens": [
+        "CombL",
+        "Compander",
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "GVerb",
+        "LFSaw",
+        "Lag"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2026_one_0943",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1770990943_2026_02_13_W07_kof26.scd",
+      "date": "2026-02-13",
+      "year": "2026",
+      "tempo": 1.38,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2994,
+      "ugens": [
+        "Dseq",
+        "Duty",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2026_beep_4267",
+      "label": "~beep",
+      "proxy": "beep",
+      "file": "1771504267_2026_02_19_W08_kof26.scd",
+      "date": "2026-02-19",
+      "year": "2026",
+      "tempo": 1.42,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1522,
+      "ugens": [
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2026_one_5028",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1773665028_2026_03_16_W12_kof26.scd",
+      "date": "2026-03-16",
+      "year": "2026",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 884,
+      "ugens": [
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2026_one_2642",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1775492642_2026_04_06_W15_kof26.scd",
+      "date": "2026-04-06",
+      "year": "2026",
+      "tempo": 1.2,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 61412,
+      "ugens": [
+        "LFNoise1",
+        "LFPulse",
+        "LFSaw",
+        "LFTri",
+        "Lag",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2026_one_4377",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1778294377_2026_05_09_W19_kof26.scd",
+      "date": "2026-05-09",
+      "year": "2026",
+      "tempo": 0.67,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1470,
+      "ugens": [
+        "LFPulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2026_one_2850",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1778302850_2026_05_09_W19_kof26.scd",
+      "date": "2026-05-09",
+      "year": "2026",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 946,
+      "ugens": [
+        "LFPulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2026_one_8238",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1779808238_2026_05_26_W22_kof26.scd",
+      "date": "2026-05-26",
+      "year": "2026",
+      "tempo": 1.2,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1506,
+      "ugens": [
+        "Decay2",
+        "Dseq",
+        "Duty",
+        "Impulse",
+        "Lag",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2026_one_5535",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1780165535_2026_05_30_W22_kof26.scd",
+      "date": "2026-05-30",
+      "year": "2026",
+      "tempo": 1.2,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1972,
+      "ugens": [
+        "LFNoise1",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2026_grid_2821",
+      "label": "~grid",
+      "proxy": "grid",
+      "file": "1780522821_2026_06_03_W23_kof26.scd",
+      "date": "2026-06-03",
+      "year": "2026",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2439,
+      "ugens": [
+        "In",
+        "LFSaw",
+        "LPF",
+        "Lag",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2026_one_6260",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1780496260_2026_06_03_W23_kof26.scd",
+      "date": "2026-06-03",
+      "year": "2026",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 797,
+      "ugens": [
+        "In",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2026_one_1049",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1781141049_2026_06_11_W24_kof26.scd",
+      "date": "2026-06-11",
+      "year": "2026",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 7746,
+      "ugens": [
+        "CombL",
+        "Compander",
+        "DelayN",
+        "HPF",
+        "LFSaw",
+        "LPF",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2026_one_9096",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1781189096_2026_06_11_W24_kof26.scd",
+      "date": "2026-06-11",
+      "year": "2026",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3758,
+      "ugens": [
+        "CombN",
+        "Compander",
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "GVerb",
+        "LFSaw",
+        "Pulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2026_one_7291",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1781237291_2026_06_12_W24_kof26.scd",
+      "date": "2026-06-12",
+      "year": "2026",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 8415,
+      "ugens": [
+        "CombL",
+        "Dseq",
+        "Duty",
+        "GVerb",
+        "HPF",
+        "LFSaw",
+        "LPF",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2026_one_7816",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1781467816_2026_06_14_W24_kof26.scd",
+      "date": "2026-06-14",
+      "year": "2026",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3015,
+      "ugens": [
+        "CombL",
+        "CombN",
+        "Dseq",
+        "Duty",
+        "LFPulse",
+        "LFSaw",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2026_one_9151",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1785809151_2026_08_04_W32_kof26.scd",
+      "date": "2026-08-04",
+      "year": "2026",
+      "tempo": 2.31,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1671,
+      "ugens": [
+        "Decay",
+        "Impulse",
+        "LFNoise1",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2026_one_5493",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1785855493_2026_08_04_W32_kof26.scd",
+      "date": "2026-08-04",
+      "year": "2026",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1820,
+      "ugens": [
+        "CombL",
+        "LFSaw",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2026_one_6388",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1786046388_2026_08_06_W32_kof26.scd",
+      "date": "2026-08-06",
+      "year": "2026",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 802,
+      "ugens": [
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2026_one_8004",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1786158004_2026_08_08_W32_kof26.scd",
+      "date": "2026-08-08",
+      "year": "2026",
+      "tempo": 0.72,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2366,
+      "ugens": [
+        "Dseq",
+        "Duty",
+        "HPF",
+        "LFNoise1",
+        "LFSaw",
+        "LinExp",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2026_one_1612",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1786461612_2026_08_11_W33_kof26.scd",
+      "date": "2026-08-11",
+      "year": "2026",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2089,
+      "ugens": [
+        "Decay",
+        "Dseq",
+        "Duty",
+        "Impulse",
+        "LFSaw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2026_overtones_7531",
+      "label": "~overtones",
+      "proxy": "overtones",
+      "file": "1786467531_2026_08_11_W33_kof26.scd",
+      "date": "2026-08-11",
+      "year": "2026",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1816,
+      "ugens": [
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_overtones",
+      "label": "overtones",
+      "proxy": "overtones",
+      "file": "overtones.scd",
+      "date": "2026-08-11",
+      "year": "2026",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 5595,
+      "ugens": [
+        "Dseq",
+        "Duty",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2026_one_2086",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1786712086_2026_08_14_W33_kof26.scd",
+      "date": "2026-08-14",
+      "year": "2026",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 5572,
+      "ugens": [
+        "CombN",
+        "Compander",
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "GVerb",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2026_one_4386",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1791484386_2026_10_08_W41_kof26.scd",
+      "date": "2026-10-08",
+      "year": "2026",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 889,
+      "ugens": [
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2026_one_9747",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1791489747_2026_10_08_W41_kof26.scd",
+      "date": "2026-10-08",
+      "year": "2026",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2002,
+      "ugens": [
+        "Dseq",
+        "Duty",
+        "LFSaw",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2026_onr_1528",
+      "label": "~onr",
+      "proxy": "onr",
+      "file": "1793311528_2026_10_29_W44_kof26.scd",
+      "date": "2026-10-29",
+      "year": "2026",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1036,
+      "ugens": [
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kof_2026_one_2564",
+      "label": "~one",
+      "proxy": "one",
+      "file": "1794512564_Nov12_Thu_kof26.scd",
+      "date": "2026-11-12",
+      "year": "2026",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 768,
+      "ugens": [
+        "SinOsc"
+      ],
+      "featured": false
+    }
+  ]
+}

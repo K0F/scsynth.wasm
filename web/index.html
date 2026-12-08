@@ -120,18 +120,57 @@
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: var(--muted);
-    margin: 0 0 10px;
+    margin: 0 0 8px;
     padding-bottom: 5px;
     border-bottom: 1px solid var(--border);
     display: flex;
     justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .catalog-bar {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 7px;
+  }
+  .catalog-bar input[type="search"] {
+    flex: 1 1 auto;
+    min-width: 0;
+    font: 11.5px var(--font);
+    padding: 4px 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--strong);
+  }
+  .year-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+  .year-pills button {
+    font: 10.5px var(--font);
+    padding: 1px 6px;
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .year-pills button:hover { background: var(--hover); color: var(--strong); }
+  .year-pills button.active {
+    background: var(--strong);
+    color: var(--bg);
+    border-color: var(--strong);
   }
 
   .sketch-list {
     list-style: none;
-    margin: 0 0 12px;
+    margin: 0 0 11px;
     padding: 0;
     border: 1px solid var(--border);
+    max-height: 220px;
+    overflow-y: auto;
   }
   .sketch-list li {
     border-bottom: 1px solid var(--border);
@@ -143,11 +182,11 @@
     justify-content: space-between;
     align-items: baseline;
     gap: 8px;
-    padding: 6px 9px;
+    padding: 5px 8px;
     border: 0;
     background: var(--surface);
     color: var(--fg);
-    font: 12px var(--font);
+    font: 11.5px var(--font);
     text-align: left;
     cursor: pointer;
   }
@@ -157,7 +196,26 @@
     color: var(--bg);
   }
   .sketch-btn.active .sk-meta { color: var(--amber); }
-  .sk-meta { font-size: 10.5px; color: var(--muted); }
+  .sk-left {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .sk-date { color: var(--muted); font-size: 10.5px; }
+  .sketch-btn.active .sk-date { color: #cccccc; }
+  .sk-meta {
+    flex: 0 0 auto;
+    font-size: 10.5px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .sk-empty {
+    padding: 12px 10px;
+    color: var(--muted);
+    font-size: 11.5px;
+    text-align: center;
+  }
 
   button.kbtn, label.kbtn {
     display: inline-block;
@@ -185,7 +243,7 @@
     background: var(--strong);
     color: #ffffff;
     border: 2px solid var(--strong);
-    margin-bottom: 12px;
+    margin-bottom: 11px;
   }
   button.kbtn.primary:hover { background: #ffffff; color: var(--strong); }
   button.kbtn.primary.running {
@@ -202,7 +260,7 @@
     grid-template-columns: 64px 1fr 48px;
     gap: 8px;
     align-items: center;
-    margin-bottom: 7px;
+    margin-bottom: 6px;
     font-size: 12px;
   }
   .ctrl label { color: var(--muted); }
@@ -215,7 +273,7 @@
     background: #141513;
     color: #d6dad0;
     border: 1px solid var(--border-strong);
-    height: 112px;
+    height: 108px;
     overflow-y: auto;
     font-size: 11px;
     line-height: 1.45;
@@ -343,19 +401,22 @@
       </div>
     </div>
 
-    <!-- PRAVÝ SLOUPEC: Katalog skic + OSC parametry + log -->
+    <!-- PRAVÝ SLOUPEC: Vyhledatelný katalog skic + OSC parametry + log -->
     <div>
       <div class="box">
         <div class="box-head">
-          <span>Archiv ~/src/sc/kof/ (5 × .scsyndef = 66 KB)</span>
+          <span id="catalog-count">Archiv ~/src/sc/kof/ (načítám katalog…)</span>
           <span>CC BY-SA 4.0</span>
         </div>
+
+        <div class="catalog-bar">
+          <input id="catalog-search" type="search" placeholder="hledat: název, UGen (CombN, Formant, Duty…), rok" autocomplete="off">
+          <button class="kbtn mini" id="btn-random" type="button" title="Vybrat náhodnou skicu z aktuálního filtru">náhodná</button>
+        </div>
+        <div class="year-pills" id="year-pills"></div>
+
         <ul class="sketch-list" id="sketch-list">
-          <li><button class="sketch-btn active" data-sketch="kof_symbol" type="button"><span><strong>kof_symbol</strong> · Jul27 2017</span><span class="sk-meta">12 KB · Duty/CombN</span></button></li>
-          <li><button class="sketch-btn" data-sketch="kof_switch1" type="button"><span><strong>kof_switch1</strong> · Jul25 2017</span><span class="sk-meta">3.4 KB · 50Hz Select</span></button></li>
-          <li><button class="sketch-btn" data-sketch="kof_jedna" type="button"><span><strong>kof_jedna</strong> · Jul29 2017</span><span class="sk-meta">22 KB · Formant/VarSaw</span></button></li>
-          <li><button class="sketch-btn" data-sketch="kof_primes" type="button"><span><strong>kof_primes</strong> · Nov04 2017</span><span class="sk-meta">24 KB · nthPrime FM</span></button></li>
-          <li><button class="sketch-btn" data-sketch="kof_reseter50" type="button"><span><strong>kof_reseter50</strong> · Jan02 2018</span><span class="sk-meta">4.8 KB · 50Hz Phase</span></button></li>
+          <li class="sk-empty">Načítám catalog.json…</li>
         </ul>
 
         <button class="kbtn primary" id="play-btn" type="button">▶ RUN (/s_new)</button>
@@ -390,7 +451,7 @@
             <input id="upload-def" type="file" accept=".scsyndef" style="display:none">
           </label>
         </div>
-        <pre id="osc-log">[ready] 5 binárních .scsyndef (zkompilováno sclangem na boxC za 1.35 s)</pre>
+        <pre id="osc-log">[ready] Načítám katalog ověřených .scsyndef z ~/src/sc/kof/…</pre>
         <form class="osc-form" id="osc-form">
           <input id="osc-input" type="text" placeholder="/n_set 1000 tempo 2.0" autocomplete="off">
           <button class="kbtn mini" type="submit">send OSC</button>
@@ -399,7 +460,7 @@
     </div>
   </div>
 
-  <!-- EDITOVATELNÝ .SCD ARCHIV + LIVE BOXC BWRAP KOMPILÁTOR -->
+  <!-- EDITOVATELNÝ .SCD ARCHIV + LIVE BOXC BWRAP KOMPILÁTOR + SDÍLENÍ URL -->
   <section class="editor-section">
     <div class="editor-toolbar">
       <div>
@@ -409,6 +470,7 @@
       </div>
       <div class="tool-group">
         <button class="kbtn mini compile-btn" id="btn-compile" type="button" title="Přeložit v bwrap sandboxu na boxC a hot-reloadnout do scsynth.wasm (Ctrl+Enter)">⚡ COMPILE &amp; RELOAD (Ctrl+Enter)</button>
+        <button class="kbtn mini" id="btn-share" type="button" title="Zkopírovat odkaz na aktuální skicu (#s=) nebo upravený kód (#code=)">sdílet URL</button>
         <button class="kbtn mini" id="btn-template" type="button">šablona</button>
         <button class="kbtn mini" id="btn-copy" type="button">kopírovat</button>
         <button class="kbtn mini" id="btn-download" type="button">stáhnout .scd</button>
@@ -418,7 +480,7 @@
     <textarea id="scd-editor" spellcheck="false" aria-label="Editovatelný SuperCollider kód"></textarea>
     <div id="compile-status" role="status"></div>
     <div class="compile-hint">
-      <strong>Live kompilace na <code>boxC</code> (<code>bwrap --unshare-all</code> sandbox):</strong> uprav kód výše (nebo napiš čistou funkci <code>{ SinOsc.ar([50, 50.2] * tempo) * 0.25 }</code> či <code>SynthDef(...)</code>) a stiskni <strong>Ctrl+Enter</strong> nebo <strong>COMPILE &amp; RELOAD</strong>. Izolovaný headless <code>sclang</code> na <code>boxC</code> bez sítě a bez <code>/home</code> přeloží <code>.scsyndef</code> a okamžitě ho pošle přes <code>/d_recv</code> do běžícího <code>scsynth.wasm</code>.
+      <strong>Live kompilace na <code>boxC</code> (<code>bwrap --unshare-all</code> sandbox) &amp; URL sdílení:</strong> uprav libovolnou skicu z katalogu (nebo napiš čistou funkci <code>{ SinOsc.ar([50, 50.2] * tempo) * 0.25 }</code>) a stiskni <strong>Ctrl+Enter</strong>. Tlačítko <strong>sdílet URL</strong> vytvoří přímý odkaz na vybranou skicu (<code>#s=…</code>) nebo přímo zakóduje tvůj upravený <code>.scd</code> kód do odkazu (<code>#code=…</code>).
     </div>
   </section>
 
@@ -431,13 +493,13 @@
 <script type="module">
 import { SuperSonic } from "./ss/supersonic.js";
 
-const SKETCHES = {
-  kof_symbol:    { file: "1501119427_Jul27_Thu_kof17.scd", defaults: { tempo: 1.50, amp: 0.35, spread: 0.50 } },
-  kof_switch1:   { file: "1500985784_Jul25_Tue_kof17.scd", defaults: { tempo: 1.00, amp: 0.35, spread: 0.95 } },
-  kof_jedna:     { file: "1501325628_Jul29_Sat_kof17.scd", defaults: { tempo: 4.00, amp: 0.35, spread: 0.50 } },
-  kof_primes:    { file: "1509803404_Nov04_Sat_kof17.scd", defaults: { tempo: 1.50, amp: 0.30, spread: 0.50 } },
-  kof_reseter50: { file: "1514848789_Jan02_Tue_kof18.scd", defaults: { tempo: 1.05, amp: 0.30, spread: 0.50 } }
-};
+const FALLBACK_CATALOG = [
+  { id: "kof_symbol",    label: "kof_symbol ★",    proxy: "symbol",    file: "1501119427_Jul27_Thu_kof17.scd", date: "2017-07-27", year: "2017", tempo: 1.50, amp: 0.35, spread: 0.50, bytes: 11731, ugens: ["Duty","CombN"], featured: true },
+  { id: "kof_switch1",   label: "kof_switch1 ★",   proxy: "switch1",   file: "1500985784_Jul25_Tue_kof17.scd", date: "2017-07-25", year: "2017", tempo: 1.00, amp: 0.35, spread: 0.95, bytes: 3434,  ugens: ["Select","CombN"], featured: true },
+  { id: "kof_jedna",     label: "kof_jedna ★",     proxy: "jedna",     file: "1501325628_Jul29_Sat_kof17.scd", date: "2017-07-29", year: "2017", tempo: 4.00, amp: 0.35, spread: 0.50, bytes: 22070, ugens: ["Formant","VarSaw"], featured: true },
+  { id: "kof_primes",    label: "kof_primes ★",    proxy: "primes",    file: "1509803404_Nov04_Sat_kof17.scd", date: "2017-11-04", year: "2017", tempo: 1.50, amp: 0.30, spread: 0.50, bytes: 23711, ugens: ["Duty","Decay2"], featured: true },
+  { id: "kof_reseter50", label: "kof_reseter50 ★", proxy: "reseter50", file: "1514848789_Jan02_Tue_kof18.scd", date: "2018-01-02", year: "2018", tempo: 1.05, amp: 0.30, spread: 0.50, bytes: 4886,  ugens: ["RandSeed","SinOsc"], featured: true }
+];
 
 const $ = (id) => document.getElementById(id);
 const logEl = $("osc-log");
@@ -447,12 +509,27 @@ const statePill = $("state-pill");
 const hzPill = $("hz-pill");
 const meterEl = $("meter");
 const editorEl = $("scd-editor");
+const listEl = $("sketch-list");
+const searchEl = $("catalog-search");
+const yearPillsEl = $("year-pills");
+const countEl = $("catalog-count");
+const compileBtn = $("btn-compile");
+const compileStatus = $("compile-status");
+
+let catalog = [];
+let catalogById = new Map();
+let filteredCatalog = [];
+let activeYear = "all";
+let searchQuery = "";
+let totalCatalogBytes = 0;
 
 let sc = null;
 let booted = false;
 let playing = false;
 let currentSketch = "kof_symbol";
+let pendingCustomCompile = false;
 let nodeId = null;
+let compiling = false;
 const loadedDefs = new Set();
 const originalCodeCache = new Map();
 
@@ -473,26 +550,175 @@ function log(msg) {
   logEl.scrollTop = logEl.scrollHeight;
 }
 
-async function loadSketchSource(name) {
-  const s = SKETCHES[name];
+function setCompileStatus(cls, text) {
+  compileStatus.className = cls || "";
+  compileStatus.textContent = text || "";
+  compileStatus.style.display = text ? "block" : "none";
+}
+
+function fmtSize(bytes) {
+  return bytes >= 1024 ? `${(bytes / 1024).toFixed(1)} KB` : `${bytes} B`;
+}
+
+// UTF-8 safe base64url encoding/decoding for #code=... sharing
+function encodeCodeHash(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = "";
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function decodeCodeHash(b64u) {
+  const pad = b64u.length % 4 ? "=".repeat(4 - (b64u.length % 4)) : "";
+  const b64 = b64u.replace(/-/g, "+").replace(/_/g, "/") + pad;
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+
+function parseHashParams() {
+  const raw = location.hash.replace(/^#/, "");
+  if (!raw) return {};
+  const params = new URLSearchParams(raw);
+  return {
+    s: params.get("s"),
+    code: params.get("code"),
+    t: params.get("t"),
+    a: params.get("a"),
+    sp: params.get("sp")
+  };
+}
+
+function applyParamValues(t, a, sp) {
+  const map = { tempo: t, amp: a, spread: sp };
+  for (const [k, v] of Object.entries(map)) {
+    if (v !== null && v !== undefined && v !== "" && !Number.isNaN(Number(v))) {
+      const num = Number(v);
+      $("p-" + k).value = num;
+      $("o-" + k).textContent = num.toFixed(2);
+    }
+  }
+}
+
+function renderYearPills() {
+  const years = [...new Set(catalog.map((e) => e.year))].sort();
+  const items = [
+    { key: "all", label: `vše (${catalog.length})` },
+    { key: "featured", label: "★" },
+    ...years.map((y) => ({ key: y, label: y }))
+  ];
+  yearPillsEl.innerHTML = "";
+  for (const it of items) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = it.label;
+    if (activeYear === it.key) b.className = "active";
+    b.addEventListener("click", () => {
+      activeYear = it.key;
+      renderYearPills();
+      renderCatalogList();
+    });
+    yearPillsEl.appendChild(b);
+  }
+}
+
+function renderCatalogList(scrollToActive = false) {
+  const q = searchQuery.trim().toLowerCase();
+  filteredCatalog = catalog.filter((e) => {
+    if (activeYear === "featured" && !e.featured) return false;
+    if (activeYear !== "all" && activeYear !== "featured" && e.year !== activeYear) return false;
+    if (!q) return true;
+    const hay = `${e.id} ${e.label || ""} ${e.proxy} ${e.file} ${e.date} ${(e.ugens || []).join(" ")}`.toLowerCase();
+    return q.split(/\s+/).every((tok) => hay.includes(tok));
+  });
+
+  const shownBytes = filteredCatalog.reduce((acc, e) => acc + (e.bytes || 0), 0);
+  countEl.textContent = `Archiv ~/src/sc/kof/ (${filteredCatalog.length}/${catalog.length} · ${(shownBytes / 1024).toFixed(0)} KB)`;
+
+  listEl.innerHTML = "";
+  if (filteredCatalog.length === 0) {
+    const li = document.createElement("li");
+    li.className = "sk-empty";
+    li.textContent = "Žádná skica neodpovídá filtru.";
+    listEl.appendChild(li);
+    return;
+  }
+
+  const frag = document.createDocumentFragment();
+  let activeEl = null;
+  for (const e of filteredCatalog) {
+    const li = document.createElement("li");
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "sketch-btn" + (e.id === currentSketch && !pendingCustomCompile ? " active" : "");
+    btn.dataset.sketch = e.id;
+
+    const left = document.createElement("span");
+    left.className = "sk-left";
+    const strong = document.createElement("strong");
+    strong.textContent = e.label || e.id;
+    const dateSpan = document.createElement("span");
+    dateSpan.className = "sk-date";
+    dateSpan.textContent = ` · ${e.date}`;
+    left.append(strong, dateSpan);
+
+    const meta = document.createElement("span");
+    meta.className = "sk-meta";
+    const uTag = (e.ugens || []).slice(0, 2).join("/");
+    meta.textContent = uTag ? `${fmtSize(e.bytes)} · ${uTag}` : fmtSize(e.bytes);
+
+    btn.append(left, meta);
+    btn.addEventListener("click", () => selectCatalogSketch(e.id, true));
+    li.appendChild(btn);
+    frag.appendChild(li);
+    if (e.id === currentSketch) activeEl = btn;
+  }
+  listEl.appendChild(frag);
+  if (scrollToActive && activeEl) {
+    activeEl.scrollIntoView({ block: "nearest" });
+  }
+}
+
+async function selectCatalogSketch(id, updateHash = false) {
+  const entry = catalogById.get(id);
+  if (!entry) return;
+  currentSketch = id;
+  pendingCustomCompile = false;
+  setCompileStatus("", "");
+
+  document.querySelectorAll(".sketch-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.sketch === id);
+  });
+
+  if (updateHash) {
+    history.replaceState(null, "", `#s=${encodeURIComponent(id)}`);
+  }
+
+  await loadSketchSource(id);
+  if (playing) {
+    await startSketch(id);
+  }
+}
+
+async function loadSketchSource(id) {
+  const s = catalogById.get(id);
   if (!s) return;
   $("scd-raw-link").href = `sketches/${s.file}`;
   $("scd-raw-link").textContent = s.file;
-  $("def-raw-link").href = `synthdefs/${name}.scsyndef`;
-  $("def-raw-link").textContent = `${name}.scsyndef`;
-  for (const k of ["tempo", "amp", "spread"]) {
-    $("p-" + k).value = s.defaults[k];
-    $("o-" + k).textContent = Number(s.defaults[k]).toFixed(2);
-  }
-  if (!originalCodeCache.has(name)) {
+  $("def-raw-link").href = `synthdefs/${s.id}.scsyndef`;
+  $("def-raw-link").textContent = `${s.id}.scsyndef`;
+  applyParamValues(s.tempo ?? 1.5, s.amp ?? 0.35, s.spread ?? 0.5);
+
+  if (!originalCodeCache.has(id)) {
     try {
       const resp = await fetch(`sketches/${s.file}`);
-      originalCodeCache.set(name, resp.ok ? await resp.text() : `// Nepodařilo se načíst sketches/${s.file}`);
+      originalCodeCache.set(id, resp.ok ? await resp.text() : `// Nepodařilo se načíst sketches/${s.file}`);
     } catch {
-      originalCodeCache.set(name, `// Offline — sketches/${s.file}`);
+      originalCodeCache.set(id, `// Offline — sketches/${s.file}`);
     }
   }
-  editorEl.value = originalCodeCache.get(name);
+  editorEl.value = originalCodeCache.get(id);
 }
 
 async function ensureBoot() {
@@ -535,7 +761,7 @@ async function ensureBoot() {
 async function startSketch(name, customBytes = null) {
   await ensureBoot();
   if (customBytes) {
-    log(`→ /d_recv ${name} (${customBytes.byteLength} B upload)`);
+    log(`→ /d_recv ${name} (${customBytes.byteLength} B live)`);
     await sc.send("/d_recv", customBytes);
     await sc.sync();
     loadedDefs.add(name);
@@ -578,8 +804,13 @@ function stopSketch() {
 
 playBtn.addEventListener("click", async () => {
   try {
-    if (playing) stopSketch();
-    else await startSketch(currentSketch);
+    if (playing) {
+      stopSketch();
+    } else if (pendingCustomCompile) {
+      await compileAndReload();
+    } else {
+      await startSketch(currentSketch);
+    }
   } catch (err) {
     log("ERR: " + (err?.message || err));
     statePill.textContent = "error";
@@ -587,14 +818,17 @@ playBtn.addEventListener("click", async () => {
   }
 });
 
-document.querySelectorAll(".sketch-btn").forEach((btn) => {
-  btn.addEventListener("click", async () => {
-    const next = btn.dataset.sketch;
-    currentSketch = next;
-    document.querySelectorAll(".sketch-btn").forEach((b) => b.classList.toggle("active", b === btn));
-    await loadSketchSource(next);
-    if (playing) await startSketch(next);
-  });
+searchEl.addEventListener("input", () => {
+  searchQuery = searchEl.value;
+  renderCatalogList();
+});
+
+$("btn-random").addEventListener("click", async () => {
+  const pool = filteredCatalog.length > 0 ? filteredCatalog : catalog;
+  if (!pool.length) return;
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  await selectCatalogSketch(pick.id, true);
+  renderCatalogList(true);
 });
 
 for (const param of ["tempo", "amp", "spread"]) {
@@ -621,6 +855,7 @@ $("upload-def").addEventListener("change", async (e) => {
   try {
     const buf = new Uint8Array(await f.arrayBuffer());
     const defName = f.name.replace(/\.scsyndef$/i, "");
+    pendingCustomCompile = false;
     await startSketch(defName, buf);
   } catch (err) {
     log("ERR upload: " + (err?.message || err));
@@ -648,16 +883,6 @@ $("osc-form").addEventListener("submit", async (e) => {
 });
 
 // Live sandboxed compile on boxC (/sc/api/compile -> bwrap sclang -> /d_recv hot-reload)
-const compileBtn = $("btn-compile");
-const compileStatus = $("compile-status");
-let compiling = false;
-
-function setCompileStatus(cls, text) {
-  compileStatus.className = cls || "";
-  compileStatus.textContent = text || "";
-  compileStatus.style.display = text ? "block" : "none";
-}
-
 async function compileAndReload() {
   if (compiling) return;
   const code = editorEl.value;
@@ -688,6 +913,7 @@ async function compileAndReload() {
     const cacheTag = resp.headers.get("X-Cache") || "MISS";
     const sandbox = resp.headers.get("X-Sandbox") || "bwrap";
     const bytes = new Uint8Array(await resp.arrayBuffer());
+    pendingCustomCompile = false;
     setCompileStatus("ok", `OK · ${defName}.scsyndef (${bytes.byteLength} B · ${ms} ms · ${sandbox} · cache ${cacheTag}) → hot-reload do scsynth.wasm`);
     log(`← boxC OK: ${defName} (${bytes.byteLength} B, ${ms} ms, ${cacheTag})`);
     await startSketch(defName, bytes);
@@ -709,9 +935,53 @@ editorEl.addEventListener("keydown", (e) => {
     compileAndReload();
   }
 });
+
+// Shareable URL (#s=<id> for clean catalog sketch, #code=<base64url> for edited/custom code)
+$("btn-share").addEventListener("click", async () => {
+  const code = editorEl.value;
+  const orig = originalCodeCache.get(currentSketch);
+  const t = Number($("p-tempo").value).toFixed(2);
+  const a = Number($("p-amp").value).toFixed(2);
+  const sp = Number($("p-spread").value).toFixed(2);
+  const params = new URLSearchParams();
+  let modeLabel = "";
+
+  if (!pendingCustomCompile && orig !== undefined && code === orig && catalogById.has(currentSketch)) {
+    params.set("s", currentSketch);
+    const entry = catalogById.get(currentSketch);
+    if (Number(t) !== Number((entry.tempo ?? 1.5).toFixed(2))) params.set("t", t);
+    if (Number(a) !== Number((entry.amp ?? 0.35).toFixed(2))) params.set("a", a);
+    if (Number(sp) !== Number((entry.spread ?? 0.5).toFixed(2))) params.set("sp", sp);
+    modeLabel = `katalogová skica #s=${currentSketch}`;
+  } else {
+    const encoded = encodeCodeHash(code);
+    if (encoded.length > 12000) {
+      setCompileStatus("err", `Kód je příliš dlouhý pro URL hash (${encoded.length} znaků, limit 12 000). Stáhni ho jako .scd.`);
+      return;
+    }
+    params.set("code", encoded);
+    params.set("t", t);
+    params.set("a", a);
+    params.set("sp", sp);
+    modeLabel = `upravený .scd kód v URL (${encoded.length} znaků)`;
+  }
+
+  const hashStr = "#" + params.toString();
+  history.replaceState(null, "", hashStr);
+  const fullUrl = location.href;
+  try {
+    await navigator.clipboard.writeText(fullUrl);
+    setCompileStatus("ok", `Odkaz zkopírován do schránky (${modeLabel}): ${fullUrl.slice(0, 110)}${fullUrl.length > 110 ? "…" : ""}`);
+  } catch {
+    setCompileStatus("ok", `URL aktualizována v adresním řádku (${modeLabel}).`);
+  }
+  log(`share: ${modeLabel}`);
+});
+
 $("btn-template").addEventListener("click", () => {
+  pendingCustomCompile = true;
   editorEl.value = `// Čistá live šablona (stiskni Ctrl+Enter pro kompilaci v bwrap na boxC)\n{\n  var f = [50, 50.25, 100, 150.1] * tempo;\n  var mod = SinOsc.ar(f * 0.5, 0, LFNoise2.kr(tempo / 4 ! 4).range(0.2, 4pi));\n  var sig = SinOsc.ar(f, mod) * LFTri.kr(tempo / [1, 2, 3, 4]).range(0.1, 1);\n  Splay.ar(sig, spread, amp);\n}\n`;
-  setCompileStatus("", "Vložena čistá live šablona — stiskni Ctrl+Enter pro kompilaci a spuštění.");
+  setCompileStatus("", "Vložena čistá live šablona — stiskni Ctrl+Enter nebo ▶ RUN pro kompilaci a spuštění.");
 });
 
 // Editor buttons
@@ -721,7 +991,9 @@ $("btn-copy").addEventListener("click", async () => {
 });
 $("btn-reset").addEventListener("click", () => {
   if (originalCodeCache.has(currentSketch)) {
+    pendingCustomCompile = false;
     editorEl.value = originalCodeCache.get(currentSketch);
+    setCompileStatus("", "");
     log("editor: obnoven originál");
   }
 });
@@ -729,7 +1001,7 @@ $("btn-download").addEventListener("click", () => {
   const blob = new Blob([editorEl.value], { type: "text/plain;charset=utf-8" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = SKETCHES[currentSketch]?.file || `${currentSketch}.scd`;
+  a.download = catalogById.get(currentSketch)?.file || `${currentSketch}.scd`;
   a.click();
   URL.revokeObjectURL(a.href);
 });
@@ -874,7 +1146,60 @@ function tick50Hz(ts) {
   }
 }
 
-loadSketchSource(currentSketch);
+async function applyHashState() {
+  const h = parseHashParams();
+  if (h.code) {
+    try {
+      const decoded = decodeCodeHash(h.code);
+      pendingCustomCompile = true;
+      editorEl.value = decoded;
+      $("scd-raw-link").textContent = "shared-url.scd";
+      $("scd-raw-link").removeAttribute("href");
+      $("def-raw-link").textContent = "live-compile";
+      $("def-raw-link").removeAttribute("href");
+      applyParamValues(h.t, h.a, h.sp);
+      renderCatalogList();
+      setCompileStatus("ok", "Načten sdílený .scd kód z URL — stiskni ▶ RUN nebo Ctrl+Enter pro kompilaci na boxC a spuštění.");
+      log(`url: načten sdílený #code= (${decoded.length} znaků)`);
+      return;
+    } catch (err) {
+      setCompileStatus("err", "Nepodařilo se dekódovat #code= z URL.");
+    }
+  }
+  if (h.s && catalogById.has(h.s)) {
+    await selectCatalogSketch(h.s, false);
+    applyParamValues(h.t, h.a, h.sp);
+    renderCatalogList(true);
+    return;
+  }
+  if (catalog.length) {
+    await selectCatalogSketch(catalog[0].id, false);
+    renderCatalogList(false);
+  }
+}
+
+async function initCatalog() {
+  try {
+    const resp = await fetch("./catalog.json");
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const data = await resp.json();
+    catalog = Array.isArray(data.entries) && data.entries.length ? data.entries : FALLBACK_CATALOG;
+    totalCatalogBytes = data.total_bytes || catalog.reduce((a, e) => a + (e.bytes || 0), 0);
+  } catch (err) {
+    catalog = FALLBACK_CATALOG;
+    totalCatalogBytes = catalog.reduce((a, e) => a + (e.bytes || 0), 0);
+  }
+  catalogById = new Map(catalog.map((e) => [e.id, e]));
+  renderYearPills();
+  const yrs = [...new Set(catalog.map((e) => e.year))].sort();
+  const span = yrs.length > 1 ? `${yrs[0]}–${yrs[yrs.length - 1]}` : (yrs[0] || "");
+  logEl.textContent = `[ready] ${catalog.length} ověřených .scsyndef (${(totalCatalogBytes / 1024).toFixed(0)} KB · ${span}) + bwrap sclang na boxC`;
+  await applyHashState();
+}
+
+window.addEventListener("hashchange", applyHashState);
+
+initCatalog();
 requestAnimationFrame(tick50Hz);
 </script>
 </body>
