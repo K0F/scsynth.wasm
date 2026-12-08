@@ -1,35 +1,49 @@
-<!doctype html>
+<div id="license-banner" style="font:12px monospace;color:#FFCC00;background:#000;padding:4px 10px">Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0) · SPDX-License-Identifier: CC-BY-SA-4.0 · https://creativecommons.org/licenses/by-sa/4.0/</div><!doctype html>
 <html lang="cs">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>scsynth.wasm + XYScope — Kof SuperCollider Demo</title>
+<title>scsynth.wasm — text-based sound synthesis &amp; 50 Hz XYScope</title>
 <style>
+  /* Katalogová estetika (shodná s /processing/katalog/ a /friendlyfire/):
+     papír #f6f6f3, inkoust #181818, 1px ostré linky, Terminus/monospace,
+     černá CRT komora pro 50 Hz XYScope. */
   :root {
-    --bg: #0c0d0b;
-    --panel: #131512;
-    --fg: #d9dcd4;
-    --muted: #7c8277;
-    --border: #282c25;
-    --accent: #ffcc00;
-    --phosphor: #7aff8a;
-    --warn: #ff5b45;
-    --font: "IBM Plex Mono", "Terminus (TTF)", "Terminus", "SFMono-Regular", Consolas, monospace;
+    --bg: #f6f6f3;
+    --surface: #ffffff;
+    --surface-alt: #efefe9;
+    --fg: #181818;
+    --strong: #111111;
+    --muted: #666662;
+    --border: #dcdcd6;
+    --border-strong: #c4c4bc;
+    --code-bg: #e7e7e2;
+    --hover: #e9e9e2;
+    --crt-bg: #050605;
+    --amber: #ffcc00;
+    --phosphor: #66ff88;
+    --warn: #8a1f11;
+    --font: "IBM Plex Mono", "Terminus (TTF)", "Terminus", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
   }
+
   * { box-sizing: border-box; }
   html, body {
     margin: 0; padding: 0;
     background: var(--bg);
     color: var(--fg);
-    font: 13px/1.5 var(--font);
+    font: 13px/1.55 var(--font);
     -webkit-font-smoothing: antialiased;
   }
+  a { color: var(--strong); text-decoration: underline; text-underline-offset: 2px; }
+  a:hover { background: var(--hover); }
+
   main {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 18px 16px 40px;
+    max-width: calc(932px + 32px);
+    margin: 22px auto 48px;
+    padding: 0 16px;
   }
-  header {
+
+  .sketch-header {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -37,242 +51,294 @@
     gap: 8px 16px;
     padding-bottom: 10px;
     margin-bottom: 16px;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--border-strong);
   }
-  h1 {
-    margin: 0;
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--accent);
-    letter-spacing: 0.03em;
-  }
-  .sub { font-size: 11.5px; color: var(--muted); }
-  .pill {
-    display: inline-block;
-    font-size: 11px;
-    padding: 1px 7px;
+  .sketch-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
+  h1 { margin: 0; font-size: 16px; font-weight: 700; color: var(--strong); letter-spacing: -0.01em; }
+  .sketch-sub { font-size: 12px; color: var(--muted); }
+  .sketch-nav { margin-left: auto; font-size: 12px; color: var(--muted); display: flex; gap: 12px; flex-wrap: wrap; }
+  .sketch-nav a { color: var(--muted); text-decoration: none; }
+  .sketch-nav a:hover { color: var(--strong); text-decoration: underline; background: transparent; }
+
+  .status-strip {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 14px;
+    margin-bottom: 14px;
+    padding: 6px 10px;
+    background: var(--surface);
     border: 1px solid var(--border);
+    font-size: 11.5px;
     color: var(--muted);
   }
-  .pill.live { border-color: var(--phosphor); color: var(--phosphor); }
+  .status-strip strong { color: var(--strong); }
+  .badge-on { color: #1f5c34; font-weight: 700; }
 
-  .grid {
+  .stage-grid {
     display: grid;
-    grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+    grid-template-columns: 480px minmax(0, 1fr);
     gap: 18px;
     align-items: start;
   }
 
-  /* XYScope CRT box */
-  .scope-wrap {
-    background: #050605;
-    border: 1px solid var(--border);
+  /* 50 Hz CRT XYScope */
+  .scope-box {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
     padding: 8px;
   }
   canvas#xyscope {
     display: block;
     width: 100%;
     aspect-ratio: 1 / 1;
-    background: #040504;
-    border: 1px solid #1c201a;
+    background: var(--crt-bg);
+    border: 1px solid #1e221c;
     image-rendering: pixelated;
   }
-  .scope-bar {
+  .scope-foot {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 6px 10px;
-    margin-top: 7px;
+    gap: 6px 8px;
+    margin-top: 8px;
     font-size: 11px;
     color: var(--muted);
   }
-  .meter { font-variant-numeric: tabular-nums; }
+  .meter { font-variant-numeric: tabular-nums; color: var(--strong); }
 
-  /* Controls */
-  .panel {
-    background: var(--panel);
-    border: 1px solid var(--border);
+  /* Pravý ovládací a archivní sloupec */
+  .box {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
     padding: 12px 14px;
     margin-bottom: 12px;
   }
-  .panel-title {
+  .box-head {
     font-size: 11px;
     text-transform: uppercase;
-    letter-spacing: 0.07em;
+    letter-spacing: 0.06em;
     color: var(--muted);
     margin: 0 0 10px;
     padding-bottom: 5px;
     border-bottom: 1px solid var(--border);
-  }
-  .sketch-tabs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
-    margin-bottom: 10px;
-  }
-  button {
-    font: 12px var(--font);
-    background: #1a1d18;
-    color: var(--fg);
-    border: 1px solid var(--border);
-    padding: 6px 10px;
-    cursor: pointer;
-    text-align: left;
-  }
-  button:hover { border-color: var(--accent); color: var(--accent); }
-  button.active {
-    background: var(--accent);
-    color: #0b0c0a;
-    border-color: var(--accent);
-    font-weight: 700;
-  }
-  .btn-row {
     display: flex;
+    justify-content: space-between;
+  }
+
+  .sketch-list {
+    list-style: none;
+    margin: 0 0 12px;
+    padding: 0;
+    border: 1px solid var(--border);
+  }
+  .sketch-list li {
+    border-bottom: 1px solid var(--border);
+  }
+  .sketch-list li:last-child { border-bottom: 0; }
+  .sketch-btn {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
     gap: 8px;
-    flex-wrap: wrap;
+    padding: 6px 9px;
+    border: 0;
+    background: var(--surface);
+    color: var(--fg);
+    font: 12px var(--font);
+    text-align: left;
+    cursor: pointer;
+  }
+  .sketch-btn:hover { background: var(--hover); }
+  .sketch-btn.active {
+    background: var(--strong);
+    color: var(--bg);
+  }
+  .sketch-btn.active .sk-meta { color: var(--amber); }
+  .sk-meta { font-size: 10.5px; color: var(--muted); }
+
+  button.kbtn, label.kbtn {
+    display: inline-block;
+    font: 12px var(--font);
+    background: var(--surface);
+    color: var(--strong);
+    border: 1px solid var(--border-strong);
+    padding: 4px 10px;
+    cursor: pointer;
+    border-radius: 0;
+  }
+  button.kbtn:hover, label.kbtn:hover { background: var(--hover); border-color: var(--strong); }
+  button.kbtn.active {
+    background: var(--strong);
+    color: var(--amber);
+    border-color: var(--strong);
+  }
+  button.kbtn.primary {
+    width: 100%;
+    padding: 8px 12px;
+    font-weight: 700;
+    background: var(--strong);
+    color: var(--amber);
+    border-color: var(--strong);
     margin-bottom: 12px;
   }
-  button.play-btn {
-    flex: 1 1 auto;
-    text-align: center;
-    font-weight: 700;
-    padding: 9px 14px;
-    border-color: var(--phosphor);
-    color: var(--phosphor);
-  }
-  button.play-btn:hover { background: var(--phosphor); color: #050605; }
-  button.play-btn.running {
+  button.kbtn.primary:hover { background: #262622; }
+  button.kbtn.primary.running {
     background: var(--warn);
     border-color: var(--warn);
-    color: #0b0c0a;
+    color: #ffffff;
   }
-  .mini-btn { padding: 3px 7px; font-size: 11px; }
+  .mini { padding: 2px 7px; font-size: 11px; }
 
   .ctrl {
     display: grid;
-    grid-template-columns: 74px 1fr 50px;
+    grid-template-columns: 64px 1fr 48px;
     gap: 8px;
     align-items: center;
-    margin-bottom: 8px;
+    margin-bottom: 7px;
     font-size: 12px;
   }
   .ctrl label { color: var(--muted); }
-  .ctrl output { text-align: right; font-variant-numeric: tabular-nums; color: var(--accent); }
-  input[type="range"] {
-    width: 100%;
-    accent-color: var(--accent);
-    cursor: pointer;
-  }
+  .ctrl output { text-align: right; font-variant-numeric: tabular-nums; color: var(--strong); }
+  input[type="range"] { width: 100%; accent-color: var(--strong); cursor: pointer; }
 
-  /* OSC log */
   pre#osc-log {
     margin: 0;
     padding: 8px 10px;
-    background: #080908;
-    border: 1px solid var(--border);
-    height: 124px;
+    background: #141513;
+    color: #d6dad0;
+    border: 1px solid var(--border-strong);
+    height: 112px;
     overflow-y: auto;
     font-size: 11px;
     line-height: 1.45;
-    color: #9ba396;
+  }
+  .osc-form {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .osc-form input[type="text"] {
+    flex: 1 1 auto;
+    font: 11.5px var(--font);
+    padding: 4px 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--strong);
   }
 
-  /* Source code */
-  details {
-    margin-top: 12px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-  }
-  summary {
-    cursor: pointer;
-    padding: 8px 12px;
-    font-size: 12px;
-    color: var(--fg);
-    user-select: none;
-  }
-  summary:hover { color: var(--accent); }
-  pre.code {
-    margin: 0;
-    padding: 12px;
-    border-top: 1px solid var(--border);
-    background: #090a08;
-    overflow-x: auto;
-    font-size: 11.5px;
-    line-height: 1.45;
-    color: #cfd5c9;
-  }
-
-  footer {
+  /* Editovatelný .scd archiv */
+  .editor-section {
     margin-top: 18px;
-    padding-top: 10px;
-    border-top: 1px solid var(--border);
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    padding: 14px 16px;
+  }
+  .editor-toolbar {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
+    align-items: center;
     gap: 8px;
-    font-size: 11px;
+    margin-bottom: 10px;
+  }
+  .tool-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  textarea#scd-editor {
+    width: 100%;
+    min-height: 240px;
+    padding: 12px;
+    font: 12px/1.5 var(--font);
+    background: var(--bg);
+    color: var(--strong);
+    border: 1px solid var(--border-strong);
+    resize: vertical;
+    tab-size: 2;
+  }
+  .compile-hint {
+    margin-top: 8px;
+    font-size: 11.5px;
+    color: var(--muted);
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    padding: 7px 10px;
+  }
+  .compile-hint code { background: var(--code-bg); padding: 1px 4px; color: var(--strong); }
+
+  footer.meta-bar {
+    margin-top: 22px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-strong);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 16px;
+    font-size: 12px;
     color: var(--muted);
   }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
 
-  @media (max-width: 820px) {
-    .grid { grid-template-columns: 1fr; }
+  @media (max-width: 860px) {
+    .stage-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
 <main>
-  <header>
-    <div>
-      <h1>SCSYNTH.WASM // XYSCOPE</h1>
-      <div class="sub">sclang (.scd → .scsyndef) → SuperCollider scsynth (WASM AudioWorklet) → CRT XYScope</div>
+  <header class="sketch-header">
+    <div class="sketch-title">
+      <h1>scsynth.wasm</h1>
+      <span class="sketch-sub">core text-based sound synthesis · sclang (boxC) → WASM AudioWorklet → 50 Hz XYScope</span>
     </div>
-    <div>
-      <span class="pill" id="mode-pill">transport: čekám</span>
-      <span class="pill" id="state-pill">idle</span>
-    </div>
+    <nav class="sketch-nav" aria-label="Navigace">
+      <a href="/processing/katalog/">← processing katalog</a>
+      <a href="/friendlyfire/">friendly fire</a>
+      <a href="https://github.com/K0F/scsynth.wasm" target="_blank" rel="noopener">github ↗</a>
+    </nav>
   </header>
 
-  <div class="grid">
-    <!-- LEFT: XYScope CRT -->
-    <div class="scope-wrap">
+  <div class="status-strip">
+    <span><strong>Engine:</strong> scsynth.wasm (2.7 MB, self-hosted) · <span id="mode-pill">transport: čekám</span></span>
+    <span><strong>XYScope:</strong> <span id="hz-pill">50.0 Hz · 20.0 ms PAL</span></span>
+    <span><strong>Stav:</strong> <span id="state-pill">idle</span></span>
+  </div>
+
+  <div class="stage-grid">
+    <!-- LEVÝ SLOUPEC: 50 Hz CRT XYScope -->
+    <div class="scope-box">
       <canvas id="xyscope" width="512" height="512"></canvas>
-      <div class="scope-bar">
-        <div>
-          <button class="mini-btn active" id="view-xy" type="button">XY</button>
-          <button class="mini-btn" id="view-both" type="button">XY+L/R</button>
-          <button class="mini-btn active" id="col-amber" type="button">#FFCC00</button>
-          <button class="mini-btn" id="col-green" type="button">P31</button>
-          <button class="mini-btn" id="col-white" type="button">WHT</button>
+      <div class="scope-foot">
+        <div class="tool-group">
+          <button class="kbtn mini active" id="view-xy" type="button">XY</button>
+          <button class="kbtn mini" id="view-both" type="button">XY+L/R</button>
+          <button class="kbtn mini active" id="col-amber" type="button">#FFCC00</button>
+          <button class="kbtn mini" id="col-green" type="button">P31</button>
+          <button class="kbtn mini" id="col-white" type="button">WHT</button>
         </div>
-        <div class="meter" id="meter">L: -∞ dB · R: -∞ dB</div>
+        <span class="meter" id="meter">L: -∞ dB · R: -∞ dB</span>
       </div>
     </div>
 
-    <!-- RIGHT: SynthDef selector, OSC params & log -->
+    <!-- PRAVÝ SLOUPEC: Katalog skic + OSC parametry + log -->
     <div>
-      <div class="panel">
-        <div class="panel-title">Skica z ~/src/sc/kof/ (kompilováno sclang → .scsyndef)</div>
-        <div class="sketch-tabs">
-          <button class="active" data-sketch="kof_symbol" type="button">
-            <strong>kof_symbol</strong><br>
-            <span style="font-size:10.5px;opacity:0.75">Jul27 · Duty/CombN/AllpassL (12 KB)</span>
-          </button>
-          <button data-sketch="kof_switch1" type="button">
-            <strong>kof_switch1</strong><br>
-            <span style="font-size:10.5px;opacity:0.75">Jul25 · 50Hz Select/CombL (3.4 KB)</span>
-          </button>
+      <div class="box">
+        <div class="box-head">
+          <span>Archiv ~/src/sc/kof/ (5 × .scsyndef = 66 KB)</span>
+          <span>CC BY-SA 4.0</span>
         </div>
+        <ul class="sketch-list" id="sketch-list">
+          <li><button class="sketch-btn active" data-sketch="kof_symbol" type="button"><span><strong>kof_symbol</strong> · Jul27 2017</span><span class="sk-meta">12 KB · Duty/CombN</span></button></li>
+          <li><button class="sketch-btn" data-sketch="kof_switch1" type="button"><span><strong>kof_switch1</strong> · Jul25 2017</span><span class="sk-meta">3.4 KB · 50Hz Select</span></button></li>
+          <li><button class="sketch-btn" data-sketch="kof_jedna" type="button"><span><strong>kof_jedna</strong> · Jul29 2017</span><span class="sk-meta">22 KB · Formant/VarSaw</span></button></li>
+          <li><button class="sketch-btn" data-sketch="kof_primes" type="button"><span><strong>kof_primes</strong> · Nov04 2017</span><span class="sk-meta">24 KB · nthPrime FM</span></button></li>
+          <li><button class="sketch-btn" data-sketch="kof_reseter50" type="button"><span><strong>kof_reseter50</strong> · Jan02 2018</span><span class="sk-meta">4.8 KB · 50Hz Phase</span></button></li>
+        </ul>
 
-        <div class="btn-row">
-          <button class="play-btn" id="play-btn" type="button">▶ BOOT &amp; PLAY (/s_new)</button>
-        </div>
+        <button class="kbtn primary" id="play-btn" type="button">▶ BOOT &amp; PLAY (/s_new)</button>
 
         <div class="ctrl">
           <label for="p-tempo">tempo</label>
-          <input id="p-tempo" type="range" min="0.25" max="4.0" step="0.05" value="1.50">
+          <input id="p-tempo" type="range" min="0.25" max="4.5" step="0.05" value="1.50">
           <output id="o-tempo">1.50</output>
         </div>
         <div class="ctrl">
@@ -292,21 +358,46 @@
         </div>
       </div>
 
-      <div class="panel" style="margin-bottom:0">
-        <div class="panel-title">OSC sběrnice (→ scsynth.wasm AudioWorklet)</div>
-        <pre id="osc-log">[ready] klikni na PLAY pro boot scsynth.wasm (2.7 MB, self-hosted)</pre>
+      <div class="box" style="margin-bottom:0">
+        <div class="box-head">
+          <span>OSC sběrnice (→ scsynth.wasm)</span>
+          <label class="kbtn mini" style="text-transform:none;letter-spacing:0">
+            + nahrát .scsyndef
+            <input id="upload-def" type="file" accept=".scsyndef" style="display:none">
+          </label>
+        </div>
+        <pre id="osc-log">[ready] 5 binárních .scsyndef (zkompilováno sclangem na boxC za 1.35 s)</pre>
+        <form class="osc-form" id="osc-form">
+          <input id="osc-input" type="text" placeholder="/n_set 1000 tempo 2.0" autocomplete="off">
+          <button class="kbtn mini" type="submit">send OSC</button>
+        </form>
       </div>
     </div>
   </div>
 
-  <details>
-    <summary id="src-summary">Zobrazit zdrojový kód (.scd) — 1501119427_Jul27_Thu_kof17.scd</summary>
-    <pre class="code" id="src-code"></pre>
-  </details>
+  <!-- EDITOVATELNÝ .SCD ARCHIV -->
+  <section class="editor-section">
+    <div class="editor-toolbar">
+      <div>
+        <strong>Editovatelný zdroják (.scd):</strong>
+        <a id="scd-raw-link" href="sketches/1501119427_Jul27_Thu_kof17.scd">1501119427_Jul27_Thu_kof17.scd</a>
+        · <a id="def-raw-link" href="synthdefs/kof_symbol.scsyndef">kof_symbol.scsyndef</a>
+      </div>
+      <div class="tool-group">
+        <button class="kbtn mini" id="btn-copy" type="button">kopírovat</button>
+        <button class="kbtn mini" id="btn-download" type="button">stáhnout .scd</button>
+        <button class="kbtn mini" id="btn-reset" type="button">obnovit originál</button>
+      </div>
+    </div>
+    <textarea id="scd-editor" spellcheck="false" aria-label="Editovatelný SuperCollider kód"></textarea>
+    <div class="compile-hint">
+      <strong>Textová syntéza bez MP3:</strong> úpravu si stáhni jako <code>.scd</code>, přelož lokálně nebo na <code>boxC</code> přes <code>./bin/compile-boxc.sh</code> (headless <code>sclang</code> → binární <code>.scsyndef</code>, ~3–24 KB) a nahraj zpět tlačítkem <code>+ nahrát .scsyndef</code> přímo do běžícího <code>scsynth.wasm</code>.
+    </div>
+  </section>
 
-  <footer>
-    <span>Architektura: lokální <code>sclang</code> → binární <code>.scsyndef</code> → <code>clockwork-scsynth.wasm</code> (GPL) + Canvas XYScope</span>
-    <span><a href="/processing/katalog/">Processing katalog</a> · <a href="/friendlyfire/">Friendly Fire</a> · --τέχνη &amp; kof</span>
+  <footer class="meta-bar">
+    <div>Skici, web &amp; XYScope: <strong>CC BY-SA 4.0</strong> (Kryštof Pešek / kof) · Audio engine: SuperSonic / SuperCollider <code>scsynth.wasm</code> (GPLv3)</div>
+    <div>--τέχνη &amp; kof</div>
   </footer>
 </main>
 
@@ -314,49 +405,11 @@
 import { SuperSonic } from "./ss/supersonic.js";
 
 const SKETCHES = {
-  kof_symbol: {
-    file: "1501119427_Jul27_Thu_kof17.scd",
-    defaults: { tempo: 1.5, amp: 0.35, spread: 0.5 },
-    code: `// ~/src/sc/kof/1501119427_Jul27_Thu_kof17.scd (~symbol)
-// p.bpm(90); -> tempo = 1.5
-SynthDef(\\kof_symbol, { |out=0, tempo=1.5, amp=0.35, spread=0.5|
-    var base = Duty.kr([1,2,4]*16/tempo, 0, Dseq([60,84,48].midicps, inf));
-    var f = Duty.kr([1,2,32]*.x[4,32,64]/tempo, 0,
-        Dseq(base/[1,2,4,1.5,1.333]*.x[1,2,1.5,1.3333], inf));
-    var sig = LPF.ar(
-        CombN.ar(PinkNoise.ar(1!3) * Pulse.ar(tempo*4), 2.0, (4/f).clip(0.0002,2.0), (1/tempo).clip(0.05,4.0)),
-        SinOsc.ar(tempo*4/(1..3)).range(f/4, f).clip(40, 16000)
-    );
-    sig = AllpassL.ar(sig * Pulse.ar(tempo/[0.5,1,4]).softclip, 2.0, ([1,2,4]/f).clip(0.0002,2.0), (1/tempo).clip(0.05,4.0));
-    RandSeed.ar(Impulse.ar(tempo/32), LFSaw.kr(tempo/3200).range(1,1000));
-    sig = Normalizer.ar(sig, 0.8, 0.01);
-    sig = LeakDC.ar(sig);
-    sig = Compander.ar(sig, sig, 0.75, 0.5, 1.0);
-    sig = LeakDC.ar(sig);
-    Out.ar(out, Splay.ar(sig, spread, amp).tanh);
-});`
-  },
-  kof_switch1: {
-    file: "1500985784_Jul25_Tue_kof17.scd",
-    defaults: { tempo: 1.0, amp: 0.35, spread: 0.95 },
-    code: `// ~/src/sc/kof/1500985784_Jul25_Tue_kof17.scd (~switch1)
-// p.bpm(120); ~tempo = {1}
-SynthDef(\\kof_switch1, { |out=0, tempo=1.0, amp=0.35, spread=0.95|
-    var sig = [
-        LFSaw.ar(50),
-        VarSaw.ar(50*[1,2,4,8]).sum * 0.25,
-        WhiteNoise.ar(0.5),
-        SinOsc.ar(1500*(1+(1/(1..12))), mul:0.12).sum
-    ];
-    var sel = LFSaw.kr(tempo/4);
-    RandSeed.kr(Impulse.kr(tempo/24), 2021);
-    sig = Select.ar(sel.range(0, sig.size - 0.01), sig)
-        * CombN.ar(LFPulse.ar(tempo/[1,2,3,4]), 1/50, 1/50, 1/4);
-    sig = CombL.ar(sig, 1/4, 1/4, 4);
-    sig = LeakDC.ar(sig);
-    Out.ar(out, Splay.ar(sig, spread, amp).tanh);
-});`
-  }
+  kof_symbol:    { file: "1501119427_Jul27_Thu_kof17.scd", defaults: { tempo: 1.50, amp: 0.35, spread: 0.50 } },
+  kof_switch1:   { file: "1500985784_Jul25_Tue_kof17.scd", defaults: { tempo: 1.00, amp: 0.35, spread: 0.95 } },
+  kof_jedna:     { file: "1501325628_Jul29_Sat_kof17.scd", defaults: { tempo: 4.00, amp: 0.35, spread: 0.50 } },
+  kof_primes:    { file: "1509803404_Nov04_Sat_kof17.scd", defaults: { tempo: 1.50, amp: 0.30, spread: 0.50 } },
+  kof_reseter50: { file: "1514848789_Jan02_Tue_kof18.scd", defaults: { tempo: 1.05, amp: 0.30, spread: 0.50 } }
 };
 
 const $ = (id) => document.getElementById(id);
@@ -364,7 +417,9 @@ const logEl = $("osc-log");
 const playBtn = $("play-btn");
 const modePill = $("mode-pill");
 const statePill = $("state-pill");
+const hzPill = $("hz-pill");
 const meterEl = $("meter");
+const editorEl = $("scd-editor");
 
 let sc = null;
 let booted = false;
@@ -372,16 +427,17 @@ let playing = false;
 let currentSketch = "kof_symbol";
 let nodeId = null;
 const loadedDefs = new Set();
+const originalCodeCache = new Map();
 
-// XYScope audio analyzers
+// Stereo XYScope AnalyserNodes
 let anL = null, anR = null;
 const N = 1024;
 const bufL = new Float32Array(N);
 const bufR = new Float32Array(N);
 
 // Scope settings
-let scopeMode = "xy"; // 'xy' | 'both'
-let phosphor = [255, 204, 0]; // #FFCC00
+let scopeMode = "xy";
+let phosphor = [255, 204, 0];
 let decay = 0.14;
 
 function log(msg) {
@@ -390,14 +446,26 @@ function log(msg) {
   logEl.scrollTop = logEl.scrollHeight;
 }
 
-function updateSourcePanel() {
-  const s = SKETCHES[currentSketch];
-  $("src-summary").textContent = `Zobrazit zdrojový kód (.scd) — ${s.file}`;
-  $("src-code").textContent = s.code;
+async function loadSketchSource(name) {
+  const s = SKETCHES[name];
+  if (!s) return;
+  $("scd-raw-link").href = `sketches/${s.file}`;
+  $("scd-raw-link").textContent = s.file;
+  $("def-raw-link").href = `synthdefs/${name}.scsyndef`;
+  $("def-raw-link").textContent = `${name}.scsyndef`;
   for (const k of ["tempo", "amp", "spread"]) {
     $("p-" + k).value = s.defaults[k];
     $("o-" + k).textContent = Number(s.defaults[k]).toFixed(2);
   }
+  if (!originalCodeCache.has(name)) {
+    try {
+      const resp = await fetch(`sketches/${s.file}`);
+      originalCodeCache.set(name, resp.ok ? await resp.text() : `// Nepodařilo se načíst sketches/${s.file}`);
+    } catch {
+      originalCodeCache.set(name, `// Offline — sketches/${s.file}`);
+    }
+  }
+  editorEl.value = originalCodeCache.get(name);
 }
 
 async function ensureBoot() {
@@ -408,7 +476,7 @@ async function ensureBoot() {
     return;
   }
   statePill.textContent = "booting wasm…";
-  log("boot: načítám ./core/wasm/clockwork-scsynth.wasm");
+  log("boot: ./core/wasm/clockwork-scsynth.wasm");
   sc = new SuperSonic({
     baseURL: "./ss/",
     coreBaseURL: "./core/",
@@ -418,11 +486,11 @@ async function ensureBoot() {
   });
   await sc.init();
   booted = true;
-  modePill.textContent = `transport: ${crossOriginIsolated ? "SAB" : "postMessage"}`;
-  modePill.classList.add("live");
-  log(`boot: scsynth.wasm online (${sc.audioContext.sampleRate} Hz, ${crossOriginIsolated ? "SAB" : "postMessage"})`);
+  const transport = crossOriginIsolated ? "SAB (zero-copy)" : "postMessage";
+  modePill.textContent = `transport: ${transport}`;
+  modePill.className = "badge-on";
+  log(`boot: online (${sc.audioContext.sampleRate} Hz, ${transport})`);
 
-  // Attach stereo L/R AnalyserNodes for XYScope
   const ctx = sc.audioContext;
   const splitter = ctx.createChannelSplitter(2);
   anL = ctx.createAnalyser();
@@ -434,12 +502,17 @@ async function ensureBoot() {
   sc.node.connect(splitter);
   splitter.connect(anL, 0);
   splitter.connect(anR, 1);
-  log("xyscope: připojen stereo ChannelSplitter(2) → Analyser L/R");
+  log("xyscope: ChannelSplitter(2) → Analyser L/R (strict 50 Hz PAL)");
 }
 
-async function startSketch(name) {
+async function startSketch(name, customBytes = null) {
   await ensureBoot();
-  if (!loadedDefs.has(name)) {
+  if (customBytes) {
+    log(`→ /d_recv ${name} (${customBytes.byteLength} B upload)`);
+    await sc.send("/d_recv", customBytes);
+    await sc.sync();
+    loadedDefs.add(name);
+  } else if (!loadedDefs.has(name)) {
     log(`→ /d_recv synthdefs/${name}.scsyndef`);
     await sc.loadSynthDef(name);
     loadedDefs.add(name);
@@ -454,12 +527,13 @@ async function startSketch(name) {
   const spread = parseFloat($("p-spread").value);
   nodeId = sc.nextNodeId();
   sc.send("/s_new", name, nodeId, 0, 0, "tempo", tempo, "amp", amp, "spread", spread);
+  $("osc-input").placeholder = `/n_set ${nodeId} tempo 2.0`;
   log(`→ /s_new ${name} ${nodeId} 0 0 tempo ${tempo.toFixed(2)} amp ${amp.toFixed(2)} spread ${spread.toFixed(2)}`);
   playing = true;
   playBtn.textContent = "■ STOP (/n_free)";
   playBtn.classList.add("running");
-  statePill.textContent = `playing: ${name}`;
-  statePill.classList.add("live");
+  statePill.textContent = `playing: ${name} (#${nodeId})`;
+  statePill.className = "badge-on";
 }
 
 function stopSketch() {
@@ -472,16 +546,13 @@ function stopSketch() {
   playBtn.textContent = "▶ PLAY (/s_new)";
   playBtn.classList.remove("running");
   statePill.textContent = "stopped";
-  statePill.classList.remove("live");
+  statePill.className = "";
 }
 
 playBtn.addEventListener("click", async () => {
   try {
-    if (playing) {
-      stopSketch();
-    } else {
-      await startSketch(currentSketch);
-    }
+    if (playing) stopSketch();
+    else await startSketch(currentSketch);
   } catch (err) {
     log("ERR: " + (err?.message || err));
     statePill.textContent = "error";
@@ -489,14 +560,13 @@ playBtn.addEventListener("click", async () => {
   }
 });
 
-document.querySelectorAll(".sketch-tabs button").forEach((btn) => {
+document.querySelectorAll(".sketch-btn").forEach((btn) => {
   btn.addEventListener("click", async () => {
     const next = btn.dataset.sketch;
-    if (next === currentSketch) return;
     currentSketch = next;
-    document.querySelectorAll(".sketch-tabs button").forEach((b) => b.classList.toggle("active", b === btn));
-    updateSourcePanel();
-    if (playing) await startSketch(currentSketch);
+    document.querySelectorAll(".sketch-btn").forEach((b) => b.classList.toggle("active", b === btn));
+    await loadSketchSource(next);
+    if (playing) await startSketch(next);
   });
 });
 
@@ -517,6 +587,60 @@ $("p-decay").addEventListener("input", (e) => {
   $("o-decay").textContent = decay.toFixed(2);
 });
 
+// Upload custom .scsyndef straight into scsynth.wasm via /d_recv
+$("upload-def").addEventListener("change", async (e) => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  try {
+    const buf = new Uint8Array(await f.arrayBuffer());
+    const defName = f.name.replace(/\.scsyndef$/i, "");
+    await startSketch(defName, buf);
+  } catch (err) {
+    log("ERR upload: " + (err?.message || err));
+  }
+  e.target.value = "";
+});
+
+// Direct manual OSC command line
+$("osc-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const raw = $("osc-input").value.trim();
+  if (!raw) return;
+  try {
+    await ensureBoot();
+    const tokens = raw.split(/\s+/).map((tok, i) => {
+      if (i === 0) return tok;
+      return /^-?\d+(\.\d+)?$/.test(tok) ? Number(tok) : tok;
+    });
+    sc.send(...tokens);
+    log("→ " + tokens.join(" "));
+    $("osc-input").value = "";
+  } catch (err) {
+    log("ERR OSC: " + (err?.message || err));
+  }
+});
+
+// Editor buttons
+$("btn-copy").addEventListener("click", async () => {
+  await navigator.clipboard.writeText(editorEl.value);
+  log("editor: .scd zkopírováno do schránky");
+});
+$("btn-reset").addEventListener("click", () => {
+  if (originalCodeCache.has(currentSketch)) {
+    editorEl.value = originalCodeCache.get(currentSketch);
+    log("editor: obnoven originál");
+  }
+});
+$("btn-download").addEventListener("click", () => {
+  const blob = new Blob([editorEl.value], { type: "text/plain;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = SKETCHES[currentSketch]?.file || `${currentSketch}.scd`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+// Scope controls
 $("view-xy").addEventListener("click", () => {
   scopeMode = "xy";
   $("view-xy").classList.add("active");
@@ -527,10 +651,9 @@ $("view-both").addEventListener("click", () => {
   $("view-both").classList.add("active");
   $("view-xy").classList.remove("active");
 });
-
 const colorBtns = [
   ["col-amber", [255, 204, 0]],
-  ["col-green", [122, 255, 138]],
+  ["col-green", [102, 255, 136]],
   ["col-white", [244, 244, 239]]
 ];
 for (const [id, rgb] of colorBtns) {
@@ -540,14 +663,25 @@ for (const [id, rgb] of colorBtns) {
   });
 }
 
-// CRT XYScope render loop (phosphor persistence + beam velocity intensity)
+// =========================================================================
+// STRICT 50.00 Hz (20.0 ms PAL / European grid) XYScope render clock
+// =========================================================================
+const REFRESH_HZ = 50;
+const FRAME_MS = 1000 / REFRESH_HZ; // 20.0 ms
 const canvas = $("xyscope");
 const ctx2d = canvas.getContext("2d");
 const W = canvas.width, H = canvas.height;
 const CX = W * 0.5, CY = H * 0.5, R = W * 0.43;
 
+let lastTs = 0;
+let accum = 0;
+let winStart = 0;
+let winFrames = 0;
+let idlePhase = 0;
+let tickCount = 0;
+
 function drawGrid() {
-  ctx2d.strokeStyle = "rgba(130, 145, 125, 0.13)";
+  ctx2d.strokeStyle = "rgba(130, 145, 125, 0.14)";
   ctx2d.lineWidth = 1;
   ctx2d.beginPath();
   ctx2d.moveTo(0, CY); ctx2d.lineTo(W, CY);
@@ -556,12 +690,8 @@ function drawGrid() {
   ctx2d.stroke();
 }
 
-let idlePhase = 0;
-let frameN = 0;
-
-function renderScope() {
-  requestAnimationFrame(renderScope);
-  ctx2d.fillStyle = `rgba(4, 5, 4, ${decay})`;
+function drawScopeFrame() {
+  ctx2d.fillStyle = `rgba(5, 6, 5, ${decay})`;
   ctx2d.fillRect(0, 0, W, H);
   drawGrid();
 
@@ -595,7 +725,7 @@ function renderScope() {
 
     if (scopeMode === "both") {
       ctx2d.lineWidth = 1;
-      ctx2d.strokeStyle = `rgba(${cr},${cg},${cb},0.45)`;
+      ctx2d.strokeStyle = `rgba(${cr},${cg},${cb},0.48)`;
       ctx2d.beginPath();
       for (let i = 0; i < N; i += 2) {
         const x = (i / N) * W;
@@ -603,7 +733,7 @@ function renderScope() {
         i === 0 ? ctx2d.moveTo(x, y) : ctx2d.lineTo(x, y);
       }
       ctx2d.stroke();
-      ctx2d.strokeStyle = `rgba(${cr},${cg},${cb},0.28)`;
+      ctx2d.strokeStyle = `rgba(${cr},${cg},${cb},0.30)`;
       ctx2d.beginPath();
       for (let i = 0; i < N; i += 2) {
         const x = (i / N) * W;
@@ -613,14 +743,13 @@ function renderScope() {
       ctx2d.stroke();
     }
 
-    if (++frameN % 6 === 0) {
+    if (++tickCount % 5 === 0) {
       const db = (v) => (v > 1e-5 ? (20 * Math.log10(v)).toFixed(1) : "-∞");
       meterEl.textContent = `L: ${db(peakL)} dB · R: ${db(peakR)} dB`;
     }
   } else {
-    // Klidový Lissajous standby paprsek (50 Hz / zlatý řez)
-    idlePhase += 0.018;
-    ctx2d.strokeStyle = `rgba(${cr},${cg},${cb},0.28)`;
+    idlePhase += (Math.PI * 2) / (REFRESH_HZ * 5);
+    ctx2d.strokeStyle = `rgba(${cr},${cg},${cb},0.30)`;
     ctx2d.lineWidth = 1.2;
     ctx2d.beginPath();
     for (let i = 0; i <= 180; i++) {
@@ -633,8 +762,26 @@ function renderScope() {
   }
 }
 
-updateSourcePanel();
-renderScope();
+function tick50Hz(ts) {
+  requestAnimationFrame(tick50Hz);
+  if (!lastTs) { lastTs = ts; winStart = ts; return; }
+  const dt = Math.min(100, ts - lastTs);
+  lastTs = ts;
+  accum += dt;
+  if (accum < FRAME_MS) return;
+  accum %= FRAME_MS;
+  drawScopeFrame();
+  winFrames++;
+  if (ts - winStart >= 1000) {
+    const actual = (winFrames * 1000) / (ts - winStart);
+    hzPill.textContent = `${actual.toFixed(1)} Hz / 50.0 Hz · 20.0 ms PAL`;
+    winFrames = 0;
+    winStart = ts;
+  }
+}
+
+loadSketchSource(currentSketch);
+requestAnimationFrame(tick50Hz);
 </script>
 </body>
 </html>

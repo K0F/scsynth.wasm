@@ -1,0 +1,95 @@
+# scsynth.wasm — Core Text-Based Sound Synthesis in the Browser
+
+> Creative Commons Attribution-ShareAlike 4.0 International (**CC BY-SA 4.0**)  
+> Live demo: **https://kryštof.pešek.com/sc/**
+
+A minimal, zero-bloat, offline-first architecture for publishing **SuperCollider** sketches directly on the web without rendering audio files (no MP3, no FLAC, no WAV). Instead of streaming megabytes of pre-baked PCM waveforms, the server ships **pure text (`.scd`) and tiny compiled synthesis graphs (`.scsyndef`, 3–24 KB)**, while the browser computes real-time DSP inside an `AudioWorklet` running **`scsynth` in WebAssembly** — visualized on a strict **50.00 Hz (20.0 ms PAL)** phosphor **XYScope**.
+
+---
+
+## Why Core Text-Based Sound Synthesis
+
+Recorded audio is a frozen shadow of a process. A SuperCollider sketch is a **compact, executable mathematical description of sound**:
+
+| Representation | Size (5 infinite generative sketches) | Editable / Live-Modulable | Determinism & Longevity |
+| :--- | ---: | :--- | :--- |
+| Pre-rendered FLAC / MP3 | 50 – 250 MB | No (static playback) | Fixed take |
+| **Plain text `.scd` + `.scsyndef` + `scsynth.wasm`** | **66 KB** (+ 2.7 MB shared engine, cached once) | **Yes** (live OSC `/n_set`, editable `.scd`, custom `/d_recv`) | Real-time DSP computed directly on the listener's CPU |
+
+By restricting sketches to **core SuperCollider UGens** (`SinOsc`, `LFSaw`, `VarSaw`, `LFPulse`, `Pulse`, `Formant`, `PinkNoise`, `WhiteNoise`, `BrownNoise`, `GrayNoise`, `Duty`, `Dseq`, `TWChoose`, `Select`/`SelectX`, `CombN`/`CombL`, `AllpassL`, `LPF`/`HPF`/`BPF`, `Compander`, `Normalizer`, `LeakDC`, `Decay2`, `RandSeed`, `Splay`), a single self-hosted `scsynth.wasm` binary can execute decades of archival live-coding sketches identically across platforms.
+
+---
+
+## Architecture
+
+```
+sketches/*.scd  (plain-text SuperCollider archive, CC BY-SA 4.0)
+       │
+       ▼  bin/compile-boxc.sh  (headless sclang on boxC RPi4, ~1.35 s for 5 defs)
+synthdefs/*.scsyndef  (binary UGen graphs, 3.4 – 24 KB each)
+       │
+       ▼  HTTPS + COOP/COEP headers (SharedArrayBuffer zero-copy ring buffer)
+browser: AudioWorklet (clockwork-scsynth.wasm) + live OSC (/d_recv, /s_new, /n_set)
+       │
+       ▼  ChannelSplitter(2) → AnalyserNode L/R
+50.00 Hz (20.0 ms PAL) CRT Phosphor XYScope (beam-velocity intensity + decay)
+```
+
+- **No `sclang` in WASM required:** `sclang` runs natively where it belongs (locally or headless on a Raspberry Pi 4 server `boxC` in ~1.35 s), emitting standard `SCgf` `.scsyndef` binaries.
+- **Self-hosted runtime (zero CDN):** `web/core/wasm/clockwork-scsynth.wasm` (2.7 MB) + `web/core/workers/clockwork_audio_worklet.js` + `web/ss/supersonic.js` from [SuperSonic](https://github.com/samaaron/supersonic).
+- **Strict 50 Hz XYScope:** fixed 20.0 ms accumulator clock (European 50 Hz PAL / power-grid cadence) plotting stereo `(L, R)` Lissajous trajectories with velocity-modulated beam brightness (`1 / (1 + k * |dv/dt|)`) and configurable phosphor persistence.
+- **Interactive archive & OSC bus:** every sketch's original `.scd` code is loaded into an editable text area (copy, download, reset); users can upload their own `.scsyndef` directly into `/d_recv` or type raw OSC commands (`/n_set 1000 tempo 2.0`).
+
+---
+
+## Included Sketch Archive (`sketches/`)
+
+All five archival sketches originate from `~/src/sc/kof/` (2017–2018) and compile cleanly on headless `sclang`:
+
+| SynthDef | Source `.scd` | `.scsyndef` | Core UGen Architecture |
+| :--- | :--- | ---: | :--- |
+| `kof_symbol` | [`1501119427_Jul27_Thu_kof17.scd`](sketches/1501119427_Jul27_Thu_kof17.scd) | 12 KB | `Duty` / `Dseq` micro-ratios → `PinkNoise` + `Pulse` → `CombN` → `AllpassL` → `Normalizer` / `Compander` |
+| `kof_switch1` | [`1500985784_Jul25_Tue_kof17.scd`](sketches/1500985784_Jul25_Tue_kof17.scd) | 3.4 KB | 50 Hz `LFSaw` / `VarSaw` / `WhiteNoise` / harmonic `SinOsc` switched via `Select` → `CombN` / `CombL` |
+| `kof_jedna` | [`1501325628_Jul29_Sat_kof17.scd`](sketches/1501325628_Jul29_Sat_kof17.scd) | 22 KB | `TWChoose` pitch matrix → `Formant` + `VarSaw` × `SinOsc` crossfaded via `SelectX` → `CombN` / `LPF` |
+| `kof_primes` | [`1509803404_Nov04_Sat_kof17.scd`](sketches/1509803404_Nov04_Sat_kof17.scd) | 24 KB | 12-voice `(1..12).nthPrime` polymetric `Duty` + `Decay2` envelopes → phase-modulated `SinOsc` |
+| `kof_reseter50` | [`1514848789_Jan02_Tue_kof18.scd`](sketches/1514848789_Jan02_Tue_kof18.scd) | 4.8 KB | 50 Hz `SinOsc` phase-modulated by `SelectX` noise/osc bank with `RandSeed` reset at `50 * tempo` Hz |
+
+---
+
+## Compiling `.scd` → `.scsyndef` (Locally or on `boxC`)
+
+Headless `sclang` compilation uses an isolated `HOME` (bypassing interactive `startup.scd` / server boot), `DISPLAY=`, `QT_QPA_PLATFORM=offscreen`, and a dedicated UDP port (`-u 57199`):
+
+```bash
+# Compile locally
+./bin/compile-boxc.sh
+
+# Compile directly on Raspberry Pi 4 (boxC) and pull .scsyndef back (~1.35 s)
+./bin/compile-boxc.sh --remote boxC
+```
+
+---
+
+## Nginx Configuration (SharedArrayBuffer / AudioWorklet)
+
+For lowest-latency zero-copy OSC transport (`SharedArrayBuffer`), serve `web/` over HTTPS with cross-origin isolation headers (without them, SuperSonic automatically falls back to `postMessage` mode):
+
+```nginx
+location /sc/ {
+    add_header Cross-Origin-Opener-Policy "same-origin" always;
+    add_header Cross-Origin-Embedder-Policy "require-corp" always;
+    add_header Cross-Origin-Resource-Policy "same-origin" always;
+    try_files $uri $uri/ =404;
+}
+```
+
+Ensure `application/wasm wasm;` is present in `/etc/nginx/mime.types`.
+
+---
+
+## Licensing
+
+- **Sketches, web interface, 50 Hz XYScope, scripts & docs:** [CC BY-SA 4.0](LICENSE) — Kryštof Pešek (kof).
+- **Embedded `scsynth` WASM engine (`web/core/`, `web/ss/`):** redistributed unmodified from [SuperSonic](https://github.com/samaaron/supersonic) / SuperCollider under **GPL-3.0-or-later**.
+
+`--τέχνη & kof`

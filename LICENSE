@@ -1,0 +1,17 @@
+Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+SPDX-License-Identifier: CC-BY-SA-4.0
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Copyright (c) 2017–2026 Kryštof Pešek (kof)
+
+All original SuperCollider sketches (sketches/*.scd, compile_all.scd), compiled
+SynthDef binaries (synthdefs/*.scsyndef), web interface & 50 Hz XYScope
+(web/index.html), build scripts (bin/*.sh), and documentation (README.md) are
+licensed under the Creative Commons Attribution-ShareAlike 4.0 International
+License.
+
+Third-Party Audio Engine Notice:
+- web/core/wasm/clockwork-scsynth.wasm, web/core/workers/clockwork_audio_worklet.js,
+  and web/ss/* are redistributed unmodified from SuperSonic / SuperCollider
+  (https://github.com/samaaron/supersonic), licensed under the GNU General
+  Public License v3.0 (GPL-3.0-or-later).
