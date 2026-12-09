@@ -586,6 +586,7 @@
 import { SuperSonic } from "./ss/supersonic.js";
 import { qrToSvg } from "./js/qr.js";
 import { createPixelXYScope } from "./js/xyscope.js";
+import { shortenUrl, getCachedShortUrl } from "./js/shorten.js";
 
 const FALLBACK_CATALOG = [
   { id: "kof_symbol",    label: "kof_symbol ★",    proxy: "symbol",    file: "1501119427_Jul27_Thu_kof17.scd", date: "2017-07-27", year: "2017", tempo: 1.50, amp: 0.35, spread: 0.50, bytes: 11731, ugens: ["Duty","CombN"], featured: true },
@@ -1059,25 +1060,55 @@ function computeShareInfo() {
   return { url: base + "#" + params.toString(), encodedLen: encoded.length, modeLabel: `upravený .scd kód v URL (${encoded.length} znaků)` };
 }
 
-function renderShareQR() {
+function renderShareQR(shortOverride = null) {
   const base = location.origin + location.pathname;
-  const { url, modeLabel } = computeShareInfo();
-  const svg = qrToSvg(url, { pxSize: 148, margin: 4 });
+  const { url: fullUrl, modeLabel } = computeShareInfo();
+  const shortUrl = qrMode === "cur" ? (shortOverride || getCachedShortUrl(fullUrl)) : null;
+  const displayUrl = shortUrl || fullUrl;
+  const svg = qrToSvg(displayUrl, { pxSize: 148, margin: 4 });
   const box = $("qr-box");
   const linkEl = $("qr-url");
   const metaEl = $("qr-meta");
   if (svg) {
     box.innerHTML = svg;
-    linkEl.href = url;
-    linkEl.textContent = url;
-    metaEl.textContent = `QR připraven (${modeLabel}, ${url.length} znaků).`;
+    linkEl.href = displayUrl;
+    linkEl.textContent = displayUrl;
+    metaEl.textContent = shortUrl
+      ? `Krátký boxC odkaz (${shortUrl.length} znaků, Messenger-ready · ${modeLabel}).`
+      : `QR připraven (${modeLabel}, ${fullUrl.length} znaků).`;
   } else {
     const fbUrl = catalogById.has(currentSketch) ? `${base}#s=${encodeURIComponent(currentSketch)}` : base;
     box.innerHTML = qrToSvg(fbUrl, { pxSize: 148, margin: 4 }) || "";
-    linkEl.href = url;
-    linkEl.textContent = url;
-    metaEl.textContent = `Upravený kód (${url.length} B) přesahuje kapacitu QR — v QR je odkaz na skicu, celý kód zkopíruješ tlačítkem.`;
+    linkEl.href = displayUrl;
+    linkEl.textContent = displayUrl;
+    metaEl.textContent = `Upravený kód (${fullUrl.length} B) přesahuje kapacitu QR — klikni „sdílet URL“ pro krátký /s/ odkaz.`;
   }
+}
+
+async function copyShortOrFullShareUrl() {
+  const { url: fullUrl, encodedLen, modeLabel } = computeShareInfo();
+  if (encodedLen && encodedLen > 12000) {
+    setCompileStatus("err", `Kód je příliš dlouhý pro URL hash (${encodedLen} znaků, limit 12 000). Stáhni ho jako .scd.`);
+    return null;
+  }
+  if (qrMode === "cur") history.replaceState(null, "", fullUrl);
+  let targetUrl = fullUrl;
+  let shortened = false;
+  if (qrMode === "cur" && fullUrl.length > 60) {
+    try {
+      targetUrl = await shortenUrl(fullUrl);
+      shortened = targetUrl !== fullUrl;
+    } catch (err) {
+      log("WARN shortener fallback na plnou URL: " + (err?.message || err));
+    }
+  }
+  renderShareQR(shortened ? targetUrl : null);
+  let copied = false;
+  try {
+    await navigator.clipboard.writeText(targetUrl);
+    copied = true;
+  } catch {}
+  return { targetUrl, fullUrl, modeLabel, shortened, copied };
 }
 
 $("qr-mode-cur").addEventListener("click", () => {
@@ -1093,31 +1124,28 @@ $("qr-mode-base").addEventListener("click", () => {
   renderShareQR();
 });
 $("btn-qr-copy").addEventListener("click", async () => {
-  const url = $("qr-url").href;
-  try {
-    await navigator.clipboard.writeText(url);
-    log("qr: odkaz zkopírován do schránky");
-  } catch {}
+  const res = await copyShortOrFullShareUrl();
+  if (res && res.copied) {
+    log(`qr: ${res.shortened ? "krátký odkaz" : "odkaz"} zkopírován (${res.targetUrl})`);
+  }
 });
 
 $("btn-share").addEventListener("click", async () => {
   qrMode = "cur";
   $("qr-mode-cur").classList.add("active");
   $("qr-mode-base").classList.remove("active");
-  const { url, encodedLen, modeLabel } = computeShareInfo();
-  if (encodedLen && encodedLen > 12000) {
-    setCompileStatus("err", `Kód je příliš dlouhý pro URL hash (${encodedLen} znaků, limit 12 000). Stáhni ho jako .scd.`);
-    return;
+  const res = await copyShortOrFullShareUrl();
+  if (!res) return;
+  if (res.copied) {
+    setCompileStatus("ok", res.shortened
+      ? `Krátký odkaz zkopírován (${res.targetUrl.length} znaků z ${res.fullUrl.length}, Messenger-ready): ${res.targetUrl}`
+      : `Odkaz zkopírován do schránky i aktualizován v QR kódu dole (${res.modeLabel}).`);
+  } else {
+    setCompileStatus("ok", res.shortened
+      ? `Krátký odkaz vygenerován v QR boxu dole: ${res.targetUrl}`
+      : `URL aktualizována v adresním řádku i v QR kódu dole (${res.modeLabel}).`);
   }
-  history.replaceState(null, "", url);
-  renderShareQR();
-  try {
-    await navigator.clipboard.writeText(url);
-    setCompileStatus("ok", `Odkaz zkopírován do schránky i aktualizován v QR kódu dole (${modeLabel}).`);
-  } catch {
-    setCompileStatus("ok", `URL aktualizována v adresním řádku i v QR kódu dole (${modeLabel}).`);
-  }
-  log(`share: ${modeLabel}`);
+  log(`share: ${res.shortened ? res.targetUrl : res.modeLabel}`);
 });
 
 $("btn-template").addEventListener("click", () => {

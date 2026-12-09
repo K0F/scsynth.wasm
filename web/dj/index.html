@@ -557,8 +557,8 @@
         <button class="kbtn" id="btn-auto-dj" type="button" title="Nekonečný Auto-DJ: každých 15 s plynule prolnutím vymění 1/4 stop v kruhu A→B→C→D (Klávesa A)">∞ AUTO-DJ 15s [A]</button>
         <button class="kbtn amber" id="btn-sync-now" type="button" title="Okamžitě fázově sesynchronizovat všechny hrající stopy do jednoho samplu (Klávesa S)">⟳ SYNC NOW [S]</button>
         <button class="kbtn warn" id="btn-panic" type="button" title="Okamžitě zastavit všechny 4 decky (Esc)">■ STOP ALL</button>
-        <button class="kbtn" id="btn-rec" type="button" title="Nahrát živý výstup z prohlížeče do .webm/opus">● REC</button>
-        <button class="kbtn" id="btn-share-set" type="button" title="Zkopírovat URL celého 4-deck setu (#set=)">sdílet set</button>
+        <button class="kbtn" id="btn-rec" type="button" title="Nahrát živý výstup z prohlížeče do .opus (Ogg/Opus 192 kbps)">● REC .opus</button>
+        <button class="kbtn" id="btn-share-set" type="button" title="Zkrátit a zkopírovat odkaz na 4-deck set přes pešek.com/s/ (Messenger-ready)">sdílet set</button>
       </div>
       <div id="auto-dj-bar" class="sub" style="display:none;margin:-4px 0 8px;padding:4px 7px;background:var(--surface-alt);border:1px solid var(--border-strong);color:var(--strong)"></div>
 
@@ -714,7 +714,7 @@
       <div class="sub" id="qr-meta">Naskenuj mobilem a otevřeš přesně tento 4-deck setup (skici, BPM, fader, Master FX).</div>
       <a class="qr-url" id="qr-url" href="./" target="_blank" rel="noopener"></a>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
-        <button class="kbtn mini active" id="btn-qr-copy" type="button">kopírovat odkaz</button>
+        <button class="kbtn mini active" id="btn-qr-copy" type="button">kopírovat krátký odkaz</button>
         <button class="kbtn mini" id="btn-qr-refresh" type="button">aktualizovat QR</button>
       </div>
     </div>
@@ -730,6 +730,8 @@
 import { SuperSonic, osc } from "../ss/supersonic.js";
 import { qrToSvg } from "../js/qr.js";
 import { createPixelXYScope } from "../js/xyscope.js";
+import { webmToOggOpus } from "../js/webm2opus.js";
+import { shortenUrl, getCachedShortUrl } from "../js/shorten.js";
 
 const DECK_LETTERS = ["A", "B", "C", "D"];
 const DECK_BUSES = [10, 12, 14, 16];
@@ -1744,31 +1746,48 @@ function applyMasterUI() {
   syncMasterTempo();
 }
 
-// Live Recording (MediaRecorder from WebAudio master stream)
+// Live Recording (MediaRecorder -> default .opus via native Ogg/Opus or lossless WebM->Ogg/Opus remux)
 $("btn-rec").addEventListener("click", async () => {
   const btn = $("btn-rec");
   if (mediaRec && mediaRec.state === "recording") {
     mediaRec.stop();
     clearInterval(recTimer);
     btn.classList.remove("warn", "active");
-    btn.textContent = "● REC";
+    btn.textContent = "● REC .opus";
     return;
   }
   try {
     await ensureBoot();
     recChunks = [];
-    const mime = MediaRecorder.isTypeSupported("audio/webm;codecs=opus") ? "audio/webm;codecs=opus" : "audio/webm";
+    const nativeOgg = MediaRecorder.isTypeSupported("audio/ogg;codecs=opus");
+    const mime = nativeOgg
+      ? "audio/ogg;codecs=opus"
+      : (MediaRecorder.isTypeSupported("audio/webm;codecs=opus") ? "audio/webm;codecs=opus" : "audio/webm");
     mediaRec = new MediaRecorder(recDest.stream, { mimeType: mime, audioBitsPerSecond: 192000 });
     mediaRec.ondataavailable = (ev) => { if (ev.data.size > 0) recChunks.push(ev.data); };
-    mediaRec.onstop = () => {
-      const blob = new Blob(recChunks, { type: mime });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
+    mediaRec.onstop = async () => {
+      const rawBlob = new Blob(recChunks, { type: mime });
       const stamp = new Date().toISOString().replace(/[:T]/g, "-").slice(0, 16);
-      a.download = `kof-dj-set-${stamp}.webm`;
+      let outBlob = rawBlob;
+      let ext = nativeOgg ? "opus" : "webm";
+      let note = nativeOgg ? "nativní Ogg/Opus" : "WebM";
+      if (!nativeOgg) {
+        try {
+          const t0 = performance.now();
+          const oggBytes = webmToOggOpus(await rawBlob.arrayBuffer(), "kof-dj / scsynth.wasm");
+          outBlob = new Blob([oggBytes], { type: "audio/ogg;codecs=opus" });
+          ext = "opus";
+          note = `Ogg/Opus remux ${(performance.now() - t0).toFixed(0)} ms`;
+        } catch (err) {
+          log("WARN webm2opus fallback na .webm: " + (err?.message || err));
+        }
+      }
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(outBlob);
+      a.download = `kof-dj-set-${stamp}.${ext}`;
       a.click();
-      URL.revokeObjectURL(a.href);
-      log(`REC uloženo: ${a.download} (${(blob.size / 1024).toFixed(0)} KB)`);
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      log(`REC uloženo: ${a.download} (${(outBlob.size / 1024).toFixed(0)} KB · ${note})`);
     };
     mediaRec.start(250);
     recStart = Date.now();
@@ -1780,7 +1799,7 @@ $("btn-rec").addEventListener("click", async () => {
       const ss = String(sec % 60).padStart(2, "0");
       btn.textContent = `■ REC ${mm}:${ss}`;
     }, 500);
-    log("● REC spuštěno (WebM/Opus 192 kbps z master výstupu)");
+    log(`● REC spuštěno (${nativeOgg ? "nativní Ogg/Opus" : "Opus 192 kbps → .opus remux"} z master výstupu)`);
   } catch (err) {
     log("ERR REC: " + (err?.message || err));
   }
@@ -1819,32 +1838,59 @@ function buildShareSetUrl() {
 
 let qrMode = "set";
 let qrDebounce = null;
-function renderShareQR(immediate = false) {
+function renderShareQR(immediate = false, shortOverride = null) {
   const doRender = () => {
     const base = location.origin + location.pathname;
-    const url = qrMode === "set" ? buildShareSetUrl() : base;
-    const svg = qrToSvg(url, { pxSize: 152, margin: 4 });
+    const fullUrl = qrMode === "set" ? buildShareSetUrl() : base;
+    const shortUrl = qrMode === "set" ? (shortOverride || getCachedShortUrl(fullUrl)) : null;
+    const displayUrl = shortUrl || fullUrl;
+    const svg = qrToSvg(displayUrl, { pxSize: 152, margin: 4 });
     const box = $("qr-box");
     const linkEl = $("qr-url");
     const metaEl = $("qr-meta");
     if (svg) {
       box.innerHTML = svg;
-      linkEl.href = url;
-      linkEl.textContent = url;
+      linkEl.href = displayUrl;
+      linkEl.textContent = displayUrl;
       metaEl.textContent = qrMode === "set"
-        ? `Naskenuj pro přesný 4-deck set: ${decks.map((d) => d.sketchId).join(" + ")} @ ${master.bpm} BPM (${url.length} znaků).`
-        : `Krátký QR odkaz na /sc/dj/ — ideální na projektor / zeď (${url.length} znaků).`;
+        ? (shortUrl
+            ? `Krátký boxC odkaz (${shortUrl.length} znaků, Messenger-ready) pro 4-deck set: ${decks.map((d) => d.sketchId).join(" + ")} @ ${master.bpm} BPM.`
+            : `Naskenuj pro přesný 4-deck set: ${decks.map((d) => d.sketchId).join(" + ")} @ ${master.bpm} BPM (${fullUrl.length} znaků · klikni „sdílet set“ pro zkrácení přes /s/).`)
+        : `Krátký QR odkaz na /sc/dj/ — ideální na projektor / zeď (${base.length} znaků).`;
     } else {
       const fallbackSvg = qrToSvg(base, { pxSize: 152, margin: 4 });
       box.innerHTML = fallbackSvg || "";
-      linkEl.href = url;
-      linkEl.textContent = url;
-      metaEl.textContent = `Set URL je příliš dlouhá pro QR (${url.length} B) — zobrazen čistý QR odkaz na /sc/dj/.`;
+      linkEl.href = displayUrl;
+      linkEl.textContent = displayUrl;
+      metaEl.textContent = `Set URL je příliš dlouhá pro QR (${fullUrl.length} B) — klikni „sdílet set“ pro krátký /s/ odkaz.`;
     }
   };
   if (immediate) { clearTimeout(qrDebounce); doRender(); return; }
   clearTimeout(qrDebounce);
   qrDebounce = setTimeout(doRender, 180);
+}
+
+async function copyShortOrFullSetUrl() {
+  const base = location.origin + location.pathname;
+  const fullUrl = qrMode === "set" ? buildShareSetUrl() : base;
+  if (qrMode === "set") history.replaceState(null, "", fullUrl);
+  let targetUrl = fullUrl;
+  let shortened = false;
+  if (qrMode === "set") {
+    try {
+      targetUrl = await shortenUrl(fullUrl);
+      shortened = targetUrl !== fullUrl;
+    } catch (err) {
+      log("WARN shortener fallback na plnou URL: " + (err?.message || err));
+    }
+  }
+  renderShareQR(true, shortened ? targetUrl : null);
+  let copied = false;
+  try {
+    await navigator.clipboard.writeText(targetUrl);
+    copied = true;
+  } catch {}
+  return { targetUrl, fullUrl, shortened, copied };
 }
 
 $("qr-mode-set").addEventListener("click", () => {
@@ -1861,28 +1907,28 @@ $("qr-mode-base").addEventListener("click", () => {
 });
 $("btn-qr-refresh").addEventListener("click", () => renderShareQR(true));
 $("btn-qr-copy").addEventListener("click", async () => {
-  const url = $("qr-url").href;
-  history.replaceState(null, "", url);
-  try {
-    await navigator.clipboard.writeText(url);
-    log("qr: odkaz zkopírován do schránky");
-  } catch {}
+  const { targetUrl, shortened, copied } = await copyShortOrFullSetUrl();
+  if (copied) {
+    log(`qr: ${shortened ? "krátký odkaz" : "odkaz"} zkopírován (${targetUrl})`);
+  }
 });
 
 $("btn-share-set").addEventListener("click", async () => {
-  const url = buildShareSetUrl();
-  history.replaceState(null, "", url);
   qrMode = "set";
   $("qr-mode-set").classList.add("active");
   $("qr-mode-base").classList.remove("active");
-  renderShareQR(true);
-  try {
-    await navigator.clipboard.writeText(url);
-    setCompileStatus("ok", `Odkaz na 4-deck set zkopírován do schránky i zapsán do QR kódu dole (${decks.map((d) => d.sketchId).join(" + ")} @ ${master.bpm} BPM).`);
-  } catch {
-    setCompileStatus("ok", "URL setu aktualizována v adresním řádku i v QR kódu dole.");
+  const { targetUrl, fullUrl, shortened, copied } = await copyShortOrFullSetUrl();
+  const label = `${decks.map((d) => d.sketchId).join(" + ")} @ ${master.bpm} BPM`;
+  if (copied) {
+    setCompileStatus("ok", shortened
+      ? `Krátký odkaz zkopírován (${targetUrl.length} znaků z ${fullUrl.length}, Messenger-ready): ${targetUrl}`
+      : `Odkaz na 4-deck set zkopírován do schránky i zapsán do QR kódu dole (${label}).`);
+  } else {
+    setCompileStatus("ok", shortened
+      ? `Krátký odkaz vygenerován v QR boxu dole: ${targetUrl}`
+      : "URL setu aktualizována v adresním řádku i v QR kódu dole.");
   }
-  log("share: #set= URL + QR aktualizovány");
+  log(`share: ${shortened ? targetUrl : "#set= URL"} (${targetUrl.length} B) + QR aktualizovány`);
 });
 
 // Keyboard performance shortcuts
