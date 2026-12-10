@@ -1,25 +1,19 @@
-<div id="license-banner" style="font:12px monospace;color:#FFCC00;background:#000;padding:4px 10px">Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0) · SPDX-License-Identifier: CC-BY-SA-4.0 · https://creativecommons.org/licenses/by-sa/4.0/</div><!doctype html>
+<div id="license-banner" style="font:8px/12px 'Semplice Regular',monospace;color:#FFCC00;background:#000;padding:4px 10px">Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0) · SPDX-License-Identifier: CC-BY-SA-4.0 · https://creativecommons.org/licenses/by-sa/4.0/</div><!doctype html>
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>scsynth.wasm / dj — NO SAMPLES MIX · 4-deck live overlay mixer</title>
 <style>
   @font-face {
-    font-family: "Terminus";
-    src: url("../fonts/TerminusTTF-Regular.woff2") format("woff2");
+    font-family: "Semplice Regular";
+    src: url("../fonts/SempliceRegular.woff2") format("woff2"),
+         url("../fonts/SempliceRegular.ttf") format("truetype");
     font-weight: 400;
     font-style: normal;
-    font-display: swap;
+    font-display: block;
   }
-  @font-face {
-    font-family: "Terminus";
-    src: url("../fonts/TerminusTTF-Bold.woff2") format("woff2");
-    font-weight: 700;
-    font-style: normal;
-    font-display: swap;
-  }
-  /* Katalogová estetika + Terminus bitmapová typografie + 1:1 pixel-accurate WASM XYScope */
+  /* Katalogová estetika + Semplice Regular 8px 1:1 bitmapová typografie + WASM XYScope */
   :root {
     --bg: #f6f6f3;
     --surface: #ffffff;
@@ -35,7 +29,7 @@
     --amber: #ffcc00;
     --warn: #8a1f11;
     --ok: #1f5c34;
-    --font: "Terminus", "Terminus (TTF)", "xos4 Terminus", "IBM Plex Mono", monospace;
+    --font: "Semplice Regular", monospace;
   }
 
   * { box-sizing: border-box; }
@@ -43,12 +37,26 @@
     margin: 0; padding: 0;
     background: var(--bg);
     color: var(--fg);
-    font: 14px/1.45 var(--font);
-    -webkit-font-smoothing: none;
-    -moz-osx-font-smoothing: grayscale;
-    font-smooth: never;
-    text-rendering: optimizeSpeed;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    touch-action: manipulation;
   }
+  *, *::before, *::after {
+    font-family: var(--font) !important;
+    font-size: 8px !important;
+    line-height: 12px !important;
+    font-weight: 400 !important;
+    font-style: normal !important;
+    font-synthesis: none !important;
+    font-kerning: none !important;
+    font-variant-ligatures: none !important;
+    -webkit-font-smoothing: none !important;
+    -moz-osx-font-smoothing: auto !important;
+    font-smooth: never !important;
+    text-rendering: optimizeSpeed !important;
+  }
+  h1 { font-size: 16px !important; line-height: 20px !important; letter-spacing: 0 !important; }
+  .qr-frame { line-height: 0 !important; }
   a { color: var(--strong); text-decoration: underline; text-underline-offset: 2px; }
   a:hover { background: var(--hover); }
 
