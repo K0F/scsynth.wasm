@@ -1,10 +1,16 @@
 {
-  "name": "scsynth.wasm — Kof SuperCollider Text-Based Synthesis Archive",
+  "name": "scsynth.wasm — Kof + Alex + Joach SuperCollider Text-Based Synthesis Archive",
   "license": "CC BY-SA 4.0",
-  "generated": "2026-12-08T12:33:13Z",
-  "count": 415,
-  "total_bytes": 2950181,
+  "generated": "2026-12-11T16:56:46Z",
+  "count": 636,
+  "authors": {
+    "kof": 417,
+    "alex": 120,
+    "joach": 99
+  },
+  "total_bytes": 3600183,
   "years": [
+    "2014",
     "2015",
     "2016",
     "2017",
@@ -21,6 +27,7 @@
   "entries": [
     {
       "id": "kof_switch1",
+      "author": "kof",
       "label": "kof_switch1 ★",
       "proxy": "switch1",
       "file": "1500985784_Jul25_Tue_kof17.scd",
@@ -44,6 +51,7 @@
     },
     {
       "id": "kof_symbol",
+      "author": "kof",
       "label": "kof_symbol ★",
       "proxy": "symbol",
       "file": "1501119427_Jul27_Thu_kof17.scd",
@@ -67,6 +75,7 @@
     },
     {
       "id": "kof_jedna",
+      "author": "kof",
       "label": "kof_jedna ★",
       "proxy": "jedna",
       "file": "1501325628_Jul29_Sat_kof17.scd",
@@ -90,6 +99,7 @@
     },
     {
       "id": "kof_primes",
+      "author": "kof",
       "label": "kof_primes ★",
       "proxy": "primes",
       "file": "1509803404_Nov04_Sat_kof17.scd",
@@ -113,6 +123,7 @@
     },
     {
       "id": "kof_reseter50",
+      "author": "kof",
       "label": "kof_reseter50 ★",
       "proxy": "reseter50",
       "file": "1514848789_Jan02_Tue_kof18.scd",
@@ -135,7 +146,2851 @@
       ]
     },
     {
+      "id": "joach_Ja_liberal_140109",
+      "author": "joach",
+      "label": "[joach] Ja_liberal 140109 (~SawA)",
+      "proxy": "SawA",
+      "file": "joach__Ja_liberal_140109.scd",
+      "date": "2014-01-09",
+      "year": "2014",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 5333,
+      "ugens": [
+        "DetectSilence",
+        "EnvGen",
+        "FreeVerb",
+        "LFPulse",
+        "LFSaw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_12_bling_nest_pseq__alexandra_timpau_s_conf",
+      "author": "alex",
+      "label": "[alex] 12 bling nest pseq (alexandra timpau's conflicted copy 2014-10-21) (~bass)",
+      "proxy": "bass",
+      "file": "alex__12_bling_nest_pseq__alexandra_timpau_s_conflicte.scd",
+      "date": "2014-10-21",
+      "year": "2014",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2006,
+      "ugens": [
+        "FreeVerb",
+        "LPF",
+        "Pulse",
+        "VarSaw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_141125",
+      "author": "joach",
+      "label": "[joach] Ja_141125 (~bass)",
+      "proxy": "bass",
+      "file": "joach__Ja_141125.scd",
+      "date": "2014-11-25",
+      "year": "2014",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 9800,
+      "ugens": [
+        "EnvGen",
+        "LFPulse",
+        "LFSaw",
+        "LPF",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_15_Ja_simplePmono_remix",
+      "author": "alex",
+      "label": "[alex] 15 Ja_simplePmono remix (~baseLine)",
+      "proxy": "baseLine",
+      "file": "alex__15_Ja_simplePmono_remix.scd",
+      "date": "2014-12-01",
+      "year": "2014",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 953,
+      "ugens": [
+        "EnvGen",
+        "LFPulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_28_synth_pdef_gah",
+      "author": "alex",
+      "label": "[alex] 28 synth pdef gah",
+      "proxy": "gah",
+      "file": "alex__28_synth_pdef_gah.scd",
+      "date": "2014-12-01",
+      "year": "2014",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1064,
+      "ugens": [
+        "EnvGen",
+        "GrainFM",
+        "LFPulse",
+        "Pulse",
+        "SinOsc",
+        "WhiteNoise"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_28_synth_pdef_gah__Ja",
+      "author": "alex",
+      "label": "[alex] 28 synth pdef gah _Ja (~gah1)",
+      "proxy": "gah1",
+      "file": "alex__28_synth_pdef_gah__Ja.scd",
+      "date": "2014-12-01",
+      "year": "2014",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1153,
+      "ugens": [
+        "EnvGen",
+        "GrainFM",
+        "HPF",
+        "LFPulse",
+        "Pulse",
+        "SinOsc",
+        "WhiteNoise"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_13_example_Psync",
+      "author": "alex",
+      "label": "[alex] 13 example Psync (~help_sinegrain)",
+      "proxy": "help_sinegrain",
+      "file": "alex__13_example_Psync.scd",
+      "date": "2014-12-01",
+      "year": "2014",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 739,
+      "ugens": [
+        "EnvGen",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_11_synth_pdefs",
+      "author": "alex",
+      "label": "[alex] 11 synth pdefs (~kat)",
+      "proxy": "kat",
+      "file": "alex__11_synth_pdefs.scd",
+      "date": "2014-12-01",
+      "year": "2014",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2100,
+      "ugens": [
+        "AllpassC",
+        "EnvGen",
+        "LFPulse",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_20_fuck_nikki",
+      "author": "alex",
+      "label": "[alex] 20 fuck nikki",
+      "proxy": "nik",
+      "file": "alex__20_fuck_nikki.scd",
+      "date": "2014-12-01",
+      "year": "2014",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2565,
+      "ugens": [
+        "EnvGen",
+        "Klank",
+        "Pulse",
+        "RLPF",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_12_bling_nest_pseq",
+      "author": "alex",
+      "label": "[alex] 12 bling nest pseq",
+      "proxy": "play",
+      "file": "alex__12_bling_nest_pseq.scd",
+      "date": "2014-12-01",
+      "year": "2014",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 660,
+      "ugens": [
+        "PinkNoise",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_26_arrays",
+      "author": "alex",
+      "label": "[alex] 26 arrays",
+      "proxy": "play",
+      "file": "alex__26_arrays.scd",
+      "date": "2014-12-01",
+      "year": "2014",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1589,
+      "ugens": [
+        "Impulse",
+        "Pulse",
+        "VarSaw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_12_kraft",
+      "author": "alex",
+      "label": "[alex] 12 kraft (~poly)",
+      "proxy": "poly",
+      "file": "alex__12_kraft.scd",
+      "date": "2014-12-01",
+      "year": "2014",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1306,
+      "ugens": [
+        "EnvGen",
+        "LFCub",
+        "LFPulse",
+        "Pulse",
+        "RLPF"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_19_fuck_Pan",
+      "author": "alex",
+      "label": "[alex] 19 fuck Pan (~sig1)",
+      "proxy": "sig1",
+      "file": "alex__19_fuck_Pan.scd",
+      "date": "2014-12-01",
+      "year": "2014",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 950,
+      "ugens": [
+        "Blip",
+        "CombN",
+        "Impulse",
+        "Phasor",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_10_pseq01",
+      "author": "alex",
+      "label": "[alex] 10 pseq01 (~soft)",
+      "proxy": "soft",
+      "file": "alex__10_pseq01.scd",
+      "date": "2014-12-01",
+      "year": "2014",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 4195,
+      "ugens": [
+        "EnvGen",
+        "FreeVerb",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_14_Pmono_reset_example",
+      "author": "alex",
+      "label": "[alex] 14 Pmono reset example (~test)",
+      "proxy": "test",
+      "file": "alex__14_Pmono_reset_example.scd",
+      "date": "2014-12-01",
+      "year": "2014",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1966,
+      "ugens": [
+        "Pulse",
+        "VarSaw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_18_test_Pmono",
+      "author": "alex",
+      "label": "[alex] 18 test Pmono",
+      "proxy": "test",
+      "file": "alex__18_test_Pmono.scd",
+      "date": "2014-12-01",
+      "year": "2014",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1020,
+      "ugens": [
+        "LPF",
+        "Pulse",
+        "SinOsc",
+        "VarSaw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_39_Synth_play",
+      "author": "alex",
+      "label": "[alex] 39 Synth play",
+      "proxy": "play",
+      "file": "alex__39_Synth_play.scd",
+      "date": "2014-12-30",
+      "year": "2014",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2748,
+      "ugens": [
+        "CombC",
+        "Impulse",
+        "LPF",
+        "Limiter",
+        "Phasor",
+        "VarSaw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_40_sine_play",
+      "author": "alex",
+      "label": "[alex] 40 sine play",
+      "proxy": "play",
+      "file": "alex__40_sine_play.scd",
+      "date": "2014-12-30",
+      "year": "2014",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 760,
+      "ugens": [
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_103_monsters_b",
+      "author": "alex",
+      "label": "[alex] 103 monsters b (~bur)",
+      "proxy": "bur",
+      "file": "alex__103_monsters_b.scd",
+      "date": "2015-01-01",
+      "year": "2015",
+      "tempo": 1.0,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 5042,
+      "ugens": [
+        "BPF",
+        "EnvGen",
+        "LFNoise0",
+        "LFPulse",
+        "PinkNoise",
+        "WhiteNoise"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_44_jammr_work_150106",
+      "author": "alex",
+      "label": "[alex] 44 jammr work 150106 (~lo)",
+      "proxy": "lo",
+      "file": "alex__44_jammr_work_150106.scd",
+      "date": "2015-01-06",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1257,
+      "ugens": [
+        "BPF",
+        "EnvGen",
+        "LFNoise0",
+        "LFPulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_LivekodeLyd3",
+      "author": "alex",
+      "label": "[alex] LivekodeLyd3 (~ett)",
+      "proxy": "ett",
+      "file": "alex__LivekodeLyd3.scd",
+      "date": "2015-01-07",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2097,
+      "ugens": [
+        "Clip",
+        "LFSaw",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_39_cleaning_the_sink_drain__pdef",
+      "author": "alex",
+      "label": "[alex] 39 cleaning the sink drain -pdef- (~long1)",
+      "proxy": "long1",
+      "file": "alex__39_cleaning_the_sink_drain__pdef.scd",
+      "date": "2015-01-07",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2228,
+      "ugens": [
+        "EnvGen",
+        "LFPulse",
+        "Limiter",
+        "VarSaw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_41_Ndef_with_gui___arg__var__duty",
+      "author": "alex",
+      "label": "[alex] 41 Ndef with gui - arg -var -duty (~seq)",
+      "proxy": "seq",
+      "file": "alex__41_Ndef_with_gui___arg__var__duty.scd",
+      "date": "2015-01-07",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1087,
+      "ugens": [
+        "Dseq",
+        "Duty",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_LivekodeLyd2",
+      "author": "alex",
+      "label": "[alex] LivekodeLyd2 (~sines)",
+      "proxy": "sines",
+      "file": "alex__LivekodeLyd2.scd",
+      "date": "2015-01-07",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 954,
+      "ugens": [
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_LivekodeLyd4",
+      "author": "alex",
+      "label": "[alex] LivekodeLyd4 (~tor)",
+      "proxy": "tor",
+      "file": "alex__LivekodeLyd4.scd",
+      "date": "2015-01-07",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 787,
+      "ugens": [
+        "LFPulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_46_chopper",
+      "author": "alex",
+      "label": "[alex] 46 chopper",
+      "proxy": "play",
+      "file": "alex__46_chopper.scd",
+      "date": "2015-01-12",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1030,
+      "ugens": [
+        "LFSaw",
+        "Lag",
+        "Limiter"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_45_liberal",
+      "author": "alex",
+      "label": "[alex] 45 liberal (~tum)",
+      "proxy": "tum",
+      "file": "alex__45_liberal.scd",
+      "date": "2015-01-12",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 7631,
+      "ugens": [
+        "BPF",
+        "DetectSilence",
+        "EnvGen",
+        "FreeVerb",
+        "LFPulse",
+        "Lag",
+        "Limiter",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_47_quick_quick",
+      "author": "alex",
+      "label": "[alex] 47 quick quick (~n)",
+      "proxy": "n",
+      "file": "alex__47_quick_quick.scd",
+      "date": "2015-01-17",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1096,
+      "ugens": [
+        "InFeedback",
+        "Lag",
+        "Limiter",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_49_sin_high_try",
+      "author": "alex",
+      "label": "[alex] 49 sin high try",
+      "proxy": "play",
+      "file": "alex__49_sin_high_try.scd",
+      "date": "2015-01-17",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 509,
+      "ugens": [
+        "Impulse",
+        "Phasor"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_48_jericho",
+      "author": "alex",
+      "label": "[alex] 48 jericho (~s)",
+      "proxy": "s",
+      "file": "alex__48_jericho.scd",
+      "date": "2015-01-17",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3855,
+      "ugens": [
+        "BrownNoise",
+        "Decay",
+        "Decay2",
+        "FreeVerb",
+        "Impulse",
+        "LFNoise0",
+        "LPF",
+        "Limiter"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_Example09",
+      "author": "joach",
+      "label": "[joach] Ja_Example09 (~baseSin)",
+      "proxy": "baseSin",
+      "file": "joach__Ja_Example09.scd",
+      "date": "2015-01-17",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 686,
+      "ugens": [
+        "EnvGen",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_Test_efx",
+      "author": "joach",
+      "label": "[joach] Ja_Test efx (~baseSin)",
+      "proxy": "baseSin",
+      "file": "joach__Ja_Test_efx.scd",
+      "date": "2015-01-17",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 717,
+      "ugens": [
+        "EnvGen",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_simplePmono",
+      "author": "joach",
+      "label": "[joach] Ja_simplePmono (~baseSine)",
+      "proxy": "baseSine",
+      "file": "joach__Ja_simplePmono.scd",
+      "date": "2015-01-17",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 563,
+      "ugens": [
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_dark_bass_saw",
+      "author": "joach",
+      "label": "[joach] Ja_dark_bass_saw",
+      "proxy": "dark_bass",
+      "file": "joach__Ja_dark_bass_saw.scd",
+      "date": "2015-01-17",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2663,
+      "ugens": [
+        "AllpassC",
+        "EnvGen",
+        "FreeVerb",
+        "LFPulse",
+        "LFSaw",
+        "LPF",
+        "OnePole",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_ElephantPorn",
+      "author": "joach",
+      "label": "[joach] Ja_ElephantPorn (~DrumA)",
+      "proxy": "DrumA",
+      "file": "joach__Ja_ElephantPorn.scd",
+      "date": "2015-01-17",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1650,
+      "ugens": [
+        "DetectSilence",
+        "EnvGen",
+        "FreeVerb",
+        "LFPulse",
+        "LPF",
+        "Rand",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_PAF2014",
+      "author": "joach",
+      "label": "[joach] Ja_PAF2014 (~DrumA)",
+      "proxy": "DrumA",
+      "file": "joach__Ja_PAF2014.scd",
+      "date": "2015-01-17",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1698,
+      "ugens": [
+        "DetectSilence",
+        "EnvGen",
+        "FreeVerb",
+        "LFPulse",
+        "LPF",
+        "Rand",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_SynthDrum",
+      "author": "joach",
+      "label": "[joach] Ja_SynthDrum (~DrumA)",
+      "proxy": "DrumA",
+      "file": "joach__Ja_SynthDrum.scd",
+      "date": "2015-01-17",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1700,
+      "ugens": [
+        "DetectSilence",
+        "EnvGen",
+        "FreeVerb",
+        "LFPulse",
+        "LPF",
+        "Rand",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_SynthLib",
+      "author": "joach",
+      "label": "[joach] Ja_SynthLib (~DrumA)",
+      "proxy": "DrumA",
+      "file": "joach__Ja_SynthLib.scd",
+      "date": "2015-01-17",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1699,
+      "ugens": [
+        "DetectSilence",
+        "EnvGen",
+        "FreeVerb",
+        "LFPulse",
+        "LPF",
+        "Rand",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_Tdef_sched",
+      "author": "joach",
+      "label": "[joach] Ja_Tdef-sched (~DrumA)",
+      "proxy": "DrumA",
+      "file": "joach__Ja_Tdef_sched.scd",
+      "date": "2015-01-17",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1701,
+      "ugens": [
+        "DetectSilence",
+        "EnvGen",
+        "FreeVerb",
+        "LFPulse",
+        "LPF",
+        "Rand",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_TrainToOlomouc_1144or1111",
+      "author": "joach",
+      "label": "[joach] Ja_TrainToOlomouc-1144or1111 (~DrumA)",
+      "proxy": "DrumA",
+      "file": "joach__Ja_TrainToOlomouc_1144or1111.scd",
+      "date": "2015-01-17",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1716,
+      "ugens": [
+        "DetectSilence",
+        "EnvGen",
+        "FreeVerb",
+        "LFPulse",
+        "LPF",
+        "Rand",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_TrackB1",
+      "author": "joach",
+      "label": "[joach] Ja_TrackB1 (~DrumA2)",
+      "proxy": "DrumA2",
+      "file": "joach__Ja_TrackB1.scd",
+      "date": "2015-01-17",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2219,
+      "ugens": [
+        "BPF",
+        "DetectSilence",
+        "EnvGen",
+        "FreeVerb",
+        "LFPulse",
+        "LPF",
+        "Rand",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_slowFlow",
+      "author": "joach",
+      "label": "[joach] Ja_slowFlow (~DrumA2)",
+      "proxy": "DrumA2",
+      "file": "joach__Ja_slowFlow.scd",
+      "date": "2015-01-17",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2220,
+      "ugens": [
+        "BPF",
+        "DetectSilence",
+        "EnvGen",
+        "FreeVerb",
+        "LFPulse",
+        "LPF",
+        "Rand",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_puppies",
+      "author": "joach",
+      "label": "[joach] Ja_puppies (~DrumA3)",
+      "proxy": "DrumA3",
+      "file": "joach__Ja_puppies.scd",
+      "date": "2015-01-17",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1828,
+      "ugens": [
+        "DetectSilence",
+        "EnvGen",
+        "FreeVerb",
+        "LFPulse",
+        "LPF",
+        "Pulse",
+        "Rand",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_TrackA1",
+      "author": "joach",
+      "label": "[joach] Ja_TrackA1 (~DrumB)",
+      "proxy": "DrumB",
+      "file": "joach__Ja_TrackA1.scd",
+      "date": "2015-01-17",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2048,
+      "ugens": [
+        "DetectSilence",
+        "EnvGen",
+        "FreeVerb",
+        "LFPulse",
+        "LPF",
+        "Rand",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_Master",
+      "author": "joach",
+      "label": "[joach] Ja_Master (~fader)",
+      "proxy": "fader",
+      "file": "joach__Ja_Master.scd",
+      "date": "2015-01-17",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 534,
+      "ugens": [
+        "In"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_longSurface",
+      "author": "joach",
+      "label": "[joach] Ja_longSurface (~longSin)",
+      "proxy": "longSin",
+      "file": "joach__Ja_longSurface.scd",
+      "date": "2015-01-17",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 5064,
+      "ugens": [
+        "DetectSilence",
+        "EnvGen",
+        "Saw",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_LongSinA",
+      "author": "joach",
+      "label": "[joach] Ja_LongSinA",
+      "proxy": "LongSinA",
+      "file": "joach__Ja_LongSinA.scd",
+      "date": "2015-01-17",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1732,
+      "ugens": [
+        "EnvGen",
+        "FreeVerb",
+        "LFPulse",
+        "LFSaw",
+        "LPF",
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_faderTest",
+      "author": "joach",
+      "label": "[joach] Ja_faderTest (~LongSinC)",
+      "proxy": "LongSinC",
+      "file": "joach__Ja_faderTest.scd",
+      "date": "2015-01-17",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 15944,
+      "ugens": [
+        "DetectSilence",
+        "EnvGen",
+        "Rand",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_morphSin",
+      "author": "joach",
+      "label": "[joach] Ja_morphSin",
+      "proxy": "morphSin",
+      "file": "joach__Ja_morphSin.scd",
+      "date": "2015-01-17",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 5772,
+      "ugens": [
+        "EnvGen",
+        "FreeVerb",
+        "LFPulse",
+        "Line",
+        "Saw",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_Pulse1",
+      "author": "joach",
+      "label": "[joach] Ja_Pulse1",
+      "proxy": "Pulse1",
+      "file": "joach__Ja_Pulse1.scd",
+      "date": "2015-01-17",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 10082,
+      "ugens": [
+        "CombN",
+        "EnvGen",
+        "FreeVerb",
+        "LFPulse",
+        "LFSaw",
+        "Pulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_Example10",
+      "author": "joach",
+      "label": "[joach] Ja_Example10 (~Saw1)",
+      "proxy": "Saw1",
+      "file": "joach__Ja_Example10.scd",
+      "date": "2015-01-17",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 812,
+      "ugens": [
+        "EnvGen",
+        "LFSaw",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_Example12",
+      "author": "joach",
+      "label": "[joach] Ja_Example12 (~Saw1)",
+      "proxy": "Saw1",
+      "file": "joach__Ja_Example12.scd",
+      "date": "2015-01-17",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1089,
+      "ugens": [
+        "EnvGen",
+        "LFSaw",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_Saw4",
+      "author": "joach",
+      "label": "[joach] Ja_Saw4 (~Saw1)",
+      "proxy": "Saw1",
+      "file": "joach__Ja_Saw4.scd",
+      "date": "2015-01-17",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2841,
+      "ugens": [
+        "EnvGen",
+        "FreeVerb",
+        "LFPulse",
+        "LFSaw",
+        "LPF",
+        "OnePole",
+        "Saw",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_SawA_Pbind",
+      "author": "joach",
+      "label": "[joach] Ja_SawA-Pbind",
+      "proxy": "SawA",
+      "file": "joach__Ja_SawA_Pbind.scd",
+      "date": "2015-01-17",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2912,
+      "ugens": [
+        "EnvGen",
+        "LFSaw",
+        "LPF",
+        "Rand"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_SynthSaw",
+      "author": "joach",
+      "label": "[joach] Ja_SynthSaw (~SawA)",
+      "proxy": "SawA",
+      "file": "joach__Ja_SynthSaw.scd",
+      "date": "2015-01-17",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2117,
+      "ugens": [
+        "AllpassC",
+        "DetectSilence",
+        "EnvGen",
+        "LFPulse",
+        "LFSaw",
+        "LPF",
+        "Rand"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_SawB_Pmono",
+      "author": "joach",
+      "label": "[joach] Ja_SawB-Pmono",
+      "proxy": "SawB",
+      "file": "joach__Ja_SawB_Pmono.scd",
+      "date": "2015-01-17",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2253,
+      "ugens": [
+        "LFSaw",
+        "LPF",
+        "Rand",
+        "SinOsc",
+        "VarSaw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_SawB_Pmono2",
+      "author": "joach",
+      "label": "[joach] Ja_SawB-Pmono2",
+      "proxy": "SawB",
+      "file": "joach__Ja_SawB_Pmono2.scd",
+      "date": "2015-01-17",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2262,
+      "ugens": [
+        "LFSaw",
+        "LPF",
+        "Rand",
+        "SinOsc",
+        "VarSaw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_FadeTime",
+      "author": "joach",
+      "label": "[joach] Ja_FadeTime!!! (~SinA)",
+      "proxy": "SinA",
+      "file": "joach__Ja_FadeTime.scd",
+      "date": "2015-01-17",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 858,
+      "ugens": [
+        "EnvGen",
+        "LFPulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_SawA",
+      "author": "joach",
+      "label": "[joach] Ja_SawA (~SinA)",
+      "proxy": "SinA",
+      "file": "joach__Ja_SawA.scd",
+      "date": "2015-01-17",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 854,
+      "ugens": [
+        "EnvGen",
+        "LFPulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_SynthSin",
+      "author": "joach",
+      "label": "[joach] Ja_SynthSin (~SinA)",
+      "proxy": "SinA",
+      "file": "joach__Ja_SynthSin.scd",
+      "date": "2015-01-17",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3315,
+      "ugens": [
+        "EnvGen",
+        "LFPulse",
+        "Line",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_SinC_Pmono",
+      "author": "joach",
+      "label": "[joach] Ja_SinC-Pmono",
+      "proxy": "SinC",
+      "file": "joach__Ja_SinC_Pmono.scd",
+      "date": "2015-01-17",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 5160,
+      "ugens": [
+        "LFSaw",
+        "Rand",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_Example_audioBus",
+      "author": "joach",
+      "label": "[joach] Ja_Example_audioBus (~sine)",
+      "proxy": "sine",
+      "file": "joach__Ja_Example_audioBus.scd",
+      "date": "2015-01-17",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 483,
+      "ugens": [
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_String_fckExample",
+      "author": "joach",
+      "label": "[joach] Ja_String_fckExample (~SpringA)",
+      "proxy": "SpringA",
+      "file": "joach__Ja_String_fckExample.scd",
+      "date": "2015-01-17",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1845,
+      "ugens": [
+        "CombL",
+        "EnvGen",
+        "LFPulse",
+        "LPF",
+        "Pulse",
+        "Rand",
+        "Spring",
+        "ToggleFF"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_Master___test_patterns",
+      "author": "joach",
+      "label": "[joach] Ja_Master - test patterns (~testSin)",
+      "proxy": "testSin",
+      "file": "joach__Ja_Master___test_patterns.scd",
+      "date": "2015-01-17",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 908,
+      "ugens": [
+        "EnvGen",
+        "LFPulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_SynthDefs",
+      "author": "joach",
+      "label": "[joach] Ja_SynthDefs (~TickA)",
+      "proxy": "TickA",
+      "file": "joach__Ja_SynthDefs.scd",
+      "date": "2015-01-17",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1372,
+      "ugens": [
+        "AllpassC",
+        "DetectSilence",
+        "EnvGen",
+        "HPF",
+        "Rand",
+        "WhiteNoise"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_SynthTick",
+      "author": "joach",
+      "label": "[joach] Ja_SynthTick (~TickA)",
+      "proxy": "TickA",
+      "file": "joach__Ja_SynthTick.scd",
+      "date": "2015-01-17",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1530,
+      "ugens": [
+        "DetectSilence",
+        "EnvGen",
+        "FreeVerb",
+        "HPF",
+        "LFPulse",
+        "Rand",
+        "WhiteNoise"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_50_brr",
+      "author": "alex",
+      "label": "[alex] 50 brr",
+      "proxy": "play",
+      "file": "alex__50_brr.scd",
+      "date": "2015-01-20",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1421,
+      "ugens": [
+        "CombN",
+        "Pulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_bus_test_150121",
+      "author": "joach",
+      "label": "[joach] Ja_bus test 150121 (~ampFader)",
+      "proxy": "ampFader",
+      "file": "joach__Ja_bus_test_150121.scd",
+      "date": "2015-01-21",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 543,
+      "ugens": [
+        "In"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_52_happy_place_2",
+      "author": "alex",
+      "label": "[alex] 52 happy place 2 (~sawr)",
+      "proxy": "sawr",
+      "file": "alex__52_happy_place_2.scd",
+      "date": "2015-01-23",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 4740,
+      "ugens": [
+        "DetectSilence",
+        "EnvGen",
+        "FreeVerb",
+        "LFPulse",
+        "Lag",
+        "Saw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_MixerBasic",
+      "author": "joach",
+      "label": "[joach] Ja_MixerBasic (~ampFader)",
+      "proxy": "ampFader",
+      "file": "joach__Ja_MixerBasic.scd",
+      "date": "2015-01-23",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 538,
+      "ugens": [
+        "In"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_Mixer",
+      "author": "joach",
+      "label": "[joach] Ja_Mixer (~Limiter)",
+      "proxy": "Limiter",
+      "file": "joach__Ja_Mixer.scd",
+      "date": "2015-01-23",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 547,
+      "ugens": [
+        "In",
+        "Limiter"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_53_jericho2",
+      "author": "alex",
+      "label": "[alex] 53 jericho2 (~jr1)",
+      "proxy": "jr1",
+      "file": "alex__53_jericho2.scd",
+      "date": "2015-01-24",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 4018,
+      "ugens": [
+        "Decay2",
+        "Drand",
+        "Dseq",
+        "Duty",
+        "FreeVerb",
+        "HPF",
+        "Impulse",
+        "Saw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_55_sketch01",
+      "author": "alex",
+      "label": "[alex] 55 sketch01",
+      "proxy": "play",
+      "file": "alex__55_sketch01.scd",
+      "date": "2015-02-04",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 773,
+      "ugens": [
+        "CombN",
+        "Decay2",
+        "GVerb",
+        "Impulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_57_mlyn",
+      "author": "alex",
+      "label": "[alex] 57 mlyn (~o2)",
+      "proxy": "o2",
+      "file": "alex__57_mlyn.scd",
+      "date": "2015-02-05",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3400,
+      "ugens": [
+        "BPF",
+        "Decay2",
+        "Dseq",
+        "Duty",
+        "FreeVerb",
+        "GrayNoise",
+        "HPF",
+        "Impulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_Mlynska_session2",
+      "author": "joach",
+      "label": "[joach] Ja_Mlynska session2 (~pan)",
+      "proxy": "pan",
+      "file": "joach__Ja_Mlynska_session2.scd",
+      "date": "2015-02-05",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 642,
+      "ugens": [
+        "In",
+        "Limiter",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_58_ndef_xp",
+      "author": "alex",
+      "label": "[alex] 58 ndef xp (~s)",
+      "proxy": "s",
+      "file": "alex__58_ndef_xp.scd",
+      "date": "2015-02-06",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 5954,
+      "ugens": [
+        "CombN",
+        "Decay",
+        "Dseq",
+        "Dust",
+        "Duty",
+        "FreeVerb",
+        "GrayNoise",
+        "HPF"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_acht_session_150206",
+      "author": "joach",
+      "label": "[joach] Ja_acht session 150206 (~SawNoise1)",
+      "proxy": "SawNoise1",
+      "file": "joach__Ja_acht_session_150206.scd",
+      "date": "2015-02-06",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 4794,
+      "ugens": [
+        "EnvGen",
+        "LFPulse",
+        "LFSaw",
+        "PinkNoise",
+        "Pulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_Komedie_150207",
+      "author": "joach",
+      "label": "[joach] Ja_Komedie 150207 (~Saw)",
+      "proxy": "Saw",
+      "file": "joach__Ja_Komedie_150207.scd",
+      "date": "2015-02-07",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1683,
+      "ugens": [
+        "EnvGen",
+        "LFPulse",
+        "LFSaw",
+        "Saw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_59_ndef_t_trig_env",
+      "author": "alex",
+      "label": "[alex] 59 ndef t trig env (~h)",
+      "proxy": "h",
+      "file": "alex__59_ndef_t_trig_env.scd",
+      "date": "2015-02-09",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 6968,
+      "ugens": [
+        "Clip",
+        "Decay",
+        "Decay2",
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "EnvGen",
+        "GVerb"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_SawS",
+      "author": "joach",
+      "label": "[joach] Ja_SawS (~SawA)",
+      "proxy": "SawA",
+      "file": "joach__Ja_SawS.scd",
+      "date": "2015-02-09",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1602,
+      "ugens": [
+        "EnvGen",
+        "LFPulse",
+        "LFSaw",
+        "Rand"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_60_sad_violin_room",
+      "author": "alex",
+      "label": "[alex] 60 sad violin room",
+      "proxy": "a",
+      "file": "alex__60_sad_violin_room.scd",
+      "date": "2015-02-10",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 6552,
+      "ugens": [
+        "CombN",
+        "Decay",
+        "Decay2",
+        "Dseq",
+        "Duty",
+        "FreeVerb",
+        "Impulse",
+        "LFSaw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_61_drones_and_Jmix",
+      "author": "alex",
+      "label": "[alex] 61 drones and Jmix",
+      "proxy": "x",
+      "file": "alex__61_drones_and_Jmix.scd",
+      "date": "2015-02-11",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 440,
+      "ugens": [
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_62_sketch_skolska_01",
+      "author": "alex",
+      "label": "[alex] 62 sketch skolska 01",
+      "proxy": "play",
+      "file": "alex__62_sketch_skolska_01.scd",
+      "date": "2015-02-22",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 845,
+      "ugens": [
+        "CombN",
+        "Decay",
+        "FreeVerb",
+        "Impulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_Sladkowski_150222",
+      "author": "joach",
+      "label": "[joach] Ja_Sladkowski 150222 (~pulseA)",
+      "proxy": "pulseA",
+      "file": "joach__Ja_Sladkowski_150222.scd",
+      "date": "2015-02-22",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3657,
+      "ugens": [
+        "BrownNoise",
+        "EnvGen",
+        "LFPulse",
+        "LFSaw",
+        "Saw",
+        "Select",
+        "XFade2"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_63_b_ins1",
+      "author": "alex",
+      "label": "[alex] 63 b ins1 (~bum)",
+      "proxy": "bum",
+      "file": "alex__63_b_ins1.scd",
+      "date": "2015-02-23",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 8643,
+      "ugens": [
+        "EnvGen",
+        "FreeVerb",
+        "LFPulse",
+        "Limiter",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_s150223",
+      "author": "joach",
+      "label": "[joach] Ja_s150223 (~pulseC)",
+      "proxy": "pulseC",
+      "file": "joach__Ja_s150223.scd",
+      "date": "2015-02-24",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1353,
+      "ugens": [
+        "BrownNoise",
+        "EnvGen",
+        "LFPulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_64_skolska_01",
+      "author": "alex",
+      "label": "[alex] 64 skolska 01 (~ripple)",
+      "proxy": "ripple",
+      "file": "alex__64_skolska_01.scd",
+      "date": "2015-02-28",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1551,
+      "ugens": [
+        "BPF",
+        "EnvGen",
+        "FreeVerb",
+        "GrayNoise",
+        "LFPulse",
+        "Limiter",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_skolska26",
+      "author": "joach",
+      "label": "[joach] Ja_skolska26 (~PulseA)",
+      "proxy": "PulseA",
+      "file": "joach__Ja_skolska26.scd",
+      "date": "2015-02-28",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1377,
+      "ugens": [
+        "EnvGen",
+        "LFPulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_65_ping_with_strum",
+      "author": "alex",
+      "label": "[alex] 65 ping with strum",
+      "proxy": "ping",
+      "file": "alex__65_ping_with_strum.scd",
+      "date": "2015-03-02",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2086,
+      "ugens": [
+        "EnvGen",
+        "FreeVerb",
+        "LFPulse",
+        "Limiter",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_68_voice_01_and_clip_exp",
+      "author": "alex",
+      "label": "[alex] 68 voice 01 and clip exp",
+      "proxy": "e",
+      "file": "alex__68_voice_01_and_clip_exp.scd",
+      "date": "2015-03-08",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 4128,
+      "ugens": [
+        "Clip",
+        "CombN",
+        "Dseq",
+        "Duty",
+        "FreeVerb2",
+        "LFNoise0",
+        "LFSaw",
+        "Lag"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_69_clips",
+      "author": "alex",
+      "label": "[alex] 69 clips",
+      "proxy": "play",
+      "file": "alex__69_clips.scd",
+      "date": "2015-03-08",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 676,
+      "ugens": [
+        "Clip",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_nodeProxy_test",
+      "author": "joach",
+      "label": "[joach] Ja_nodeProxy test (~testSin)",
+      "proxy": "testSin",
+      "file": "joach__Ja_nodeProxy_test.scd",
+      "date": "2015-03-09",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1771,
+      "ugens": [
+        "Decay2",
+        "Dseq",
+        "Duty",
+        "Impulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_TuuBlikk",
+      "author": "joach",
+      "label": "[joach] Ja_TuuBlikk (~help_sinegrain)",
+      "proxy": "help_sinegrain",
+      "file": "joach__Ja_TuuBlikk.scd",
+      "date": "2015-03-12",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 916,
+      "ugens": [
+        "EnvGen",
+        "FreeVerb",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_71_DFM1_love",
+      "author": "alex",
+      "label": "[alex] 71 DFM1 love (~bum)",
+      "proxy": "bum",
+      "file": "alex__71_DFM1_love.scd",
+      "date": "2015-03-13",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3935,
+      "ugens": [
+        "EnvGen",
+        "FreeVerb",
+        "LFPulse",
+        "Limiter",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_NodeProxy_play",
+      "author": "joach",
+      "label": "[joach] Ja_NodeProxy play (~q)",
+      "proxy": "q",
+      "file": "joach__Ja_NodeProxy_play.scd",
+      "date": "2015-03-13",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3113,
+      "ugens": [
+        "BrownNoise",
+        "EnvGen",
+        "Impulse",
+        "LFPulse",
+        "LFSaw",
+        "Limiter",
+        "Saw",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_firstNdef_test",
+      "author": "joach",
+      "label": "[joach] Ja_firstNdef test",
+      "proxy": "test",
+      "file": "joach__Ja_firstNdef_test.scd",
+      "date": "2015-03-13",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3621,
+      "ugens": [
+        "BrownNoise",
+        "CombC",
+        "Compander",
+        "Decay2",
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "Impulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_Georgy_life_lessosns",
+      "author": "alex",
+      "label": "[alex] Georgy life lessosns",
+      "proxy": "play",
+      "file": "alex__Georgy_life_lessosns.scd",
+      "date": "2015-03-15",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 30018,
+      "ugens": [
+        "Limiter",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_rukano___comet_cover",
+      "author": "alex",
+      "label": "[alex] _rukano - comet cover",
+      "proxy": "play",
+      "file": "alex__rukano___comet_cover.scd",
+      "date": "2015-03-15",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1566,
+      "ugens": [
+        "GVerb",
+        "GrainSin",
+        "Impulse",
+        "LFNoise2"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_example_from_guy_on_facebook",
+      "author": "alex",
+      "label": "[alex] example from guy on facebook",
+      "proxy": "play",
+      "file": "alex__example_from_guy_on_facebook.scd",
+      "date": "2015-03-15",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1563,
+      "ugens": [
+        "FreqShift",
+        "GVerb",
+        "In"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_filters_after_patterns___fb_guy",
+      "author": "alex",
+      "label": "[alex] filters after patterns - fb guy",
+      "proxy": "play",
+      "file": "alex__filters_after_patterns___fb_guy.scd",
+      "date": "2015-03-15",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1566,
+      "ugens": [
+        "FreqShift",
+        "GVerb",
+        "In"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_72_katarina_tutorial",
+      "author": "alex",
+      "label": "[alex] 72 katarina tutorial (~test1)",
+      "proxy": "test1",
+      "file": "alex__72_katarina_tutorial.scd",
+      "date": "2015-03-15",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1242,
+      "ugens": [
+        "CombN",
+        "Decay2",
+        "FreeVerb",
+        "Impulse",
+        "LFSaw",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_73_test_ProxySpace",
+      "author": "alex",
+      "label": "[alex] 73 test ProxySpace (~w)",
+      "proxy": "w",
+      "file": "alex__73_test_ProxySpace.scd",
+      "date": "2015-03-15",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2012,
+      "ugens": [
+        "EnvGen",
+        "Impulse",
+        "LFPulse",
+        "LFSaw",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_76_poxyspace_test",
+      "author": "alex",
+      "label": "[alex] 76 poxyspace test",
+      "proxy": "play",
+      "file": "alex__76_poxyspace_test.scd",
+      "date": "2015-03-19",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 635,
+      "ugens": [
+        "Clip",
+        "HPF",
+        "WhiteNoise"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_ja_Rehearshal_Pdef",
+      "author": "joach",
+      "label": "[joach] ja_Rehearshal_Pdef (~efx2)",
+      "proxy": "efx2",
+      "file": "joach__ja_Rehearshal_Pdef.scd",
+      "date": "2015-03-23",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 665,
+      "ugens": [
+        "AllpassC",
+        "In"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_ja_Rehearshal",
+      "author": "joach",
+      "label": "[joach] ja_Rehearshal (~q1)",
+      "proxy": "q1",
+      "file": "joach__ja_Rehearshal.scd",
+      "date": "2015-03-23",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 905,
+      "ugens": [
+        "LFSaw",
+        "Saw",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_ja_Rehearshal_Pdef_endOfStage",
+      "author": "joach",
+      "label": "[joach] ja_Rehearshal_Pdef_endOfStage (~efx2)",
+      "proxy": "efx2",
+      "file": "joach__ja_Rehearshal_Pdef_endOfStage.scd",
+      "date": "2015-03-26",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 676,
+      "ugens": [
+        "AllpassC",
+        "In"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_TududuBUM",
+      "author": "joach",
+      "label": "[joach] Ja_TududuBUM (~efx3)",
+      "proxy": "efx3",
+      "file": "joach__Ja_TududuBUM.scd",
+      "date": "2015-03-30",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 613,
+      "ugens": [
+        "In",
+        "LPF",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_unUsedNode_reharshal",
+      "author": "joach",
+      "label": "[joach] Ja_unUsedNode reharshal (~q)",
+      "proxy": "q",
+      "file": "joach__Ja_unUsedNode_reharshal.scd",
+      "date": "2015-04-01",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1010,
+      "ugens": [
+        "BrownNoise",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_79_envelopes_and_impulse",
+      "author": "alex",
+      "label": "[alex] 79 envelopes and impulse",
+      "proxy": "d",
+      "file": "alex__79_envelopes_and_impulse.scd",
+      "date": "2015-04-02",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3047,
+      "ugens": [
+        "Clip",
+        "Drand",
+        "Dseq",
+        "Dust2",
+        "Duty",
+        "EnvGen",
+        "FreeVerb",
+        "GrayNoise"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_83_annoying_song",
+      "author": "alex",
+      "label": "[alex] 83 annoying song",
+      "proxy": "i",
+      "file": "alex__83_annoying_song.scd",
+      "date": "2015-04-04",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 26058,
+      "ugens": [
+        "BPF",
+        "Decay",
+        "Decay2",
+        "Dseq",
+        "Dseries",
+        "Duty",
+        "FreeVerb",
+        "GrayNoise"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_80_empty_1_echo",
+      "author": "alex",
+      "label": "[alex] 80 empty 1 echo",
+      "proxy": "o",
+      "file": "alex__80_empty_1_echo.scd",
+      "date": "2015-04-04",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 14941,
+      "ugens": [
+        "BPF",
+        "BrownNoise",
+        "Clip",
+        "Decay",
+        "Decay2",
+        "Dseq",
+        "Duty",
+        "EnvGen"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_82_rq",
+      "author": "alex",
+      "label": "[alex] 82 rq (~rq1)",
+      "proxy": "rq1",
+      "file": "alex__82_rq.scd",
+      "date": "2015-04-04",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1564,
+      "ugens": [
+        "BPF",
+        "DetectSilence",
+        "EnvGen",
+        "FreeVerb",
+        "GrayNoise",
+        "LFPulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_81_empty_play",
+      "author": "alex",
+      "label": "[alex] 81 empty play (~w)",
+      "proxy": "w",
+      "file": "alex__81_empty_play.scd",
+      "date": "2015-04-04",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2015,
+      "ugens": [
+        "BPF",
+        "BrownNoise",
+        "Decay",
+        "Decay2",
+        "Dseq",
+        "Duty",
+        "Impulse",
+        "LFSaw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_CleaningPipes",
+      "author": "joach",
+      "label": "[joach] Ja_CleaningPipes (~efx1)",
+      "proxy": "efx1",
+      "file": "joach__Ja_CleaningPipes.scd",
+      "date": "2015-04-05",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 485,
+      "ugens": [
+        "CombC",
+        "In"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_84_noise_add",
+      "author": "alex",
+      "label": "[alex] 84 noise add (~w)",
+      "proxy": "w",
+      "file": "alex__84_noise_add.scd",
+      "date": "2015-04-07",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 5362,
+      "ugens": [
+        "BPF",
+        "BrownNoise",
+        "Clip",
+        "CombN",
+        "Decay",
+        "Decay2",
+        "Drand",
+        "Dseq"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_86_at_the_dentist",
+      "author": "alex",
+      "label": "[alex] 86 at the dentist",
+      "proxy": "h",
+      "file": "alex__86_at_the_dentist.scd",
+      "date": "2015-04-08",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1353,
+      "ugens": [
+        "BrownNoise",
+        "GVerb",
+        "LFPulse",
+        "LFSaw",
+        "Lag",
+        "Limiter",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_SyncTime",
+      "author": "joach",
+      "label": "[joach] Ja_SyncTime (~signal)",
+      "proxy": "signal",
+      "file": "joach__Ja_SyncTime.scd",
+      "date": "2015-04-10",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 729,
+      "ugens": [
+        "Line",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_87_my_place",
+      "author": "alex",
+      "label": "[alex] 87 my place",
+      "proxy": "y",
+      "file": "alex__87_my_place.scd",
+      "date": "2015-04-11",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 7552,
+      "ugens": [
+        "BrownNoise",
+        "CombN",
+        "Decay",
+        "Decay2",
+        "DelayN",
+        "Dseq",
+        "Duty",
+        "FreeVerb"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_alexFlat_notWork",
+      "author": "joach",
+      "label": "[joach] Ja_alexFlat notWork",
+      "proxy": "a",
+      "file": "joach__Ja_alexFlat_notWork.scd",
+      "date": "2015-04-11",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 467,
+      "ugens": [
+        "BrownNoise"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_newConcept_ProxySynthDef",
+      "author": "joach",
+      "label": "[joach] Ja_newConcept_ProxySynthDef (~test1)",
+      "proxy": "test1",
+      "file": "joach__Ja_newConcept_ProxySynthDef.scd",
+      "date": "2015-04-13",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 602,
+      "ugens": [
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_88_test_proxysynth",
+      "author": "alex",
+      "label": "[alex] 88 test proxysynth (~name1)",
+      "proxy": "name1",
+      "file": "alex__88_test_proxysynth.scd",
+      "date": "2015-04-14",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1077,
+      "ugens": [
+        "EnvGen",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_ObscureRythm",
+      "author": "joach",
+      "label": "[joach] Ja_ObscureRythm (~tone)",
+      "proxy": "tone",
+      "file": "joach__Ja_ObscureRythm.scd",
+      "date": "2015-04-16",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1099,
+      "ugens": [
+        "LFSaw",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_89_bum_noise_synth",
+      "author": "alex",
+      "label": "[alex] 89 bum+noise synth (~l)",
+      "proxy": "l",
+      "file": "alex__89_bum_noise_synth.scd",
+      "date": "2015-04-20",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1645,
+      "ugens": [
+        "BPF",
+        "EnvGen",
+        "Limiter",
+        "SinOsc",
+        "WhiteNoise"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_DemandEnvGen",
+      "author": "joach",
+      "label": "[joach] Ja_DemandEnvGen",
+      "proxy": "a",
+      "file": "joach__Ja_DemandEnvGen.scd",
+      "date": "2015-04-20",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1431,
+      "ugens": [
+        "DemandEnvGen",
+        "Dseq",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_SelectEnvGen",
+      "author": "joach",
+      "label": "[joach] Ja_SelectEnvGen (~tone)",
+      "proxy": "tone",
+      "file": "joach__Ja_SelectEnvGen.scd",
+      "date": "2015-04-20",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1099,
+      "ugens": [
+        "LFSaw",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_90_test_NamedControls",
+      "author": "alex",
+      "label": "[alex] 90 test NamedControls (~low)",
+      "proxy": "low",
+      "file": "alex__90_test_NamedControls.scd",
+      "date": "2015-04-27",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1528,
+      "ugens": [
+        "Clip",
+        "EnvGen",
+        "LFPulse",
+        "SinOsc",
+        "WhiteNoise"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_sunday_uff",
+      "author": "joach",
+      "label": "[joach] Ja_sunday uff (~tone)",
+      "proxy": "tone",
+      "file": "joach__Ja_sunday_uff.scd",
+      "date": "2015-04-27",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1292,
+      "ugens": [
+        "Balance2",
+        "LFTri",
+        "Saw",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_91_ca_ne_marche_pas",
+      "author": "alex",
+      "label": "[alex] 91 ca ne marche pas (~zzz)",
+      "proxy": "zzz",
+      "file": "alex__91_ca_ne_marche_pas.scd",
+      "date": "2015-05-02",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1640,
+      "ugens": [
+        "EnvGen",
+        "LFPulse",
+        "LFSaw",
+        "Lag",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_92_my_place_02",
+      "author": "alex",
+      "label": "[alex] 92 my place 02 (~w1)",
+      "proxy": "w1",
+      "file": "alex__92_my_place_02.scd",
+      "date": "2015-05-03",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 709,
+      "ugens": [
+        "Decay",
+        "Impulse",
+        "SinOsc",
+        "WhiteNoise"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_Trig___EnvGen_concept",
+      "author": "joach",
+      "label": "[joach] Ja_Trig & EnvGen concept (~q)",
+      "proxy": "q",
+      "file": "joach__Ja_Trig___EnvGen_concept.scd",
+      "date": "2015-05-06",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1173,
+      "ugens": [
+        "EnvGen",
+        "Impulse",
+        "LFSaw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_T0605",
+      "author": "joach",
+      "label": "[joach] Ja_T0605 (~tone)",
+      "proxy": "tone",
+      "file": "joach__Ja_T0605.scd",
+      "date": "2015-05-06",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1027,
+      "ugens": [
+        "BrownNoise",
+        "EnvGen",
+        "Impulse",
+        "LagControl",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_93_phil",
+      "author": "alex",
+      "label": "[alex] 93 phil",
+      "proxy": "ph",
+      "file": "alex__93_phil.scd",
+      "date": "2015-05-07",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1587,
+      "ugens": [
+        "EnvGen",
+        "LFPulse",
+        "LFSaw",
+        "Lag",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_Sokol_150509",
+      "author": "joach",
+      "label": "[joach] Ja_Sokol 150509 (~q)",
+      "proxy": "q",
+      "file": "joach__Ja_Sokol_150509.scd",
+      "date": "2015-05-09",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1788,
+      "ugens": [
+        "EnvGen",
+        "Impulse",
+        "LFPulse",
+        "LagControl",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_T1105",
+      "author": "joach",
+      "label": "[joach] Ja_T1105 (~tone)",
+      "proxy": "tone",
+      "file": "joach__Ja_T1105.scd",
+      "date": "2015-05-11",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1784,
+      "ugens": [
+        "EnvGen",
+        "Impulse",
+        "LinXFade2",
+        "Select",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_Penv",
+      "author": "joach",
+      "label": "[joach] Ja_Penv (~backG)",
+      "proxy": "backG",
+      "file": "joach__Ja_Penv.scd",
+      "date": "2015-05-12",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 32380,
+      "ugens": [
+        "Rand",
+        "VarSaw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_NodeProxy___Pdfsm_test",
+      "author": "joach",
+      "label": "[joach] Ja_NodeProxy & Pdfsm test (~drum)",
+      "proxy": "drum",
+      "file": "joach__Ja_NodeProxy___Pdfsm_test.scd",
+      "date": "2015-05-12",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1403,
+      "ugens": [
+        "EnvGen",
+        "Impulse",
+        "SinOsc",
+        "WhiteNoise"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_NodeProxy___PfinDur",
+      "author": "joach",
+      "label": "[joach] Ja_NodeProxy & PfinDur (~q)",
+      "proxy": "q",
+      "file": "joach__Ja_NodeProxy___PfinDur.scd",
+      "date": "2015-05-12",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 918,
+      "ugens": [
+        "EnvGen",
+        "Impulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_94_sketch",
+      "author": "alex",
+      "label": "[alex] 94 sketch (~pulse)",
+      "proxy": "pulse",
+      "file": "alex__94_sketch.scd",
+      "date": "2015-05-14",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1919,
+      "ugens": [
+        "BPF",
+        "BrownNoise",
+        "EnvGen",
+        "LFSaw",
+        "PinkNoise",
+        "Select",
+        "WhiteNoise",
+        "XFade2"
+      ],
+      "featured": false
+    },
+    {
       "id": "kof_creepy_voices",
+      "author": "kof",
       "label": "creepy_voices (~gen)",
       "proxy": "gen",
       "file": "creepy_voices.scd",
@@ -158,7 +3013,304 @@
       "featured": false
     },
     {
+      "id": "alex_95_play_with_GVerb_parameters",
+      "author": "alex",
+      "label": "[alex] 95 play with GVerb parameters (~osc1)",
+      "proxy": "osc1",
+      "file": "alex__95_play_with_GVerb_parameters.scd",
+      "date": "2015-05-15",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 839,
+      "ugens": [
+        "BPF",
+        "BrownNoise",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_T1305___FirstTry",
+      "author": "joach",
+      "label": "[joach] Ja_T1305 - FirstTry (~drum)",
+      "proxy": "drum",
+      "file": "joach__Ja_T1305___FirstTry.scd",
+      "date": "2015-05-20",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 9336,
+      "ugens": [
+        "BrownNoise",
+        "EnvGen",
+        "Impulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_2nd_sketch",
+      "author": "alex",
+      "label": "[alex] 2nd sketch (~w)",
+      "proxy": "w",
+      "file": "alex__2nd_sketch.scd",
+      "date": "2015-05-21",
+      "year": "2015",
+      "tempo": 1.0,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 5360,
+      "ugens": [
+        "BPF",
+        "BrownNoise",
+        "Clip",
+        "CombN",
+        "Decay",
+        "Decay2",
+        "Drand",
+        "Dseq"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_T2105",
+      "author": "joach",
+      "label": "[joach] Ja_T2105 (~drum)",
+      "proxy": "drum",
+      "file": "joach__Ja_T2105.scd",
+      "date": "2015-05-24",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 9117,
+      "ugens": [
+        "BrownNoise",
+        "EnvGen",
+        "Impulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_96_polyrhytmic_tests",
+      "author": "alex",
+      "label": "[alex] 96 polyrhytmic tests (~bum2)",
+      "proxy": "bum2",
+      "file": "alex__96_polyrhytmic_tests.scd",
+      "date": "2015-05-27",
+      "year": "2015",
+      "tempo": 0.67,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1637,
+      "ugens": [
+        "Clip",
+        "EnvGen",
+        "HPF",
+        "LFPulse",
+        "Saw",
+        "SinOsc",
+        "WhiteNoise"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_97_crap_at_holesovice",
+      "author": "alex",
+      "label": "[alex] 97 crap at holesovice",
+      "proxy": "o",
+      "file": "alex__97_crap_at_holesovice.scd",
+      "date": "2015-05-29",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3431,
+      "ugens": [
+        "Clip",
+        "CombN",
+        "Decay",
+        "Dseq",
+        "Duty",
+        "Impulse",
+        "LFSaw",
+        "LPF"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_flyingCirkus",
+      "author": "joach",
+      "label": "[joach] Ja_flyingCirkus (~tone)",
+      "proxy": "tone",
+      "file": "joach__Ja_flyingCirkus.scd",
+      "date": "2015-05-29",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 782,
+      "ugens": [
+        "Saw",
+        "SinOsc",
+        "WhiteNoise"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_98_brno_menu",
+      "author": "alex",
+      "label": "[alex] 98 brno menu (~bum2)",
+      "proxy": "bum2",
+      "file": "alex__98_brno_menu.scd",
+      "date": "2015-06-12",
+      "year": "2015",
+      "tempo": 1.0,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1629,
+      "ugens": [
+        "Clip",
+        "EnvGen",
+        "HPF",
+        "LFPulse",
+        "Saw",
+        "SinOsc",
+        "WhiteNoise"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_99_kampa",
+      "author": "alex",
+      "label": "[alex] 99 kampa (~ff)",
+      "proxy": "ff",
+      "file": "alex__99_kampa.scd",
+      "date": "2015-06-14",
+      "year": "2015",
+      "tempo": 2.33,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2136,
+      "ugens": [
+        "Clip",
+        "Decay2",
+        "Dust",
+        "EnvGen",
+        "HPF",
+        "Impulse",
+        "LFPulse",
+        "Saw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_100_sketch",
+      "author": "alex",
+      "label": "[alex] 100 sketch (~bum)",
+      "proxy": "bum",
+      "file": "alex__100_sketch.scd",
+      "date": "2015-06-16",
+      "year": "2015",
+      "tempo": 2.0,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 6077,
+      "ugens": [
+        "Clip",
+        "EnvGen",
+        "GrayNoise",
+        "HPF",
+        "LFPulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_BrnoPraha",
+      "author": "joach",
+      "label": "[joach] BrnoPraha (~tone2)",
+      "proxy": "tone2",
+      "file": "joach__BrnoPraha.scd",
+      "date": "2015-06-16",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 632,
+      "ugens": [
+        "LagControl",
+        "Saw",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Conteinall",
+      "author": "joach",
+      "label": "[joach] Conteinall (~tone3)",
+      "proxy": "tone3",
+      "file": "joach__Conteinall.scd",
+      "date": "2015-06-16",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 633,
+      "ugens": [
+        "LagControl",
+        "Saw",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_101_damps",
+      "author": "alex",
+      "label": "[alex] 101 damps (~difuse)",
+      "proxy": "difuse",
+      "file": "alex__101_damps.scd",
+      "date": "2015-06-19",
+      "year": "2015",
+      "tempo": 1.0,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3616,
+      "ugens": [
+        "Clip",
+        "Dust",
+        "EnvGen",
+        "Lag",
+        "Limiter",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_tempoclock_window",
+      "author": "alex",
+      "label": "[alex] tempoclock window (~bleep)",
+      "proxy": "bleep",
+      "file": "alex__tempoclock_window.scd",
+      "date": "2015-06-23",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 770,
+      "ugens": [
+        "Blip",
+        "EnvGen"
+      ],
+      "featured": false
+    },
+    {
       "id": "kof_alex_bday_song",
+      "author": "kof",
       "label": "alex_bday_song (~happybirthdaysong)",
       "proxy": "happybirthdaysong",
       "file": "alex_bday_song.scd",
@@ -181,7 +3333,27 @@
       "featured": false
     },
     {
+      "id": "alex_102_sketch",
+      "author": "alex",
+      "label": "[alex] 102 sketch",
+      "proxy": "play",
+      "file": "alex__102_sketch.scd",
+      "date": "2015-06-25",
+      "year": "2015",
+      "tempo": 3.0,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 701,
+      "ugens": [
+        "Decay",
+        "Impulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
       "id": "kof_calm_basses",
+      "author": "kof",
       "label": "calm_basses (~bm)",
       "proxy": "bm",
       "file": "calm_basses.scd",
@@ -204,7 +3376,26 @@
       "featured": false
     },
     {
+      "id": "alex_learn_gui",
+      "author": "alex",
+      "label": "[alex] learn gui (~simple)",
+      "proxy": "simple",
+      "file": "alex__learn_gui.scd",
+      "date": "2015-06-29",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 641,
+      "ugens": [
+        "BPF",
+        "PinkNoise"
+      ],
+      "featured": false
+    },
+    {
       "id": "kof_useless_sng",
+      "author": "kof",
       "label": "useless_sng (~saw)",
       "proxy": "saw",
       "file": "useless_sng.scd",
@@ -228,6 +3419,7 @@
     },
     {
       "id": "kof_hand_organ",
+      "author": "kof",
       "label": "hand_organ (~lalal)",
       "proxy": "lalal",
       "file": "hand_organ.scd",
@@ -251,6 +3443,7 @@
     },
     {
       "id": "kof_mad_synth",
+      "author": "kof",
       "label": "mad_synth (~aaa)",
       "proxy": "aaa",
       "file": "mad_synth.scd",
@@ -274,6 +3467,7 @@
     },
     {
       "id": "kof_schizo_delays",
+      "author": "kof",
       "label": "schizo_delays (~demon)",
       "proxy": "demon",
       "file": "schizo_delays.scd",
@@ -293,7 +3487,69 @@
       "featured": false
     },
     {
+      "id": "alex_104_noises_in_july",
+      "author": "alex",
+      "label": "[alex] 104 noises in july",
+      "proxy": "e",
+      "file": "alex__104_noises_in_july.scd",
+      "date": "2015-07-13",
+      "year": "2015",
+      "tempo": 2.0,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3206,
+      "ugens": [
+        "BPF",
+        "BrownNoise",
+        "GrayNoise",
+        "PinkNoise",
+        "WhiteNoise",
+        "XLine"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_105_next_up",
+      "author": "alex",
+      "label": "[alex] 105 next up (~step)",
+      "proxy": "step",
+      "file": "alex__105_next_up.scd",
+      "date": "2015-07-13",
+      "year": "2015",
+      "tempo": 2.0,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1734,
+      "ugens": [
+        "EnvGen",
+        "GrayNoise",
+        "LFPulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_Badespasstotal",
+      "author": "joach",
+      "label": "[joach] Ja_Badespasstotal (~tone3)",
+      "proxy": "tone3",
+      "file": "joach__Ja_Badespasstotal.scd",
+      "date": "2015-07-13",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 640,
+      "ugens": [
+        "LagControl",
+        "Saw",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
       "id": "kof_hardOne",
+      "author": "kof",
       "label": "hardOne (~aaa)",
       "proxy": "aaa",
       "file": "hardOne.scd",
@@ -312,6 +3568,7 @@
     },
     {
       "id": "kof_atmo_orkestra",
+      "author": "kof",
       "label": "atmo_orkestra (~high)",
       "proxy": "high",
       "file": "atmo_orkestra.scd",
@@ -330,6 +3587,7 @@
     },
     {
       "id": "kof_classic",
+      "author": "kof",
       "label": "classic (~imp1)",
       "proxy": "imp1",
       "file": "classic.scd",
@@ -347,6 +3605,7 @@
     },
     {
       "id": "kof_midi_note_read",
+      "author": "kof",
       "label": "midi_note_read (~pilse)",
       "proxy": "pilse",
       "file": "midi_note_read.scd",
@@ -365,6 +3624,7 @@
     },
     {
       "id": "kof_falling_cosmos_dry",
+      "author": "kof",
       "label": "falling_cosmos_dry (~synbthe)",
       "proxy": "synbthe",
       "file": "falling_cosmos_dry.scd",
@@ -386,6 +3646,7 @@
     },
     {
       "id": "kof_flutes_with_noises",
+      "author": "kof",
       "label": "flutes_with_noises (~aa)",
       "proxy": "aa",
       "file": "flutes_with_noises.scd",
@@ -409,6 +3670,7 @@
     },
     {
       "id": "kof_intuition",
+      "author": "kof",
       "label": "intuition (~feedback)",
       "proxy": "feedback",
       "file": "intuition.scd",
@@ -432,6 +3694,7 @@
     },
     {
       "id": "kof_kick_lfoed",
+      "author": "kof",
       "label": "kick_lfoed (~lfos)",
       "proxy": "lfos",
       "file": "kick_lfoed.scd",
@@ -455,6 +3718,7 @@
     },
     {
       "id": "kof_kick_lfoed_ramped",
+      "author": "kof",
       "label": "kick_lfoed_ramped (~lfos)",
       "proxy": "lfos",
       "file": "kick_lfoed_ramped.scd",
@@ -478,6 +3742,7 @@
     },
     {
       "id": "kof_time_domain_mild_tones",
+      "author": "kof",
       "label": "time_domain_mild_tones (~t)",
       "proxy": "t",
       "file": "time_domain_mild_tones.scd",
@@ -495,6 +3760,7 @@
     },
     {
       "id": "kof_time_domain_mild_tones_rechoed",
+      "author": "kof",
       "label": "time_domain_mild_tones_rechoed (~t)",
       "proxy": "t",
       "file": "time_domain_mild_tones_rechoed.scd",
@@ -512,6 +3778,7 @@
     },
     {
       "id": "kof_tiny_high_freqs",
+      "author": "kof",
       "label": "tiny_high_freqs (~lala)",
       "proxy": "lala",
       "file": "tiny_high_freqs.scd",
@@ -531,6 +3798,7 @@
     },
     {
       "id": "kof_techno_hard",
+      "author": "kof",
       "label": "techno_hard (~kick)",
       "proxy": "kick",
       "file": "techno_hard.scd",
@@ -553,7 +3821,91 @@
       "featured": false
     },
     {
+      "id": "alex_106_letna",
+      "author": "alex",
+      "label": "[alex] 106 letna (~long)",
+      "proxy": "long",
+      "file": "alex__106_letna.scd",
+      "date": "2015-07-20",
+      "year": "2015",
+      "tempo": 2.0,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1796,
+      "ugens": [
+        "EnvGen",
+        "GrayNoise",
+        "LFPulse",
+        "LFSaw",
+        "Lag"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_synths",
+      "author": "alex",
+      "label": "[alex] synths (~long)",
+      "proxy": "long",
+      "file": "alex__synths.scd",
+      "date": "2015-07-20",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1632,
+      "ugens": [
+        "EnvGen",
+        "GrayNoise",
+        "LFPulse",
+        "LFSaw",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_106_practice",
+      "author": "alex",
+      "label": "[alex] 106 practice (~onion)",
+      "proxy": "onion",
+      "file": "alex__106_practice.scd",
+      "date": "2015-07-20",
+      "year": "2015",
+      "tempo": 2.0,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 15253,
+      "ugens": [
+        "EnvGen",
+        "GrayNoise",
+        "LFNoise0",
+        "LFPulse",
+        "Limiter",
+        "SinOsc",
+        "WhiteNoise"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_AutoIDE_library_Setup",
+      "author": "joach",
+      "label": "[joach] AutoIDE library Setup (~nodeName)",
+      "proxy": "nodeName",
+      "file": "joach__AutoIDE_library_Setup.scd",
+      "date": "2015-07-20",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 611,
+      "ugens": [
+        "LFSaw",
+        "LagControl"
+      ],
+      "featured": false
+    },
+    {
       "id": "kof_studio3",
+      "author": "kof",
       "label": "studio3 (~dustyy)",
       "proxy": "dustyy",
       "file": "studio3.scd",
@@ -573,6 +3925,7 @@
     },
     {
       "id": "kof_studio2",
+      "author": "kof",
       "label": "studio2 (~four)",
       "proxy": "four",
       "file": "studio2.scd",
@@ -592,6 +3945,7 @@
     },
     {
       "id": "kof_studio1",
+      "author": "kof",
       "label": "studio1 (~one)",
       "proxy": "one",
       "file": "studio1.scd",
@@ -610,7 +3964,186 @@
       "featured": false
     },
     {
+      "id": "alex_synths_02",
+      "author": "alex",
+      "label": "[alex] synths 02 (~bum)",
+      "proxy": "bum",
+      "file": "alex__synths_02.scd",
+      "date": "2015-07-21",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1323,
+      "ugens": [
+        "BPF",
+        "EnvGen",
+        "GrayNoise",
+        "LFPulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_RadioPhase4",
+      "author": "joach",
+      "label": "[joach] RadioPhase4 (~noise2)",
+      "proxy": "noise2",
+      "file": "joach__RadioPhase4.scd",
+      "date": "2015-07-22",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 929,
+      "ugens": [
+        "BrownNoise",
+        "LFSaw",
+        "LagControl",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_RadioPhase4b",
+      "author": "joach",
+      "label": "[joach] RadioPhase4b (~noise2)",
+      "proxy": "noise2",
+      "file": "joach__RadioPhase4b.scd",
+      "date": "2015-07-22",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 930,
+      "ugens": [
+        "BrownNoise",
+        "LFSaw",
+        "LagControl",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_RadioPhase1",
+      "author": "joach",
+      "label": "[joach] RadioPhase1 (~saw)",
+      "proxy": "saw",
+      "file": "joach__RadioPhase1.scd",
+      "date": "2015-07-22",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1282,
+      "ugens": [
+        "BrownNoise",
+        "LFSaw",
+        "LagControl",
+        "Saw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_RadioPhase6",
+      "author": "joach",
+      "label": "[joach] RadioPhase6 (~saw)",
+      "proxy": "saw",
+      "file": "joach__RadioPhase6.scd",
+      "date": "2015-07-22",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2142,
+      "ugens": [
+        "BrownNoise",
+        "LagControl",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_RadioPhase2",
+      "author": "joach",
+      "label": "[joach] RadioPhase2 (~saw2)",
+      "proxy": "saw2",
+      "file": "joach__RadioPhase2.scd",
+      "date": "2015-07-22",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 601,
+      "ugens": [
+        "LFSaw",
+        "LagControl"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_RadioPhase3",
+      "author": "joach",
+      "label": "[joach] RadioPhase3 (~saw2)",
+      "proxy": "saw2",
+      "file": "joach__RadioPhase3.scd",
+      "date": "2015-07-22",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 601,
+      "ugens": [
+        "LFSaw",
+        "LagControl"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_RadioPhase7",
+      "author": "joach",
+      "label": "[joach] RadioPhase7 (~sig)",
+      "proxy": "sig",
+      "file": "joach__RadioPhase7.scd",
+      "date": "2015-07-22",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 853,
+      "ugens": [
+        "EnvGen",
+        "Impulse",
+        "LFSaw",
+        "LagControl"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_RadioPhase5",
+      "author": "joach",
+      "label": "[joach] RadioPhase5 (~surf)",
+      "proxy": "surf",
+      "file": "joach__RadioPhase5.scd",
+      "date": "2015-07-22",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3822,
+      "ugens": [
+        "BrownNoise",
+        "EnvGen",
+        "Impulse",
+        "LFSaw",
+        "LFTri",
+        "LagControl",
+        "Select"
+      ],
+      "featured": false
+    },
+    {
       "id": "kof_flippingCoins",
+      "author": "kof",
       "label": "flippingCoins (~brown)",
       "proxy": "brown",
       "file": "flippingCoins.scd",
@@ -634,6 +4167,7 @@
     },
     {
       "id": "kof_studio5",
+      "author": "kof",
       "label": "studio5 (~brown)",
       "proxy": "brown",
       "file": "studio5.scd",
@@ -657,6 +4191,7 @@
     },
     {
       "id": "kof_studio6",
+      "author": "kof",
       "label": "studio6 (~freq)",
       "proxy": "freq",
       "file": "studio6.scd",
@@ -679,6 +4214,7 @@
     },
     {
       "id": "kof_studio7",
+      "author": "kof",
       "label": "studio7 (~random)",
       "proxy": "random",
       "file": "studio7.scd",
@@ -702,6 +4238,7 @@
     },
     {
       "id": "kof_formantBass",
+      "author": "kof",
       "label": "formantBass (~formant)",
       "proxy": "formant",
       "file": "formantBass.scd",
@@ -725,6 +4262,7 @@
     },
     {
       "id": "kof_voices",
+      "author": "kof",
       "label": "voices (~starting_one)",
       "proxy": "starting_one",
       "file": "voices.scd",
@@ -747,7 +4285,28 @@
       "featured": false
     },
     {
+      "id": "joach_Zilina_150724",
+      "author": "joach",
+      "label": "[joach] Zilina 150724 (~saw)",
+      "proxy": "saw",
+      "file": "joach__Zilina_150724.scd",
+      "date": "2015-07-24",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1386,
+      "ugens": [
+        "BrownNoise",
+        "LFSaw",
+        "LagControl",
+        "Saw"
+      ],
+      "featured": false
+    },
+    {
       "id": "kof_zilina_five",
+      "author": "kof",
       "label": "zilina_five (~alal)",
       "proxy": "alal",
       "file": "zilina_five.scd",
@@ -766,6 +4325,7 @@
     },
     {
       "id": "kof_zilina_three",
+      "author": "kof",
       "label": "zilina_three (~pulse)",
       "proxy": "pulse",
       "file": "zilina_three.scd",
@@ -784,6 +4344,7 @@
     },
     {
       "id": "kof_zilina_two",
+      "author": "kof",
       "label": "zilina_two (~saw)",
       "proxy": "saw",
       "file": "zilina_two.scd",
@@ -804,7 +4365,75 @@
       "featured": false
     },
     {
+      "id": "alex_108_train_spinavy_spenat",
+      "author": "alex",
+      "label": "[alex] 108 train spinavy spenat",
+      "proxy": "play",
+      "file": "alex__108_train_spinavy_spenat.scd",
+      "date": "2015-07-26",
+      "year": "2015",
+      "tempo": 1.0,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1711,
+      "ugens": [
+        "Clip",
+        "GVerb",
+        "LFNoise2",
+        "LPF",
+        "Normalizer",
+        "SinOsc",
+        "Wrap"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_107_zilina",
+      "author": "alex",
+      "label": "[alex] 107 zilina (~ss)",
+      "proxy": "ss",
+      "file": "alex__107_zilina.scd",
+      "date": "2015-07-26",
+      "year": "2015",
+      "tempo": 1.0,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1380,
+      "ugens": [
+        "BPF",
+        "EnvGen",
+        "Impulse",
+        "LFNoise0",
+        "PinkNoise"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_109_probably_tek",
+      "author": "alex",
+      "label": "[alex] 109 probably tek (~fut)",
+      "proxy": "fut",
+      "file": "alex__109_probably_tek.scd",
+      "date": "2015-07-28",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2854,
+      "ugens": [
+        "EnvGen",
+        "GrayNoise",
+        "Impulse",
+        "LFNoise2",
+        "LFPulse",
+        "Lag",
+        "LinExp"
+      ],
+      "featured": false
+    },
+    {
       "id": "kof_boring_one",
+      "author": "kof",
       "label": "boring_one (~morda)",
       "proxy": "morda",
       "file": "boring_one.scd",
@@ -827,7 +4456,154 @@
       "featured": false
     },
     {
+      "id": "alex_110_sketch_1",
+      "author": "alex",
+      "label": "[alex] 110 sketch 1 (~o)",
+      "proxy": "o",
+      "file": "alex__110_sketch_1.scd",
+      "date": "2015-07-31",
+      "year": "2015",
+      "tempo": 1.0,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 8539,
+      "ugens": [
+        "Balance2",
+        "EnvGen",
+        "Impulse",
+        "LFPulse",
+        "LFSaw",
+        "Lag",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_SpacePiknik",
+      "author": "joach",
+      "label": "[joach] SpacePiknik (~drum1)",
+      "proxy": "drum1",
+      "file": "joach__SpacePiknik.scd",
+      "date": "2015-08-04",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3274,
+      "ugens": [
+        "BrownNoise",
+        "EnvGen",
+        "Impulse",
+        "LFSaw",
+        "LagControl",
+        "Saw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_SnakesHypnosis",
+      "author": "joach",
+      "label": "[joach] SnakesHypnosis (~circle)",
+      "proxy": "circle",
+      "file": "joach__SnakesHypnosis.scd",
+      "date": "2015-08-06",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 826,
+      "ugens": [
+        "LFPulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_WhistleMachine",
+      "author": "joach",
+      "label": "[joach] WhistleMachine (~test)",
+      "proxy": "test",
+      "file": "joach__WhistleMachine.scd",
+      "date": "2015-08-06",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3101,
+      "ugens": [
+        "BrownNoise",
+        "EnvGen",
+        "Impulse",
+        "LFSaw",
+        "LagControl",
+        "Select"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_111_rarys_place",
+      "author": "alex",
+      "label": "[alex] 111 rarys place (~t)",
+      "proxy": "t",
+      "file": "alex__111_rarys_place.scd",
+      "date": "2015-08-08",
+      "year": "2015",
+      "tempo": 1.0,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2760,
+      "ugens": [
+        "EnvGen",
+        "GrayNoise",
+        "Impulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_QuantEnvTest2",
+      "author": "joach",
+      "label": "[joach] QuantEnvTest2 (~sin)",
+      "proxy": "sin",
+      "file": "joach__QuantEnvTest2.scd",
+      "date": "2015-08-09",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2166,
+      "ugens": [
+        "LagControl",
+        "SinOsc",
+        "WhiteNoise"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_QuantEnvTest",
+      "author": "joach",
+      "label": "[joach] QuantEnvTest",
+      "proxy": "test",
+      "file": "joach__QuantEnvTest.scd",
+      "date": "2015-08-09",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1463,
+      "ugens": [
+        "BrownNoise",
+        "LagControl",
+        "Saw",
+        "Select",
+        "SinOsc",
+        "XFade2"
+      ],
+      "featured": false
+    },
+    {
       "id": "kof_slow_ticks",
+      "author": "kof",
       "label": "slow_ticks (~time)",
       "proxy": "time",
       "file": "slow_ticks.scd",
@@ -844,6 +4620,7 @@
     },
     {
       "id": "kof_paranormal2",
+      "author": "kof",
       "label": "paranormal2 (~paranormal)",
       "proxy": "paranormal",
       "file": "paranormal2.scd",
@@ -864,6 +4641,7 @@
     },
     {
       "id": "kof_paranormal",
+      "author": "kof",
       "label": "paranormal (~paranormal3)",
       "proxy": "paranormal3",
       "file": "paranormal.scd",
@@ -885,7 +4663,46 @@
       "featured": false
     },
     {
+      "id": "joach_HruzaFest_afterSet",
+      "author": "joach",
+      "label": "[joach] HruzaFest afterSet (~test)",
+      "proxy": "test",
+      "file": "joach__HruzaFest_afterSet.scd",
+      "date": "2015-08-23",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 821,
+      "ugens": [
+        "Saw",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_112_jealous_at_work",
+      "author": "alex",
+      "label": "[alex] 112 jealous at work",
+      "proxy": "o",
+      "file": "alex__112_jealous_at_work.scd",
+      "date": "2015-08-25",
+      "year": "2015",
+      "tempo": 1.0,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2360,
+      "ugens": [
+        "EnvGen",
+        "Impulse",
+        "LFPulse",
+        "Lag"
+      ],
+      "featured": false
+    },
+    {
       "id": "kof_techno_min",
+      "author": "kof",
       "label": "techno_min (~src_noise)",
       "proxy": "src_noise",
       "file": "techno_min.scd",
@@ -902,7 +4719,26 @@
       "featured": false
     },
     {
+      "id": "joach_Weekend_150829",
+      "author": "joach",
+      "label": "[joach] Weekend 150829 (~jDrum)",
+      "proxy": "jDrum",
+      "file": "joach__Weekend_150829.scd",
+      "date": "2015-08-29",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2461,
+      "ugens": [
+        "BrownNoise",
+        "LFSaw"
+      ],
+      "featured": false
+    },
+    {
       "id": "kof_algo_melod",
+      "author": "kof",
       "label": "algo_melod (~kick)",
       "proxy": "kick",
       "file": "algo_melod.scd",
@@ -919,6 +4755,7 @@
     },
     {
       "id": "kof_bytebeat_simple",
+      "author": "kof",
       "label": "bytebeat_simple (~bb)",
       "proxy": "bb",
       "file": "bytebeat_simple.scd",
@@ -941,7 +4778,259 @@
       "featured": false
     },
     {
+      "id": "alex_114_monsters",
+      "author": "alex",
+      "label": "[alex] 114 monsters (~g)",
+      "proxy": "g",
+      "file": "alex__114_monsters.scd",
+      "date": "2015-09-15",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3602,
+      "ugens": [
+        "EnvGen",
+        "GrayNoise",
+        "Impulse",
+        "LFNoise1",
+        "LFNoise2",
+        "RLPF"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_115_work_and_play_01",
+      "author": "alex",
+      "label": "[alex] 115 work and play 01 (~g)",
+      "proxy": "g",
+      "file": "alex__115_work_and_play_01.scd",
+      "date": "2015-09-15",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3610,
+      "ugens": [
+        "EnvGen",
+        "GrayNoise",
+        "Impulse",
+        "LFNoise1",
+        "LFNoise2",
+        "RLPF"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_WorkSession_150915",
+      "author": "joach",
+      "label": "[joach] WorkSession 150915 (~jSaw)",
+      "proxy": "jSaw",
+      "file": "joach__WorkSession_150915.scd",
+      "date": "2015-09-15",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 912,
+      "ugens": [
+        "BrownNoise",
+        "LFSaw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_114_vlese",
+      "author": "alex",
+      "label": "[alex] 114 vlese (~h)",
+      "proxy": "h",
+      "file": "alex__114_vlese.scd",
+      "date": "2015-09-16",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1114,
+      "ugens": [
+        "EnvGen",
+        "GrayNoise",
+        "Impulse",
+        "LFPulse",
+        "LPF",
+        "LagControl"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_116_marathons",
+      "author": "alex",
+      "label": "[alex] 116 marathons (~q)",
+      "proxy": "q",
+      "file": "alex__116_marathons.scd",
+      "date": "2015-09-16",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2413,
+      "ugens": [
+        "EnvGen",
+        "GrayNoise",
+        "Impulse",
+        "LFPulse",
+        "Lag"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_113_rary_place_02",
+      "author": "alex",
+      "label": "[alex] 113 rary place 02 (~w)",
+      "proxy": "w",
+      "file": "alex__113_rary_place_02.scd",
+      "date": "2015-09-16",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1116,
+      "ugens": [
+        "EnvGen",
+        "Impulse",
+        "LFPulse",
+        "LFSaw",
+        "Lag"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Marathon_150916",
+      "author": "joach",
+      "label": "[joach] Marathon 150916 (~jDrum)",
+      "proxy": "jDrum",
+      "file": "joach__Marathon_150916.scd",
+      "date": "2015-09-16",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 910,
+      "ugens": [
+        "BrownNoise",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_119_indigo_1",
+      "author": "alex",
+      "label": "[alex] 119 indigo 1",
+      "proxy": "d",
+      "file": "alex__119_indigo_1.scd",
+      "date": "2015-09-20",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3699,
+      "ugens": [
+        "Balance2",
+        "Decay",
+        "EnvGen",
+        "Impulse",
+        "LFPulse",
+        "Lag",
+        "WhiteNoise"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_118_some_crap",
+      "author": "alex",
+      "label": "[alex] 118 some crap (~u)",
+      "proxy": "u",
+      "file": "alex__118_some_crap.scd",
+      "date": "2015-09-20",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3068,
+      "ugens": [
+        "Balance2",
+        "Clip",
+        "EnvGen",
+        "GrayNoise",
+        "Impulse",
+        "LFPulse",
+        "LFSaw",
+        "Lag"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_117_climbing_steps",
+      "author": "alex",
+      "label": "[alex] 117 climbing steps (~o)",
+      "proxy": "o",
+      "file": "alex__117_climbing_steps.scd",
+      "date": "2015-09-22",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 4074,
+      "ugens": [
+        "BPF",
+        "EnvGen",
+        "GrayNoise",
+        "Impulse",
+        "LFSaw",
+        "LagControl",
+        "WhiteNoise"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_120_learn_buffers",
+      "author": "alex",
+      "label": "[alex] 120 learn buffers",
+      "proxy": "play",
+      "file": "alex__120_learn_buffers.scd",
+      "date": "2015-09-29",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 751,
+      "ugens": [
+        "Dust",
+        "FreeVerb",
+        "LFNoise2"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Ja_Komedie_151008",
+      "author": "joach",
+      "label": "[joach] Ja_Komedie_151008 (~jSaw)",
+      "proxy": "jSaw",
+      "file": "joach__Ja_Komedie_151008.scd",
+      "date": "2015-10-08",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 912,
+      "ugens": [
+        "BrownNoise",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
       "id": "kof_materia_10_8",
+      "author": "kof",
       "label": "materia_10_8 (~voice)",
       "proxy": "voice",
       "file": "materia_10_8.scd",
@@ -959,7 +5048,46 @@
       "featured": false
     },
     {
+      "id": "alex_121_long_comb",
+      "author": "alex",
+      "label": "[alex] 121 long comb (~t)",
+      "proxy": "t",
+      "file": "alex__121_long_comb.scd",
+      "date": "2015-10-19",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1211,
+      "ugens": [
+        "EnvGen",
+        "Impulse",
+        "LFNoise2",
+        "LFSaw",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "joach_Quant_envelope_by_NodeProxy_control",
+      "author": "joach",
+      "label": "[joach] Quant envelope by NodeProxy control (~osc)",
+      "proxy": "osc",
+      "file": "joach__Quant_envelope_by_NodeProxy_control.scd",
+      "date": "2015-10-19",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 646,
+      "ugens": [
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
       "id": "kof_deep_whistle",
+      "author": "kof",
       "label": "deep_whistle (~a)",
       "proxy": "a",
       "file": "deep_whistle.scd",
@@ -983,6 +5111,7 @@
     },
     {
       "id": "kof_mld_fifths_fourths",
+      "author": "kof",
       "label": "mld_fifths_fourths (~mld)",
       "proxy": "mld",
       "file": "mld_fifths_fourths.scd",
@@ -1004,6 +5133,7 @@
     },
     {
       "id": "kof_simple_tune",
+      "author": "kof",
       "label": "simple_tune (~one)",
       "proxy": "one",
       "file": "simple_tune.scd",
@@ -1027,6 +5157,7 @@
     },
     {
       "id": "kof_tone_bassses",
+      "author": "kof",
       "label": "tone_bassses (~pulsar)",
       "proxy": "pulsar",
       "file": "tone_bassses.scd",
@@ -1046,7 +5177,27 @@
       "featured": false
     },
     {
+      "id": "alex_122_play_work",
+      "author": "alex",
+      "label": "[alex] 122 play work (~n)",
+      "proxy": "n",
+      "file": "alex__122_play_work.scd",
+      "date": "2015-11-05",
+      "year": "2015",
+      "tempo": 2.1,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1709,
+      "ugens": [
+        "BPF",
+        "BrownNoise",
+        "LFPulse"
+      ],
+      "featured": false
+    },
+    {
       "id": "kof_hopeless_permutations",
+      "author": "kof",
       "label": "hopeless_permutations (~one)",
       "proxy": "one",
       "file": "hopeless_permutations.scd",
@@ -1055,7 +5206,7 @@
       "tempo": 1.5,
       "spread": 0.5,
       "amp": 0.35,
-      "bytes": 16630,
+      "bytes": 16618,
       "ugens": [
         "AllpassN",
         "BrownNoise",
@@ -1070,6 +5221,7 @@
     },
     {
       "id": "kof_conglomerate",
+      "author": "kof",
       "label": "conglomerate (~one)",
       "proxy": "one",
       "file": "conglomerate.scd",
@@ -1078,7 +5230,7 @@
       "tempo": 1.5,
       "spread": 0.5,
       "amp": 0.35,
-      "bytes": 16617,
+      "bytes": 16609,
       "ugens": [
         "AllpassN",
         "BrownNoise",
@@ -1092,7 +5244,28 @@
       "featured": false
     },
     {
+      "id": "alex_122_miss",
+      "author": "alex",
+      "label": "[alex] 122 miss (~e)",
+      "proxy": "e",
+      "file": "alex__122_miss.scd",
+      "date": "2015-11-14",
+      "year": "2015",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1954,
+      "ugens": [
+        "BPF",
+        "EnvGen",
+        "GrayNoise",
+        "Impulse"
+      ],
+      "featured": false
+    },
+    {
       "id": "kof_mute",
+      "author": "kof",
       "label": "mute (~a)",
       "proxy": "a",
       "file": "mute.scd",
@@ -1109,6 +5282,7 @@
     },
     {
       "id": "kof_memory_def",
+      "author": "kof",
       "label": "memory_def (~d)",
       "proxy": "d",
       "file": "memory_def.scd",
@@ -1125,6 +5299,7 @@
     },
     {
       "id": "kof_savestates",
+      "author": "kof",
       "label": "savestates (~test)",
       "proxy": "test",
       "file": "savestates.scd",
@@ -1141,7 +5316,28 @@
       "featured": false
     },
     {
+      "id": "alex_123_jericho",
+      "author": "alex",
+      "label": "[alex] 123 jericho (~basic)",
+      "proxy": "basic",
+      "file": "alex__123_jericho.scd",
+      "date": "2015-12-06",
+      "year": "2015",
+      "tempo": 2.13,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1619,
+      "ugens": [
+        "EnvGen",
+        "Impulse",
+        "LFSaw",
+        "Lag"
+      ],
+      "featured": false
+    },
+    {
       "id": "kof_monster_and_ticks",
+      "author": "kof",
       "label": "monster_and_ticks (~aa)",
       "proxy": "aa",
       "file": "monster_and_ticks.scd",
@@ -1161,6 +5357,7 @@
     },
     {
       "id": "kof_talkative",
+      "author": "kof",
       "label": "talkative (~one)",
       "proxy": "one",
       "file": "talkative.scd",
@@ -1179,6 +5376,7 @@
     },
     {
       "id": "kof_kiev",
+      "author": "kof",
       "label": "kiev (~one)",
       "proxy": "one",
       "file": "kiev.scd",
@@ -1195,6 +5393,7 @@
     },
     {
       "id": "kof_boring",
+      "author": "kof",
       "label": "boring (~seven)",
       "proxy": "seven",
       "file": "boring.scd",
@@ -1216,6 +5415,7 @@
     },
     {
       "id": "kof_dark_one",
+      "author": "kof",
       "label": "dark_one (~voice)",
       "proxy": "voice",
       "file": "dark_one.scd",
@@ -1237,6 +5437,7 @@
     },
     {
       "id": "kof_very_moog",
+      "author": "kof",
       "label": "very_moog (~moog)",
       "proxy": "moog",
       "file": "very_moog.scd",
@@ -1260,6 +5461,7 @@
     },
     {
       "id": "kof_mini_switch",
+      "author": "kof",
       "label": "mini_switch (~one)",
       "proxy": "one",
       "file": "mini_switch.scd",
@@ -1283,6 +5485,7 @@
     },
     {
       "id": "kof_materia2",
+      "author": "kof",
       "label": "materia2 (~one)",
       "proxy": "one",
       "file": "materia2.scd",
@@ -1301,6 +5504,7 @@
     },
     {
       "id": "kof_some_saws",
+      "author": "kof",
       "label": "some_saws (~saw)",
       "proxy": "saw",
       "file": "some_saws.scd",
@@ -1324,6 +5528,7 @@
     },
     {
       "id": "kof_some_sines",
+      "author": "kof",
       "label": "some_sines (~saw)",
       "proxy": "saw",
       "file": "some_sines.scd",
@@ -1347,6 +5552,7 @@
     },
     {
       "id": "kof_localFeed",
+      "author": "kof",
       "label": "localFeed (~ome)",
       "proxy": "ome",
       "file": "localFeed.scd",
@@ -1370,6 +5576,7 @@
     },
     {
       "id": "kof_sync",
+      "author": "kof",
       "label": "sync (~send)",
       "proxy": "send",
       "file": "sync.scd",
@@ -1390,7 +5597,47 @@
       "featured": false
     },
     {
+      "id": "alex_124_dis_no_two",
+      "author": "alex",
+      "label": "[alex] 124 dis no two (~dis4)",
+      "proxy": "dis4",
+      "file": "alex__124_dis_no_two.scd",
+      "date": "2016-02-01",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 6453,
+      "ugens": [
+        "ClipNoise",
+        "EnvGen",
+        "Impulse",
+        "LFSaw",
+        "Lag"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_125_sad_gamu",
+      "author": "alex",
+      "label": "[alex] 125 sad gamu",
+      "proxy": "play",
+      "file": "alex__125_sad_gamu.scd",
+      "date": "2016-02-01",
+      "year": "2016",
+      "tempo": 2.12,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 682,
+      "ugens": [
+        "LFPulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
       "id": "kof_january",
+      "author": "kof",
       "label": "january (~aa)",
       "proxy": "aa",
       "file": "january.scd",
@@ -1409,7 +5656,29 @@
       "featured": false
     },
     {
+      "id": "alex_126_practice",
+      "author": "alex",
+      "label": "[alex] 126 practice (~n1)",
+      "proxy": "n1",
+      "file": "alex__126_practice.scd",
+      "date": "2016-02-02",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 5136,
+      "ugens": [
+        "EnvGen",
+        "Impulse",
+        "LFSaw",
+        "Lag",
+        "LagControl"
+      ],
+      "featured": false
+    },
+    {
       "id": "kof_simpletron",
+      "author": "kof",
       "label": "simpletron (~ss)",
       "proxy": "ss",
       "file": "simpletron.scd",
@@ -1433,6 +5702,7 @@
     },
     {
       "id": "kof_deep_hisses",
+      "author": "kof",
       "label": "deep_hisses (~ss)",
       "proxy": "ss",
       "file": "deep_hisses.scd",
@@ -1441,7 +5711,7 @@
       "tempo": 1.5,
       "spread": 0.5,
       "amp": 0.35,
-      "bytes": 6891,
+      "bytes": 6895,
       "ugens": [
         "Compander",
         "DelayN",
@@ -1455,7 +5725,28 @@
       "featured": false
     },
     {
+      "id": "alex_01_midi_connection",
+      "author": "alex",
+      "label": "[alex] 01 midi connection (~bum)",
+      "proxy": "bum",
+      "file": "alex__01_midi_connection.scd",
+      "date": "2016-02-23",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 4260,
+      "ugens": [
+        "EnvGen",
+        "GrayNoise",
+        "LFPulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
       "id": "kof_vector_screen",
+      "author": "kof",
       "label": "vector_screen (~one)",
       "proxy": "one",
       "file": "vector_screen.scd",
@@ -1473,6 +5764,7 @@
     },
     {
       "id": "kof_athmos2",
+      "author": "kof",
       "label": "athmos2 (~atmo)",
       "proxy": "atmo",
       "file": "athmos2.scd",
@@ -1481,7 +5773,7 @@
       "tempo": 1.5,
       "spread": 0.5,
       "amp": 0.35,
-      "bytes": 8434,
+      "bytes": 8422,
       "ugens": [
         "Compander",
         "DelayN",
@@ -1495,6 +5787,7 @@
     },
     {
       "id": "kof_deeps_strums",
+      "author": "kof",
       "label": "deeps_strums (~one)",
       "proxy": "one",
       "file": "deeps_strums.scd",
@@ -1503,7 +5796,7 @@
       "tempo": 1.5,
       "spread": 0.5,
       "amp": 0.35,
-      "bytes": 5835,
+      "bytes": 5831,
       "ugens": [
         "AllpassN",
         "CombN",
@@ -1518,6 +5811,7 @@
     },
     {
       "id": "kof_highTones",
+      "author": "kof",
       "label": "highTones (~pp)",
       "proxy": "pp",
       "file": "highTones.scd",
@@ -1541,6 +5835,7 @@
     },
     {
       "id": "kof_ccll",
+      "author": "kof",
       "label": "ccll (~sel)",
       "proxy": "sel",
       "file": "ccll.scd",
@@ -1557,6 +5852,7 @@
     },
     {
       "id": "kof_coinflipping",
+      "author": "kof",
       "label": "coinflipping (~coin)",
       "proxy": "coin",
       "file": "coinflipping.scd",
@@ -1580,6 +5876,7 @@
     },
     {
       "id": "kof_interferences",
+      "author": "kof",
       "label": "interferences",
       "proxy": "interferences",
       "file": "interferences.scd",
@@ -1599,6 +5896,7 @@
     },
     {
       "id": "kof_file_writer",
+      "author": "kof",
       "label": "file_writer (~kick)",
       "proxy": "kick",
       "file": "file_writer.scd",
@@ -1615,6 +5913,7 @@
     },
     {
       "id": "kof_street_jam",
+      "author": "kof",
       "label": "street_jam (~puls)",
       "proxy": "puls",
       "file": "street_jam.scd",
@@ -1635,6 +5934,7 @@
     },
     {
       "id": "kof_monotone",
+      "author": "kof",
       "label": "monotone",
       "proxy": "monotone",
       "file": "monotone.scd",
@@ -1658,6 +5958,7 @@
     },
     {
       "id": "kof_monotone2",
+      "author": "kof",
       "label": "monotone2 (~monotone)",
       "proxy": "monotone",
       "file": "monotone2.scd",
@@ -1681,6 +5982,7 @@
     },
     {
       "id": "kof_impulses_filtered",
+      "author": "kof",
       "label": "impulses_filtered (~dusts)",
       "proxy": "dusts",
       "file": "impulses_filtered.scd",
@@ -1701,6 +6003,7 @@
     },
     {
       "id": "kof_noises",
+      "author": "kof",
       "label": "noises (~two)",
       "proxy": "two",
       "file": "noises.scd",
@@ -1720,6 +6023,7 @@
     },
     {
       "id": "kof_brums",
+      "author": "kof",
       "label": "brums (~blipp)",
       "proxy": "blipp",
       "file": "brums.scd",
@@ -1742,6 +6046,7 @@
     },
     {
       "id": "kof_grains",
+      "author": "kof",
       "label": "grains (~high)",
       "proxy": "high",
       "file": "grains.scd",
@@ -1759,6 +6064,7 @@
     },
     {
       "id": "kof_chiptune",
+      "author": "kof",
       "label": "chiptune",
       "proxy": "chiptune",
       "file": "chiptune.scd",
@@ -1778,6 +6084,7 @@
     },
     {
       "id": "kof_misenska_no2",
+      "author": "kof",
       "label": "misenska_no2 (~lflfl)",
       "proxy": "lflfl",
       "file": "misenska_no2.scd",
@@ -1794,6 +6101,7 @@
     },
     {
       "id": "kof_prime_modulos",
+      "author": "kof",
       "label": "prime_modulos (~once)",
       "proxy": "once",
       "file": "prime_modulos.scd",
@@ -1817,6 +6125,7 @@
     },
     {
       "id": "kof_nnz",
+      "author": "kof",
       "label": "nnz (~one2)",
       "proxy": "one2",
       "file": "nnz.scd",
@@ -1834,6 +6143,7 @@
     },
     {
       "id": "kof_desert",
+      "author": "kof",
       "label": "desert (~five)",
       "proxy": "five",
       "file": "desert.scd",
@@ -1852,6 +6162,7 @@
     },
     {
       "id": "kof_melbass",
+      "author": "kof",
       "label": "melbass (~one)",
       "proxy": "one",
       "file": "melbass.scd",
@@ -1873,6 +6184,7 @@
     },
     {
       "id": "kof_desrt_data",
+      "author": "kof",
       "label": "desrt_data (~doung)",
       "proxy": "doung",
       "file": "desrt_data.scd",
@@ -1890,6 +6202,7 @@
     },
     {
       "id": "kof_harmonics_feedbacks",
+      "author": "kof",
       "label": "harmonics_feedbacks (~little)",
       "proxy": "little",
       "file": "harmonics_feedbacks.scd",
@@ -1912,7 +6225,50 @@
       "featured": false
     },
     {
+      "id": "alex_127_proxysynths",
+      "author": "alex",
+      "label": "[alex] 127 proxysynths (~imp)",
+      "proxy": "imp",
+      "file": "alex__127_proxysynths.scd",
+      "date": "2016-08-09",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2945,
+      "ugens": [
+        "EnvGen",
+        "Impulse",
+        "Lag",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_130_beat_and_aural",
+      "author": "alex",
+      "label": "[alex] 130 beat and aural (~intro)",
+      "proxy": "intro",
+      "file": "alex__130_beat_and_aural.scd",
+      "date": "2016-08-09",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1716,
+      "ugens": [
+        "BPF",
+        "CombN",
+        "Dust",
+        "GVerb",
+        "Line",
+        "Wrap"
+      ],
+      "featured": false
+    },
+    {
       "id": "kof_harmonics_feedbacks2",
+      "author": "kof",
       "label": "harmonics_feedbacks2 (~little)",
       "proxy": "little",
       "file": "harmonics_feedbacks2.scd",
@@ -1936,6 +6292,7 @@
     },
     {
       "id": "kof_chlum",
+      "author": "kof",
       "label": "chlum (~one2)",
       "proxy": "one2",
       "file": "chlum.scd",
@@ -1953,6 +6310,7 @@
     },
     {
       "id": "kof_juicy_filter",
+      "author": "kof",
       "label": "juicy_filter (~pls)",
       "proxy": "pls",
       "file": "juicy_filter.scd",
@@ -1970,6 +6328,7 @@
     },
     {
       "id": "kof_stiavnica",
+      "author": "kof",
       "label": "stiavnica (~pls)",
       "proxy": "pls",
       "file": "stiavnica.scd",
@@ -1986,7 +6345,29 @@
       "featured": false
     },
     {
+      "id": "alex_131_drones",
+      "author": "alex",
+      "label": "[alex] 131 drones (~raw)",
+      "proxy": "raw",
+      "file": "alex__131_drones.scd",
+      "date": "2016-08-18",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2545,
+      "ugens": [
+        "EnvGen",
+        "Impulse",
+        "LFPulse",
+        "LFSaw",
+        "Lag"
+      ],
+      "featured": false
+    },
+    {
       "id": "kof_ingition",
+      "author": "kof",
       "label": "ingition (~oo)",
       "proxy": "oo",
       "file": "ingition.scd",
@@ -2010,6 +6391,7 @@
     },
     {
       "id": "kof_karplus",
+      "author": "kof",
       "label": "karplus (~olne)",
       "proxy": "olne",
       "file": "karplus.scd",
@@ -2032,7 +6414,28 @@
       "featured": false
     },
     {
+      "id": "alex_132_extensions_try",
+      "author": "alex",
+      "label": "[alex] 132 extensions try (~play1)",
+      "proxy": "play1",
+      "file": "alex__132_extensions_try.scd",
+      "date": "2016-08-22",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2142,
+      "ugens": [
+        "CrossoverDistortion",
+        "LPF",
+        "Lag",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
       "id": "kof_mirenicka_well",
+      "author": "kof",
       "label": "mirenicka_well (~one)",
       "proxy": "one",
       "file": "mirenicka_well.scd",
@@ -2050,6 +6453,7 @@
     },
     {
       "id": "kof_perl_karplus",
+      "author": "kof",
       "label": "perl_karplus (~low)",
       "proxy": "low",
       "file": "perl_karplus.scd",
@@ -2067,6 +6471,7 @@
     },
     {
       "id": "kof_ctjb_pre",
+      "author": "kof",
       "label": "ctjb_pre (~one)",
       "proxy": "one",
       "file": "ctjb_pre.scd",
@@ -2084,6 +6489,7 @@
     },
     {
       "id": "kof_uprise",
+      "author": "kof",
       "label": "uprise (~one)",
       "proxy": "one",
       "file": "uprise.scd",
@@ -2104,6 +6510,7 @@
     },
     {
       "id": "kof_tins",
+      "author": "kof",
       "label": "tins (~pulsar)",
       "proxy": "pulsar",
       "file": "tins.scd",
@@ -2126,7 +6533,163 @@
       "featured": false
     },
     {
+      "id": "alex_controlBuffer",
+      "author": "alex",
+      "label": "[alex] controlBuffer (~a)",
+      "proxy": "a",
+      "file": "alex__controlBuffer.scd",
+      "date": "2016-09-11",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 587,
+      "ugens": [
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_rehersal",
+      "author": "alex",
+      "label": "[alex] rehersal (~n1)",
+      "proxy": "n1",
+      "file": "alex__rehersal.scd",
+      "date": "2016-09-11",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1415,
+      "ugens": [
+        "EnvGen",
+        "GrayNoise",
+        "Impulse",
+        "LFSaw"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_smth",
+      "author": "alex",
+      "label": "[alex] smth (~n1)",
+      "proxy": "n1",
+      "file": "alex__smth.scd",
+      "date": "2016-09-11",
+      "year": "2016",
+      "tempo": 2.0,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 3607,
+      "ugens": [
+        "ClipNoise",
+        "EnvGen",
+        "Impulse",
+        "LFPulse"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_barn",
+      "author": "alex",
+      "label": "[alex] barn",
+      "proxy": "play",
+      "file": "alex__barn.scd",
+      "date": "2016-09-11",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1320,
+      "ugens": [
+        "LFPulse",
+        "LFSaw",
+        "Lag",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_teste",
+      "author": "alex",
+      "label": "[alex] teste",
+      "proxy": "play",
+      "file": "alex__teste.scd",
+      "date": "2016-09-11",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 196,
+      "ugens": [],
+      "featured": false
+    },
+    {
+      "id": "alex_jiri__cave",
+      "author": "alex",
+      "label": "[alex] jiri cave (~t1)",
+      "proxy": "t1",
+      "file": "alex__jiri__cave.scd",
+      "date": "2016-09-11",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1009,
+      "ugens": [
+        "EnvGen",
+        "Impulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_2",
+      "author": "alex",
+      "label": "[alex] 2 (~vrum)",
+      "proxy": "vrum",
+      "file": "alex__2.scd",
+      "date": "2016-09-11",
+      "year": "2016",
+      "tempo": 2.0,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 1387,
+      "ugens": [
+        "BrownNoise",
+        "EnvGen",
+        "Impulse",
+        "LFSaw",
+        "PinkNoise"
+      ],
+      "featured": false
+    },
+    {
+      "id": "alex_134_otto",
+      "author": "alex",
+      "label": "[alex] 134 otto",
+      "proxy": "otto",
+      "file": "alex__134_otto.scd",
+      "date": "2016-09-12",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 2737,
+      "ugens": [
+        "AllpassN",
+        "EnvGen",
+        "LFNoise1",
+        "LFSaw",
+        "LPF",
+        "Lag",
+        "RLPF"
+      ],
+      "featured": false
+    },
+    {
       "id": "kof_esp",
+      "author": "kof",
       "label": "esp (~a)",
       "proxy": "a",
       "file": "esp.scd",
@@ -2144,6 +6707,7 @@
     },
     {
       "id": "kof_harm2",
+      "author": "kof",
       "label": "harm2 (~harm)",
       "proxy": "harm",
       "file": "harm2.scd",
@@ -2167,6 +6731,7 @@
     },
     {
       "id": "kof_harm3",
+      "author": "kof",
       "label": "harm3 (~harm)",
       "proxy": "harm",
       "file": "harm3.scd",
@@ -2190,6 +6755,7 @@
     },
     {
       "id": "kof_harm_generator",
+      "author": "kof",
       "label": "harm_generator (~harm)",
       "proxy": "harm",
       "file": "harm_generator.scd",
@@ -2213,6 +6779,7 @@
     },
     {
       "id": "kof_harm_noiser3",
+      "author": "kof",
       "label": "harm_noiser3 (~harm)",
       "proxy": "harm",
       "file": "harm_noiser3.scd",
@@ -2236,6 +6803,7 @@
     },
     {
       "id": "kof_slowDown",
+      "author": "kof",
       "label": "slowDown (~one)",
       "proxy": "one",
       "file": "slowDown.scd",
@@ -2259,6 +6827,7 @@
     },
     {
       "id": "kof_stead_insted",
+      "author": "kof",
       "label": "stead_insted (~one)",
       "proxy": "one",
       "file": "stead_insted.scd",
@@ -2276,6 +6845,7 @@
     },
     {
       "id": "kof_vltavska_zmj",
+      "author": "kof",
       "label": "vltavska_zmj (~one)",
       "proxy": "one",
       "file": "vltavska_zmj.scd",
@@ -2292,6 +6862,7 @@
     },
     {
       "id": "kof_boreborebore",
+      "author": "kof",
       "label": "boreborebore (~postal)",
       "proxy": "postal",
       "file": "boreborebore.scd",
@@ -2310,7 +6881,29 @@
       "featured": false
     },
     {
+      "id": "alex_135_lost_and_found__1",
+      "author": "alex",
+      "label": "[alex] 135 lost and found 1 (~dis4)",
+      "proxy": "dis4",
+      "file": "alex__135_lost_and_found__1.scd",
+      "date": "2016-09-26",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 6460,
+      "ugens": [
+        "ClipNoise",
+        "EnvGen",
+        "Impulse",
+        "LFSaw",
+        "Lag"
+      ],
+      "featured": false
+    },
+    {
       "id": "kof_karplusBase",
+      "author": "kof",
       "label": "karplusBase (~karplus)",
       "proxy": "karplus",
       "file": "karplusBase.scd",
@@ -2333,7 +6926,29 @@
       "featured": false
     },
     {
+      "id": "alex_lost_and_found",
+      "author": "alex",
+      "label": "[alex] lost and found (~dis4)",
+      "proxy": "dis4",
+      "file": "alex__lost_and_found.scd",
+      "date": "2016-10-03",
+      "year": "2016",
+      "tempo": 1.5,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 6453,
+      "ugens": [
+        "ClipNoise",
+        "EnvGen",
+        "Impulse",
+        "LFSaw",
+        "Lag"
+      ],
+      "featured": false
+    },
+    {
       "id": "kof_bufCleans",
+      "author": "kof",
       "label": "bufCleans (~lin)",
       "proxy": "lin",
       "file": "bufCleans.scd",
@@ -2355,6 +6970,7 @@
     },
     {
       "id": "kof_buf_karplus_beast",
+      "author": "kof",
       "label": "buf_karplus_beast (~sinsin)",
       "proxy": "sinsin",
       "file": "buf_karplus_beast.scd",
@@ -2374,6 +6990,7 @@
     },
     {
       "id": "kof_juice",
+      "author": "kof",
       "label": "juice (~one)",
       "proxy": "one",
       "file": "juice.scd",
@@ -2396,6 +7013,7 @@
     },
     {
       "id": "kof_lame",
+      "author": "kof",
       "label": "lame",
       "proxy": "lame",
       "file": "lame.scd",
@@ -2419,6 +7037,7 @@
     },
     {
       "id": "kof_banal",
+      "author": "kof",
       "label": "banal (~one)",
       "proxy": "one",
       "file": "banal.scd",
@@ -2437,6 +7056,7 @@
     },
     {
       "id": "kof_aliens_knocks",
+      "author": "kof",
       "label": "aliens_knocks (~kick)",
       "proxy": "kick",
       "file": "aliens_knocks.scd",
@@ -2455,6 +7075,7 @@
     },
     {
       "id": "kof_native",
+      "author": "kof",
       "label": "native (~one)",
       "proxy": "one",
       "file": "native.scd",
@@ -2472,6 +7093,7 @@
     },
     {
       "id": "kof_integrator_fugue",
+      "author": "kof",
       "label": "integrator_fugue (~one)",
       "proxy": "one",
       "file": "integrator_fugue.scd",
@@ -2494,6 +7116,7 @@
     },
     {
       "id": "kof_gamu1",
+      "author": "kof",
       "label": "gamu1 (~one)",
       "proxy": "one",
       "file": "gamu1.scd",
@@ -2511,6 +7134,7 @@
     },
     {
       "id": "kof_simpleSteps",
+      "author": "kof",
       "label": "simpleSteps (~simpleOne)",
       "proxy": "simpleOne",
       "file": "simpleSteps.scd",
@@ -2532,6 +7156,7 @@
     },
     {
       "id": "kof_idio_sound",
+      "author": "kof",
       "label": "idio_sound (~tone)",
       "proxy": "tone",
       "file": "idio_sound.scd",
@@ -2549,6 +7174,7 @@
     },
     {
       "id": "kof_weekend",
+      "author": "kof",
       "label": "weekend (~simple_thing)",
       "proxy": "simple_thing",
       "file": "weekend.scd",
@@ -2557,7 +7183,7 @@
       "tempo": 1.5,
       "spread": 0.5,
       "amp": 0.35,
-      "bytes": 11294,
+      "bytes": 11274,
       "ugens": [
         "Decay",
         "Dust",
@@ -2572,6 +7198,7 @@
     },
     {
       "id": "kof_tired_and_half_awake",
+      "author": "kof",
       "label": "tired_and_half_awake (~gem)",
       "proxy": "gem",
       "file": "tired_and_half_awake.scd",
@@ -2595,6 +7222,7 @@
     },
     {
       "id": "kof_tickles",
+      "author": "kof",
       "label": "tickles (~one)",
       "proxy": "one",
       "file": "tickles.scd",
@@ -2618,6 +7246,7 @@
     },
     {
       "id": "kof_heavy_stuff",
+      "author": "kof",
       "label": "heavy_stuff (~silent_one)",
       "proxy": "silent_one",
       "file": "heavy_stuff.scd",
@@ -2635,6 +7264,7 @@
     },
     {
       "id": "kof_engine_gold",
+      "author": "kof",
       "label": "engine_gold (~engine)",
       "proxy": "engine",
       "file": "engine_gold.scd",
@@ -2652,6 +7282,7 @@
     },
     {
       "id": "kof_perlin_tone_delayorama",
+      "author": "kof",
       "label": "perlin_tone_delayorama (~formann)",
       "proxy": "formann",
       "file": "perlin_tone_delayorama.scd",
@@ -2660,7 +7291,7 @@
       "tempo": 1.5,
       "spread": 0.5,
       "amp": 0.35,
-      "bytes": 20883,
+      "bytes": 20879,
       "ugens": [
         "Formant",
         "LPF",
@@ -2670,6 +7301,7 @@
     },
     {
       "id": "kof_dynKlangs",
+      "author": "kof",
       "label": "dynKlangs (~one)",
       "proxy": "one",
       "file": "dynKlangs.scd",
@@ -2687,6 +7319,7 @@
     },
     {
       "id": "kof_idiotic",
+      "author": "kof",
       "label": "idiotic (~two)",
       "proxy": "two",
       "file": "idiotic.scd",
@@ -2710,6 +7343,7 @@
     },
     {
       "id": "kof_clean_tones",
+      "author": "kof",
       "label": "clean_tones (~one)",
       "proxy": "one",
       "file": "clean_tones.scd",
@@ -2728,6 +7362,7 @@
     },
     {
       "id": "kof_dust_tickles",
+      "author": "kof",
       "label": "dust_tickles (~one)",
       "proxy": "one",
       "file": "dust_tickles.scd",
@@ -2746,6 +7381,7 @@
     },
     {
       "id": "kof_harms_sweet",
+      "author": "kof",
       "label": "harms_sweet (~one)",
       "proxy": "one",
       "file": "harms_sweet.scd",
@@ -2764,6 +7400,7 @@
     },
     {
       "id": "kof_birds_beats",
+      "author": "kof",
       "label": "birds_beats (~stereo_one)",
       "proxy": "stereo_one",
       "file": "birds_beats.scd",
@@ -2787,6 +7424,7 @@
     },
     {
       "id": "kof_three_quarter",
+      "author": "kof",
       "label": "three_quarter (~ninety_threequarter)",
       "proxy": "ninety_threequarter",
       "file": "three_quarter.scd",
@@ -2804,6 +7442,7 @@
     },
     {
       "id": "kof_dirtHarmonies",
+      "author": "kof",
       "label": "dirtHarmonies (~one)",
       "proxy": "one",
       "file": "dirtHarmonies.scd",
@@ -2827,6 +7466,7 @@
     },
     {
       "id": "kof_miracle_grid",
+      "author": "kof",
       "label": "miracle_grid (~dyn)",
       "proxy": "dyn",
       "file": "miracle_grid.scd",
@@ -2846,6 +7486,7 @@
     },
     {
       "id": "kof_highFreqTicks",
+      "author": "kof",
       "label": "highFreqTicks (~one)",
       "proxy": "one",
       "file": "highFreqTicks.scd",
@@ -2863,6 +7504,7 @@
     },
     {
       "id": "kof_rhytmic_video_ctl",
+      "author": "kof",
       "label": "rhytmic_video_ctl (~kick)",
       "proxy": "kick",
       "file": "rhytmic_video_ctl.scd",
@@ -2879,6 +7521,7 @@
     },
     {
       "id": "kof_remoteOpenObject",
+      "author": "kof",
       "label": "remoteOpenObject (~one)",
       "proxy": "one",
       "file": "remoteOpenObject.scd",
@@ -2895,6 +7538,7 @@
     },
     {
       "id": "kof_sevens",
+      "author": "kof",
       "label": "sevens",
       "proxy": "sevens",
       "file": "sevens.scd",
@@ -2918,6 +7562,7 @@
     },
     {
       "id": "kof_div_seven_beta",
+      "author": "kof",
       "label": "div_seven_beta (~seventh_wave)",
       "proxy": "seventh_wave",
       "file": "div_seven_beta.scd",
@@ -2935,6 +7580,7 @@
     },
     {
       "id": "kof_jitro",
+      "author": "kof",
       "label": "jitro (~atmo)",
       "proxy": "atmo",
       "file": "jitro.scd",
@@ -2943,7 +7589,7 @@
       "tempo": 1.5,
       "spread": 0.5,
       "amp": 0.35,
-      "bytes": 8424,
+      "bytes": 8420,
       "ugens": [
         "Compander",
         "DelayN",
@@ -2957,6 +7603,7 @@
     },
     {
       "id": "kof_pau2",
+      "author": "kof",
       "label": "pau2 (~one)",
       "proxy": "one",
       "file": "pau2.scd",
@@ -2974,6 +7621,7 @@
     },
     {
       "id": "kof_strange_meetings",
+      "author": "kof",
       "label": "strange_meetings (~one)",
       "proxy": "one",
       "file": "strange_meetings.scd",
@@ -2991,6 +7639,7 @@
     },
     {
       "id": "kof_today",
+      "author": "kof",
       "label": "today (~one)",
       "proxy": "one",
       "file": "today.scd",
@@ -3014,6 +7663,7 @@
     },
     {
       "id": "kof_luhacovic",
+      "author": "kof",
       "label": "luhacovic (~two)",
       "proxy": "two",
       "file": "luhacovic.scd",
@@ -3037,6 +7687,7 @@
     },
     {
       "id": "kof_klang",
+      "author": "kof",
       "label": "klang (~one)",
       "proxy": "one",
       "file": "klang.scd",
@@ -3060,6 +7711,7 @@
     },
     {
       "id": "kof_synchro",
+      "author": "kof",
       "label": "synchro (~one)",
       "proxy": "one",
       "file": "synchro.scd",
@@ -3082,6 +7734,7 @@
     },
     {
       "id": "kof_polyformat",
+      "author": "kof",
       "label": "polyformat",
       "proxy": "polyformat",
       "file": "polyformat.scd",
@@ -3105,6 +7758,7 @@
     },
     {
       "id": "kof_deep_awake",
+      "author": "kof",
       "label": "deep_awake (~puls)",
       "proxy": "puls",
       "file": "deep_awake.scd",
@@ -3128,6 +7782,7 @@
     },
     {
       "id": "kof_dustAndBandpass",
+      "author": "kof",
       "label": "dustAndBandpass (~simple)",
       "proxy": "simple",
       "file": "dustAndBandpass.scd",
@@ -3151,6 +7806,7 @@
     },
     {
       "id": "kof_2017_noiseSaw_0146",
+      "author": "kof",
       "label": "~noiseSaw",
       "proxy": "noiseSaw",
       "file": "1501340146_Jul29_Sat_kof17.scd",
@@ -3174,6 +7830,7 @@
     },
     {
       "id": "kof_2017_one_7413",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1501357413_Jul29_Sat_kof17.scd",
@@ -3192,6 +7849,7 @@
     },
     {
       "id": "kof_midiNotes",
+      "author": "kof",
       "label": "midiNotes (~beep)",
       "proxy": "beep",
       "file": "midiNotes.scd",
@@ -3209,6 +7867,7 @@
     },
     {
       "id": "kof_2017_voice_9987",
+      "author": "kof",
       "label": "~voice",
       "proxy": "voice",
       "file": "1501589987_Aug01_Tue_kof17.scd",
@@ -3227,6 +7886,7 @@
     },
     {
       "id": "kof_2017_pulsar_1273",
+      "author": "kof",
       "label": "~pulsar",
       "proxy": "pulsar",
       "file": "1502051273_Aug06_Sun_kof17.scd",
@@ -3243,7 +7903,31 @@
       "featured": false
     },
     {
+      "id": "kof_ostopowitz",
+      "author": "kof",
+      "label": "ostopowitz (~hasher)",
+      "proxy": "hasher",
+      "file": "ostopowitz.scd",
+      "date": "2017-09-03",
+      "year": "2017",
+      "tempo": 2.0,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 40978,
+      "ugens": [
+        "CombN",
+        "LFTri",
+        "Pulse",
+        "Select",
+        "SinOsc",
+        "VarSaw",
+        "XFade2"
+      ],
+      "featured": false
+    },
+    {
       "id": "kof_cents",
+      "author": "kof",
       "label": "cents (~one)",
       "proxy": "one",
       "file": "cents.scd",
@@ -3264,6 +7948,7 @@
     },
     {
       "id": "kof_2017_rara_1815",
+      "author": "kof",
       "label": "~rara",
       "proxy": "rara",
       "file": "1504971815_Sep09_Sat_kof17.scd",
@@ -3281,6 +7966,7 @@
     },
     {
       "id": "kof_fibFreq",
+      "author": "kof",
       "label": "fibFreq (~one)",
       "proxy": "one",
       "file": "fibFreq.scd",
@@ -3304,6 +7990,7 @@
     },
     {
       "id": "kof_2017_dust_3737",
+      "author": "kof",
       "label": "~dust",
       "proxy": "dust",
       "file": "1507163737_Oct05_Thu_kof17.scd",
@@ -3327,6 +8014,7 @@
     },
     {
       "id": "kof_compositions",
+      "author": "kof",
       "label": "compositions (~one)",
       "proxy": "one",
       "file": "compositions.scd",
@@ -3344,6 +8032,7 @@
     },
     {
       "id": "kof_geneve",
+      "author": "kof",
       "label": "geneve (~one)",
       "proxy": "one",
       "file": "geneve.scd",
@@ -3360,6 +8049,7 @@
     },
     {
       "id": "kof_workshop",
+      "author": "kof",
       "label": "workshop (~one)",
       "proxy": "one",
       "file": "workshop.scd",
@@ -3383,6 +8073,7 @@
     },
     {
       "id": "kof_2017_sel_2589",
+      "author": "kof",
       "label": "~sel",
       "proxy": "sel",
       "file": "1508102589_Oct15_Sun_kof17.scd",
@@ -3399,6 +8090,7 @@
     },
     {
       "id": "kof_2017_one_8155",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1508188155_Oct16_Mon_kof17.scd",
@@ -3415,6 +8107,7 @@
     },
     {
       "id": "kof_switcherChain",
+      "author": "kof",
       "label": "switcherChain (~sel1)",
       "proxy": "sel1",
       "file": "switcherChain.scd",
@@ -3431,6 +8124,7 @@
     },
     {
       "id": "kof_2017_ignorants_8182",
+      "author": "kof",
       "label": "~ignorants",
       "proxy": "ignorants",
       "file": "1510358182_Nov11_Sat_kof17.scd",
@@ -3448,6 +8142,7 @@
     },
     {
       "id": "kof_2017_one_6621",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1510936621_Nov17_Fri_kof17.scd",
@@ -3464,6 +8159,7 @@
     },
     {
       "id": "kof_2017_one_6768",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1510936768_Nov17_Fri_kof17.scd",
@@ -3472,7 +8168,7 @@
       "tempo": 1.5,
       "spread": 0.5,
       "amp": 0.35,
-      "bytes": 25686,
+      "bytes": 25696,
       "ugens": [
         "AllpassN",
         "CombN",
@@ -3484,6 +8180,7 @@
     },
     {
       "id": "kof_2017_one_1476",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1510941476_Nov17_Fri_kof17.scd",
@@ -3492,7 +8189,7 @@
       "tempo": 2.17,
       "spread": 0.5,
       "amp": 0.35,
-      "bytes": 28503,
+      "bytes": 27269,
       "ugens": [
         "AllpassN",
         "CombN",
@@ -3507,6 +8204,7 @@
     },
     {
       "id": "kof_2017_one_2712",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1511182712_Nov20_Mon_kof17.scd",
@@ -3526,6 +8224,7 @@
     },
     {
       "id": "kof_2017_bbb_1457",
+      "author": "kof",
       "label": "~bbb",
       "proxy": "bbb",
       "file": "1511711457_Nov26_Sun_kof17.scd",
@@ -3546,6 +8245,7 @@
     },
     {
       "id": "kof_beatTracker",
+      "author": "kof",
       "label": "beatTracker (~one)",
       "proxy": "one",
       "file": "beatTracker.scd",
@@ -3565,6 +8265,7 @@
     },
     {
       "id": "kof_2018_abs_4712",
+      "author": "kof",
       "label": "~abs",
       "proxy": "abs",
       "file": "1514844712_Jan01_Mon_kof18.scd",
@@ -3582,6 +8283,7 @@
     },
     {
       "id": "kof_tempo_tap",
+      "author": "kof",
       "label": "tempo_tap (~beep)",
       "proxy": "beep",
       "file": "tempo_tap.scd",
@@ -3599,6 +8301,7 @@
     },
     {
       "id": "kof_prime_modulos_3",
+      "author": "kof",
       "label": "prime_modulos_3 (~once)",
       "proxy": "once",
       "file": "prime_modulos_3.scd",
@@ -3622,6 +8325,7 @@
     },
     {
       "id": "kof_prime_modulos_4",
+      "author": "kof",
       "label": "prime_modulos_4 (~once2)",
       "proxy": "once2",
       "file": "prime_modulos_4.scd",
@@ -3644,7 +8348,26 @@
       "featured": false
     },
     {
+      "id": "kof_testTeletype",
+      "author": "kof",
+      "label": "testTeletype (~simple)",
+      "proxy": "simple",
+      "file": "testTeletype.scd",
+      "date": "2018-01-13",
+      "year": "2018",
+      "tempo": 2.0,
+      "spread": 0.5,
+      "amp": 0.35,
+      "bytes": 467,
+      "ugens": [
+        "Pulse",
+        "SinOsc"
+      ],
+      "featured": false
+    },
+    {
       "id": "kof_2018_ticky_9336",
+      "author": "kof",
       "label": "~ticky",
       "proxy": "ticky",
       "file": "1516319336_Jan19_Fri_kof18.scd",
@@ -3665,6 +8388,7 @@
     },
     {
       "id": "kof_2018_tricking_9239",
+      "author": "kof",
       "label": "~tricking",
       "proxy": "tricking",
       "file": "1517669239_Feb03_Sat_kof18.scd",
@@ -3682,6 +8406,7 @@
     },
     {
       "id": "kof_2018_bit_0968",
+      "author": "kof",
       "label": "~bit",
       "proxy": "bit",
       "file": "1517790968_Feb05_Mon_kof18.scd",
@@ -3698,6 +8423,7 @@
     },
     {
       "id": "kof_2018_one_5027",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1518235027_Feb10_Sat_kof18.scd",
@@ -3715,6 +8441,7 @@
     },
     {
       "id": "kof_freedom_check",
+      "author": "kof",
       "label": "freedom_check (~one)",
       "proxy": "one",
       "file": "freedom_check.scd",
@@ -3732,6 +8459,7 @@
     },
     {
       "id": "kof_2018_circa_2423",
+      "author": "kof",
       "label": "~circa",
       "proxy": "circa",
       "file": "1519362423_Feb23_Fri_kof18.scd",
@@ -3748,6 +8476,7 @@
     },
     {
       "id": "kof_2018_scheduled_8519",
+      "author": "kof",
       "label": "~scheduled",
       "proxy": "scheduled",
       "file": "1519468519_Feb24_Sat_kof18.scd",
@@ -3765,6 +8494,7 @@
     },
     {
       "id": "kof_2018_testing_git_8801",
+      "author": "kof",
       "label": "~testing_git",
       "proxy": "testing_git",
       "file": "1519468801_Feb24_Sat_kof18.scd",
@@ -3781,6 +8511,7 @@
     },
     {
       "id": "kof_2018_cingrlatko_9945",
+      "author": "kof",
       "label": "~cingrlatko",
       "proxy": "cingrlatko",
       "file": "1520109945_Mar03_Sat_kof18.scd",
@@ -3798,6 +8529,7 @@
     },
     {
       "id": "kof_2018_reborn_1942",
+      "author": "kof",
       "label": "~reborn",
       "proxy": "reborn",
       "file": "1520091942_Mar03_Sat_kof18.scd",
@@ -3815,6 +8547,7 @@
     },
     {
       "id": "kof_2018_one_1282",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1520781282_Mar11_Sun_kof18.scd",
@@ -3831,6 +8564,7 @@
     },
     {
       "id": "kof_2018_low_6055",
+      "author": "kof",
       "label": "~low",
       "proxy": "low",
       "file": "1523176055_Apr08_Sun_kof18.scd",
@@ -3850,6 +8584,7 @@
     },
     {
       "id": "kof_2018_test_2016",
+      "author": "kof",
       "label": "~test",
       "proxy": "test",
       "file": "1523822016_Apr15_Sun_kof18.scd",
@@ -3868,6 +8603,7 @@
     },
     {
       "id": "kof_2018_one_0121",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1525040121_Apr30_Mon_kof18.scd",
@@ -3891,6 +8627,7 @@
     },
     {
       "id": "kof_2018_one_9463",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1525159463_May01_Tue_kof18.scd",
@@ -3911,6 +8648,7 @@
     },
     {
       "id": "kof_2018_one_7113",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1525267113_May02_Wed_kof18.scd",
@@ -3929,6 +8667,7 @@
     },
     {
       "id": "kof_2018_one_7634",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1525337634_May03_Thu_kof18.scd",
@@ -3946,6 +8685,7 @@
     },
     {
       "id": "kof_2018_one_8277",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1525618277_May06_Sun_kof18.scd",
@@ -3964,6 +8704,7 @@
     },
     {
       "id": "kof_2018_one_5497",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1527325497_May26_Sat_kof18.scd",
@@ -3985,6 +8726,7 @@
     },
     {
       "id": "kof_2018_one_0616",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1527760616_May31_Thu_kof18.scd",
@@ -4002,6 +8744,7 @@
     },
     {
       "id": "kof_2018_one_8785",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1528318785_Jun06_Wed_kof18.scd",
@@ -4025,6 +8768,7 @@
     },
     {
       "id": "kof_2018_one_3525",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1528383525_Jun07_Thu_kof18.scd",
@@ -4042,6 +8786,7 @@
     },
     {
       "id": "kof_2018_one_0179",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1528390179_Jun07_Thu_kof18.scd",
@@ -4059,6 +8804,7 @@
     },
     {
       "id": "kof_2018_oneone_1611",
+      "author": "kof",
       "label": "~oneone",
       "proxy": "oneone",
       "file": "1528501611_Jun09_Sat_kof18.scd",
@@ -4076,6 +8822,7 @@
     },
     {
       "id": "kof_switcherDox",
+      "author": "kof",
       "label": "switcherDox (~one)",
       "proxy": "one",
       "file": "switcherDox.scd",
@@ -4093,6 +8840,7 @@
     },
     {
       "id": "kof_2018_one_1656",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1529171656_Jun16_Sat_kof18.scd",
@@ -4116,6 +8864,7 @@
     },
     {
       "id": "kof_2018_one_8825",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1529348825_Jun18_Mon_kof18.scd",
@@ -4124,7 +8873,7 @@
       "tempo": 2.0,
       "spread": 0.5,
       "amp": 0.35,
-      "bytes": 5571,
+      "bytes": 5563,
       "ugens": [
         "BPF",
         "BrownNoise",
@@ -4139,6 +8888,7 @@
     },
     {
       "id": "kof_2018_one_3523",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1529753523_Jun23_Sat_kof18.scd",
@@ -4162,6 +8912,7 @@
     },
     {
       "id": "kof_2018_one_0233",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1531080233_Jul08_Sun_kof18.scd",
@@ -4185,6 +8936,7 @@
     },
     {
       "id": "kof_2018_one_6452",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1531496452_Jul13_Fri_kof18.scd",
@@ -4208,6 +8960,7 @@
     },
     {
       "id": "kof_2018_test_5159",
+      "author": "kof",
       "label": "~test",
       "proxy": "test",
       "file": "1531515159_Jul13_Fri_kof18.scd",
@@ -4231,6 +8984,7 @@
     },
     {
       "id": "kof_2018_larpa_8990",
+      "author": "kof",
       "label": "~larpa",
       "proxy": "larpa",
       "file": "1531618990_Jul15_Sun_kof18.scd",
@@ -4249,6 +9003,7 @@
     },
     {
       "id": "kof_2018_asd_1947",
+      "author": "kof",
       "label": "~asd",
       "proxy": "asd",
       "file": "1532521947_Jul25_Wed_kof18.scd",
@@ -4272,6 +9027,7 @@
     },
     {
       "id": "kof_2018_one_5119",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1532625119_Jul26_Thu_kof18.scd",
@@ -4288,6 +9044,7 @@
     },
     {
       "id": "kof_2018_one_3623",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1532803623_Jul28_Sat_kof18.scd",
@@ -4310,6 +9067,7 @@
     },
     {
       "id": "kof_2018_highDetune_8560",
+      "author": "kof",
       "label": "~highDetune",
       "proxy": "highDetune",
       "file": "1533318560_Aug03_Fri_kof18.scd",
@@ -4331,6 +9089,7 @@
     },
     {
       "id": "kof_2018_kick_6100",
+      "author": "kof",
       "label": "~kick",
       "proxy": "kick",
       "file": "1533926100_Aug10_Fri_kof18.scd",
@@ -4354,6 +9113,7 @@
     },
     {
       "id": "kof_2018_one_2146",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1534022146_Aug11_Sat_kof18.scd",
@@ -4373,6 +9133,7 @@
     },
     {
       "id": "kof_2018_writer_0274",
+      "author": "kof",
       "label": "~writer",
       "proxy": "writer",
       "file": "1533980274_Aug11_Sat_kof18.scd",
@@ -4381,7 +9142,7 @@
       "tempo": 1.5,
       "spread": 0.5,
       "amp": 0.35,
-      "bytes": 39787,
+      "bytes": 39711,
       "ugens": [
         "AllpassC",
         "Compander",
@@ -4395,6 +9156,7 @@
     },
     {
       "id": "kof_2018_atanInv_2006",
+      "author": "kof",
       "label": "~atanInv",
       "proxy": "atanInv",
       "file": "1535352006_Aug27_Mon_kof18.scd",
@@ -4418,6 +9180,7 @@
     },
     {
       "id": "kof_2018_dart_6698",
+      "author": "kof",
       "label": "~dart",
       "proxy": "dart",
       "file": "1536786698_Sep12_Wed_kof18.scd",
@@ -4436,6 +9199,7 @@
     },
     {
       "id": "kof_2018_one_3710",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1539193710_Oct10_Wed_kof18.scd",
@@ -4459,6 +9223,7 @@
     },
     {
       "id": "kof_2018_one_4861",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1540664861_Oct27_Sat_kof18.scd",
@@ -4476,6 +9241,7 @@
     },
     {
       "id": "kof_2018_a_2881",
+      "author": "kof",
       "label": "~a",
       "proxy": "a",
       "file": "1542592881_Nov19_Mon_kof18.scd",
@@ -4494,6 +9260,7 @@
     },
     {
       "id": "kof_2018_aa_4575",
+      "author": "kof",
       "label": "~aa",
       "proxy": "aa",
       "file": "1542834575_Nov21_Wed_kof18.scd",
@@ -4510,6 +9277,7 @@
     },
     {
       "id": "kof_2018_ode_0312",
+      "author": "kof",
       "label": "~ode",
       "proxy": "ode",
       "file": "1542950312_Nov23_Fri_kof18.scd",
@@ -4527,6 +9295,7 @@
     },
     {
       "id": "kof_2018_snth_1134",
+      "author": "kof",
       "label": "~snth",
       "proxy": "snth",
       "file": "1543081134_Nov24_Sat_kof18.scd",
@@ -4548,6 +9317,7 @@
     },
     {
       "id": "kof_2018_reco_7501",
+      "author": "kof",
       "label": "~reco",
       "proxy": "reco",
       "file": "1544637501_Dec12_Wed_kof18.scd",
@@ -4565,6 +9335,7 @@
     },
     {
       "id": "kof_2dFieldVosc",
+      "author": "kof",
       "label": "2dFieldVosc (~one)",
       "proxy": "one",
       "file": "2dFieldVosc.scd",
@@ -4586,6 +9357,7 @@
     },
     {
       "id": "kof_2019_one_6644",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1547586644_Jan15_Tue_kof19.scd",
@@ -4609,6 +9381,7 @@
     },
     {
       "id": "kof_asd",
+      "author": "kof",
       "label": "asd (~one)",
       "proxy": "one",
       "file": "asd.scd",
@@ -4632,6 +9405,7 @@
     },
     {
       "id": "kof_2019_one_5274",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1552775274_Mar16_Sat_kof19.scd",
@@ -4648,6 +9422,7 @@
     },
     {
       "id": "kof_2019_one2_5274",
+      "author": "kof",
       "label": "~one2",
       "proxy": "one2",
       "file": "1553795274_Mar28_Thu_kof19.scd",
@@ -4666,6 +9441,7 @@
     },
     {
       "id": "kof_2019_one_4412",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1555094412_Apr12_Fri_kof19.scd",
@@ -4689,6 +9465,7 @@
     },
     {
       "id": "kof_2019_puls_9821",
+      "author": "kof",
       "label": "~puls",
       "proxy": "puls",
       "file": "1555359821_Apr15_Mon_kof19.scd",
@@ -4707,6 +9484,7 @@
     },
     {
       "id": "kof_2019_one_7561",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1555527561_Apr17_Wed_kof19.scd",
@@ -4724,6 +9502,7 @@
     },
     {
       "id": "kof_2019_one_8467",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1556468467_Apr28_Sun_kof19.scd",
@@ -4741,6 +9520,7 @@
     },
     {
       "id": "kof_2019_a_5725",
+      "author": "kof",
       "label": "~a",
       "proxy": "a",
       "file": "1558375725_May20_Mon_kof19.scd",
@@ -4759,6 +9539,7 @@
     },
     {
       "id": "kof_2019_litmus_3548",
+      "author": "kof",
       "label": "~litmus",
       "proxy": "litmus",
       "file": "1558383548_May20_Mon_kof19.scd",
@@ -4779,6 +9560,7 @@
     },
     {
       "id": "kof_2019_one_8549",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1558378549_May20_Mon_kof19.scd",
@@ -4798,6 +9580,7 @@
     },
     {
       "id": "kof_2019_one_7890",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1559417890_Jun01_Sat_kof19.scd",
@@ -4820,6 +9603,7 @@
     },
     {
       "id": "kof_2019_one_9918",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1559599918_Jun04_Tue_kof19.scd",
@@ -4843,6 +9627,7 @@
     },
     {
       "id": "kof_2019_saw_4091",
+      "author": "kof",
       "label": "~saw",
       "proxy": "saw",
       "file": "1560694091_Jun16_Sun_kof19.scd",
@@ -4865,6 +9650,7 @@
     },
     {
       "id": "kof_2019_one_1645",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1561381645_Jun24_Mon_kof19.scd",
@@ -4883,6 +9669,7 @@
     },
     {
       "id": "kof_nagraCompensator",
+      "author": "kof",
       "label": "nagraCompensator (~pilot)",
       "proxy": "pilot",
       "file": "nagraCompensator.scd",
@@ -4899,6 +9686,7 @@
     },
     {
       "id": "kof_2019_one_6935",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1563796935_Jul22_Mon_kof19.scd",
@@ -4915,6 +9703,7 @@
     },
     {
       "id": "kof_2019_one_0028",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1563880028_Jul23_Tue_kof19.scd",
@@ -4938,6 +9727,7 @@
     },
     {
       "id": "kof_2019_one_4051",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1563904051_Jul23_Tue_kof19.scd",
@@ -4957,6 +9747,7 @@
     },
     {
       "id": "kof_2019_drive_9428",
+      "author": "kof",
       "label": "~drive",
       "proxy": "drive",
       "file": "1565669428_Aug13_Tue_kof19.scd",
@@ -4975,6 +9766,7 @@
     },
     {
       "id": "kof_2019_one_2719",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1566132719_Aug18_Sun_kof19.scd",
@@ -4996,6 +9788,7 @@
     },
     {
       "id": "kof_2019_one_7014",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1568157014_Sep11_Wed_kof19.scd",
@@ -5012,6 +9805,7 @@
     },
     {
       "id": "kof_2019_one_0693",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1568490693_Sep14_Sat_kof19.scd",
@@ -5035,6 +9829,7 @@
     },
     {
       "id": "kof_2019_one_3620",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1569053620_Sep21_Sat_kof19.scd",
@@ -5058,6 +9853,7 @@
     },
     {
       "id": "kof_2019_one_5002",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1569675002_Sep28_Sat_kof19.scd",
@@ -5078,6 +9874,7 @@
     },
     {
       "id": "kof_2019_one_5630",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1569875630_Sep30_Mon_kof19.scd",
@@ -5101,6 +9898,7 @@
     },
     {
       "id": "kof_2019_one_0772",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1573330772_Nov09_Sat_kof19.scd",
@@ -5121,6 +9919,7 @@
     },
     {
       "id": "kof_hol",
+      "author": "kof",
       "label": "hol (~one)",
       "proxy": "one",
       "file": "hol.scd",
@@ -5140,6 +9939,7 @@
     },
     {
       "id": "kof_2019_one_8466",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1574488466_Nov23_Sat_kof19.scd",
@@ -5159,6 +9959,7 @@
     },
     {
       "id": "kof_2019_glasses_1441",
+      "author": "kof",
       "label": "~glasses",
       "proxy": "glasses",
       "file": "1575071441_Nov30_Sat_kof19.scd",
@@ -5176,6 +9977,7 @@
     },
     {
       "id": "kof_2019_lr_1278",
+      "author": "kof",
       "label": "~lr",
       "proxy": "lr",
       "file": "1575211278_Dec01_Sun_kof19.scd",
@@ -5193,6 +9995,7 @@
     },
     {
       "id": "kof_2019_saw_1233",
+      "author": "kof",
       "label": "~saw",
       "proxy": "saw",
       "file": "1576071233_Dec11_Wed_kof19.scd",
@@ -5212,6 +10015,7 @@
     },
     {
       "id": "kof_2020_one_7422",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1578767422_Jan11_Sat_kof20.scd",
@@ -5229,6 +10033,7 @@
     },
     {
       "id": "kof_2020_one_6890",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1579096890_Jan15_Wed_kof20.scd",
@@ -5248,6 +10053,7 @@
     },
     {
       "id": "kof_2020_one_0908",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1580600908_Feb02_Sun_kof20.scd",
@@ -5267,6 +10073,7 @@
     },
     {
       "id": "kof_2020_four_3444",
+      "author": "kof",
       "label": "~four",
       "proxy": "four",
       "file": "1581283444_Feb09_Sun_kof20.scd",
@@ -5286,6 +10093,7 @@
     },
     {
       "id": "kof_today2",
+      "author": "kof",
       "label": "today2 (~a)",
       "proxy": "a",
       "file": "today2.scd",
@@ -5309,6 +10117,7 @@
     },
     {
       "id": "kof_2020_one_1306",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1582021306_Feb18_Tue_kof20.scd",
@@ -5326,6 +10135,7 @@
     },
     {
       "id": "kof_astralUnit3",
+      "author": "kof",
       "label": "astralUnit3 (~three)",
       "proxy": "three",
       "file": "astralUnit3.scd",
@@ -5342,6 +10152,7 @@
     },
     {
       "id": "kof_2020_dron_4487",
+      "author": "kof",
       "label": "~dron",
       "proxy": "dron",
       "file": "1584464487_Mar17_Tue_kof20.scd",
@@ -5363,6 +10174,7 @@
     },
     {
       "id": "kof_2020_one_6332",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1584576332_Mar19_Thu_kof20.scd",
@@ -5383,6 +10195,7 @@
     },
     {
       "id": "kof_2020_tunelog_7321",
+      "author": "kof",
       "label": "~tunelog",
       "proxy": "tunelog",
       "file": "1584577321_Mar19_Thu_kof20.scd",
@@ -5406,6 +10219,7 @@
     },
     {
       "id": "kof_2020_asus_googles_test_3199",
+      "author": "kof",
       "label": "~asus_googles_test",
       "proxy": "asus_googles_test",
       "file": "1585783199_Apr02_Thu_kof20.scd",
@@ -5422,6 +10236,7 @@
     },
     {
       "id": "kof_2020_one_3776",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1585753776_Apr01_Wed_kof20.scd",
@@ -5438,6 +10253,7 @@
     },
     {
       "id": "kof_2020_test_1385",
+      "author": "kof",
       "label": "~test",
       "proxy": "test",
       "file": "1585901385_Apr03_Fri_kof20.scd",
@@ -5454,6 +10270,7 @@
     },
     {
       "id": "kof_2020_one_1002",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1598941002_Sep01_Tue_kof20.scd",
@@ -5473,6 +10290,7 @@
     },
     {
       "id": "kof_2020_one_0690",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1602140690_Oct08_Thu_kof20.scd",
@@ -5494,6 +10312,7 @@
     },
     {
       "id": "kof_2020_one_4182",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1603904182_Oct28_Wed_kof20.scd",
@@ -5516,6 +10335,7 @@
     },
     {
       "id": "kof_2020_pulse_0203",
+      "author": "kof",
       "label": "~pulse",
       "proxy": "pulse",
       "file": "1605370203_Nov14_Sat_kof20.scd",
@@ -5535,6 +10355,7 @@
     },
     {
       "id": "kof_2020_one_9091",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1606299091_Nov25_Wed_kof20.scd",
@@ -5553,6 +10374,7 @@
     },
     {
       "id": "kof_2021_one_1124",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1609621124_Jan02_Sat_kof21.scd",
@@ -5571,6 +10393,7 @@
     },
     {
       "id": "kof_2021_one_3681",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1610223681_Jan09_Sat_kof21.scd",
@@ -5589,6 +10412,7 @@
     },
     {
       "id": "kof_2021_lf_4199",
+      "author": "kof",
       "label": "~lf",
       "proxy": "lf",
       "file": "1612434199_Feb04_Thu_kof21.scd",
@@ -5607,6 +10431,7 @@
     },
     {
       "id": "kof_2021_one_2957",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1614792957_Mar03_Wed_kof21.scd",
@@ -5625,6 +10450,7 @@
     },
     {
       "id": "kof_2021_one_9749",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1615229749_Mar08_Mon_kof21.scd",
@@ -5645,6 +10471,7 @@
     },
     {
       "id": "kof_nevim",
+      "author": "kof",
       "label": "nevim (~a)",
       "proxy": "a",
       "file": "nevim.scd",
@@ -5665,6 +10492,7 @@
     },
     {
       "id": "kof_2021_one_9732",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1615629732_Mar13_Sat_kof21.scd",
@@ -5684,6 +10512,7 @@
     },
     {
       "id": "kof_2021_one_7836",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1616247836_Mar20_Sat_kof21.scd",
@@ -5701,6 +10530,7 @@
     },
     {
       "id": "kof_2021_one_8302",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1616528302_Mar23_Tue_kof21.scd",
@@ -5718,6 +10548,7 @@
     },
     {
       "id": "kof_2021_harmonics_3513",
+      "author": "kof",
       "label": "~harmonics",
       "proxy": "harmonics",
       "file": "1616603513_Mar24_Wed_kof21.scd",
@@ -5735,6 +10566,7 @@
     },
     {
       "id": "kof_2021_one_7472",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1616787472_Mar26_Fri_kof21.scd",
@@ -5757,6 +10589,7 @@
     },
     {
       "id": "kof_2021_one_6239",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1617386239_Apr02_Fri_kof21.scd",
@@ -5775,6 +10608,7 @@
     },
     {
       "id": "kof_2021_one_3441",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1628533441_srp09_Po_kof21.scd",
@@ -5792,6 +10626,7 @@
     },
     {
       "id": "kof_2021_dry_6497",
+      "author": "kof",
       "label": "~dry",
       "proxy": "dry",
       "file": "1628786497_srp12_Čt_kof21.scd",
@@ -5808,6 +10643,7 @@
     },
     {
       "id": "kof_2021_one_1257",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1633201257_Oct02_Sat_kof21.scd",
@@ -5825,6 +10661,7 @@
     },
     {
       "id": "kof_2021_one_7434",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1633547434_Oct06_Wed_kof21.scd",
@@ -5841,6 +10678,7 @@
     },
     {
       "id": "kof_2021_one_7245",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1637587245_Nov22_Mon_kof21.scd",
@@ -5857,6 +10695,7 @@
     },
     {
       "id": "kof_2021_one_6013",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1637606013_Nov22_Mon_kof21.scd",
@@ -5880,6 +10719,7 @@
     },
     {
       "id": "kof_2021_one_6723",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1638126723_Nov28_Sun_kof21.scd",
@@ -5902,6 +10742,7 @@
     },
     {
       "id": "kof_2021_player_6094",
+      "author": "kof",
       "label": "~player",
       "proxy": "player",
       "file": "1638716094_Dec05_Sun_kof21.scd",
@@ -5925,6 +10766,7 @@
     },
     {
       "id": "kof_2021_one_1051",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1639771051_Dec17_Fri_kof21.scd",
@@ -5944,6 +10786,7 @@
     },
     {
       "id": "kof_2021_one_0537",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1640790537_Dec29_Wed_kof21.scd",
@@ -5965,6 +10808,7 @@
     },
     {
       "id": "kof_2022_one_9241",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1642779241_Jan21_Fri_kof22.scd",
@@ -5988,6 +10832,7 @@
     },
     {
       "id": "kof_2022_one_0389",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1644090389_Feb05_Sat_kof22.scd",
@@ -6004,6 +10849,7 @@
     },
     {
       "id": "kof_2022_one_7599",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1644927599_Feb15_Tue_kof22.scd",
@@ -6020,6 +10866,7 @@
     },
     {
       "id": "kof_2022_one_6834",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1644936834_Feb15_Tue_kof22.scd",
@@ -6036,6 +10883,7 @@
     },
     {
       "id": "kof_2022_one_9402",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1645559402_Feb22_Tue_kof22.scd",
@@ -6052,6 +10900,7 @@
     },
     {
       "id": "kof_2022_one_3614",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1646213614_Mar02_Wed_kof22.scd",
@@ -6073,6 +10922,7 @@
     },
     {
       "id": "kof_2022_one_2595",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1647182595_Mar13_Sun_kof22.scd",
@@ -6089,6 +10939,7 @@
     },
     {
       "id": "kof_2022_one_5911",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1647425911_Mar16_Wed_kof22.scd",
@@ -6109,6 +10960,7 @@
     },
     {
       "id": "kof_2022_one_1814",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1647431814_Mar16_Wed_kof22.scd",
@@ -6129,6 +10981,7 @@
     },
     {
       "id": "kof_2022_one_2840",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1650232840_Apr18_Mon_kof22.scd",
@@ -6146,6 +10999,7 @@
     },
     {
       "id": "kof_2022_one_8968",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1652728968_May16_Mon_kof22.scd",
@@ -6168,6 +11022,7 @@
     },
     {
       "id": "kof_2022_cosmic_3129",
+      "author": "kof",
       "label": "~cosmic",
       "proxy": "cosmic",
       "file": "1655313129_Jun15_Wed_kof22.scd",
@@ -6185,6 +11040,7 @@
     },
     {
       "id": "kof_2022_one_9197",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1656519197_Jun29_Wed_kof22.scd",
@@ -6208,6 +11064,7 @@
     },
     {
       "id": "kof_2022_one_0119",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1657810119_Jul14_Thu_kof22.scd",
@@ -6225,6 +11082,7 @@
     },
     {
       "id": "kof_2022_one_7968",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1658147968_Jul18_Mon_kof22.scd",
@@ -6246,6 +11104,7 @@
     },
     {
       "id": "kof_2022_one_8088",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1664478088_Sep29_Thu_kof22.scd",
@@ -6269,6 +11128,7 @@
     },
     {
       "id": "kof_2022_wiki_9585",
+      "author": "kof",
       "label": "~wiki",
       "proxy": "wiki",
       "file": "1664619585_Oct01_Sat_kof22.scd",
@@ -6291,6 +11151,7 @@
     },
     {
       "id": "kof_2022_one_3007",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1668153007_Nov11_Fri_kof22.scd",
@@ -6309,6 +11170,7 @@
     },
     {
       "id": "kof_primerun",
+      "author": "kof",
       "label": "primerun (~one)",
       "proxy": "one",
       "file": "primerun.scd",
@@ -6332,6 +11194,7 @@
     },
     {
       "id": "kof_2022_test_0823",
+      "author": "kof",
       "label": "~test",
       "proxy": "test",
       "file": "1670880823_Dec12_Mon_kof22.scd",
@@ -6355,6 +11218,7 @@
     },
     {
       "id": "kof_2022_one_1486",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1671961486_Dec25_Sun_kof22.scd",
@@ -6376,6 +11240,7 @@
     },
     {
       "id": "kof_2022_titi_5485",
+      "author": "kof",
       "label": "~titi",
       "proxy": "titi",
       "file": "1672045485_Dec26_Mon_kof22.scd",
@@ -6395,6 +11260,7 @@
     },
     {
       "id": "kof_2022_one_2888",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1672162888_Dec27_Tue_kof22.scd",
@@ -6416,6 +11282,7 @@
     },
     {
       "id": "kof_2022_one_4913",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1672414913_Dec30_Fri_kof22.scd",
@@ -6436,6 +11303,7 @@
     },
     {
       "id": "kof_2023_one_7802",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1672687802_Jan02_Mon_kof23.scd",
@@ -6459,6 +11327,7 @@
     },
     {
       "id": "kof_2023_one_6840",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1673686840_Jan14_Sat_kof23.scd",
@@ -6475,6 +11344,7 @@
     },
     {
       "id": "kof_2023_one_5355",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1674325355_Jan21_Sat_kof23.scd",
@@ -6494,6 +11364,7 @@
     },
     {
       "id": "kof_2023_one_4615",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1675374615_Feb02_Thu_kof23.scd",
@@ -6510,6 +11381,7 @@
     },
     {
       "id": "kof_2023_tritone_6995",
+      "author": "kof",
       "label": "~tritone",
       "proxy": "tritone",
       "file": "1675366995_Feb02_Thu_kof23.scd",
@@ -6533,6 +11405,7 @@
     },
     {
       "id": "kof_2023_twohun_3596",
+      "author": "kof",
       "label": "~twohun",
       "proxy": "twohun",
       "file": "1675443596_Feb03_Fri_kof23.scd",
@@ -6549,6 +11422,7 @@
     },
     {
       "id": "kof_2023_large_0650",
+      "author": "kof",
       "label": "~large",
       "proxy": "large",
       "file": "1676650650_Feb17_Fri_kof23.scd",
@@ -6569,6 +11443,7 @@
     },
     {
       "id": "kof_2023_one_7710",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1678097710_Mar06_Mon_kof23.scd",
@@ -6585,6 +11460,7 @@
     },
     {
       "id": "kof_punktum_23_03_10",
+      "author": "kof",
       "label": "punktum_23_03_10 (~one)",
       "proxy": "one",
       "file": "punktum_23_03_10.scd",
@@ -6604,6 +11480,7 @@
     },
     {
       "id": "kof_punktum_23_03_10_c",
+      "author": "kof",
       "label": "punktum_23_03_10_c (~select)",
       "proxy": "select",
       "file": "punktum_23_03_10_c.scd",
@@ -6624,6 +11501,7 @@
     },
     {
       "id": "kof_2023_overtones_8069",
+      "author": "kof",
       "label": "~overtones",
       "proxy": "overtones",
       "file": "1678738069_Mar13_Mon_kof23.scd",
@@ -6647,6 +11525,7 @@
     },
     {
       "id": "kof_2023_unity_8745",
+      "author": "kof",
       "label": "~unity",
       "proxy": "unity",
       "file": "1679148745_Mar18_Sat_kof23.scd",
@@ -6669,6 +11548,7 @@
     },
     {
       "id": "kof_2023_one_9744",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1685619744_01_06_W22_kof23.scd",
@@ -6690,6 +11570,7 @@
     },
     {
       "id": "kof_harmonics_semitones",
+      "author": "kof",
       "label": "harmonics_semitones (~tone)",
       "proxy": "tone",
       "file": "harmonics_semitones.scd",
@@ -6712,6 +11593,7 @@
     },
     {
       "id": "kof_2023_prga_4893",
+      "author": "kof",
       "label": "~prga",
       "proxy": "prga",
       "file": "1686744893_2023_06_14_W24_kof23.scd",
@@ -6735,6 +11617,7 @@
     },
     {
       "id": "kof_2023_two_2011",
+      "author": "kof",
       "label": "~two",
       "proxy": "two",
       "file": "1686732011_2023_06_14_W24_kof23.scd",
@@ -6758,6 +11641,7 @@
     },
     {
       "id": "kof_2023_one_4892",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1687014892_2023_06_17_W24_kof23.scd",
@@ -6774,6 +11658,7 @@
     },
     {
       "id": "kof_2023_one_3222",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1687533222_2023_06_23_W25_kof23.scd",
@@ -6797,6 +11682,7 @@
     },
     {
       "id": "kof_2023_one_4548",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1687544548_2023_06_23_W25_kof23.scd",
@@ -6815,6 +11701,7 @@
     },
     {
       "id": "kof_2023_one_5607",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1687545607_2023_06_23_W25_kof23.scd",
@@ -6832,6 +11719,7 @@
     },
     {
       "id": "kof_2023_pulse_2693",
+      "author": "kof",
       "label": "~pulse",
       "proxy": "pulse",
       "file": "1687532693_2023_06_23_W25_kof23.scd",
@@ -6849,6 +11737,7 @@
     },
     {
       "id": "kof_2023_luck_6270",
+      "author": "kof",
       "label": "~luck",
       "proxy": "luck",
       "file": "1688316270_2023_07_02_W26_kof23.scd",
@@ -6868,6 +11757,7 @@
     },
     {
       "id": "kof_2023_one_3726",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1688833726_2023_07_08_W27_kof23.scd",
@@ -6891,6 +11781,7 @@
     },
     {
       "id": "kof_2023_one_1201",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1689441201_2023_07_15_W28_kof23.scd",
@@ -6911,6 +11802,7 @@
     },
     {
       "id": "kof_2023_one_6784",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1689496784_2023_07_16_W28_kof23.scd",
@@ -6931,6 +11823,7 @@
     },
     {
       "id": "kof_2023_one_0234",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1689860234_2023_07_20_W29_kof23.scd",
@@ -6951,6 +11844,7 @@
     },
     {
       "id": "kof_2023_one_4808",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1690904808_2023_08_01_W31_kof23.scd",
@@ -6972,6 +11866,7 @@
     },
     {
       "id": "kof_2023_one_8936",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1690908936_2023_08_01_W31_kof23.scd",
@@ -6995,6 +11890,7 @@
     },
     {
       "id": "kof_2023_one_2480",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1692812480_2023_08_23_W34_kof23.scd",
@@ -7012,6 +11908,7 @@
     },
     {
       "id": "kof_2023_one_4007",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1693064007_2023_08_26_W34_kof23.scd",
@@ -7035,6 +11932,7 @@
     },
     {
       "id": "kof_2023_one_9216",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1694119216_2023_09_07_W36_kof23.scd",
@@ -7058,6 +11956,7 @@
     },
     {
       "id": "kof_2023_swipe_0006",
+      "author": "kof",
       "label": "~swipe",
       "proxy": "swipe",
       "file": "1694800006_2023_09_15_W37_kof23.scd",
@@ -7076,6 +11975,7 @@
     },
     {
       "id": "kof_2023_one_7750",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1695387750_2023_09_22_W38_kof23.scd",
@@ -7099,6 +11999,7 @@
     },
     {
       "id": "kof_2023_zero_1768",
+      "author": "kof",
       "label": "~zero",
       "proxy": "zero",
       "file": "1702761768_2023_12_16_W50_kof23.scd",
@@ -7117,6 +12018,7 @@
     },
     {
       "id": "kof_2023_one_2386",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1703192386_2023_12_21_W51_kof23.scd",
@@ -7140,6 +12042,7 @@
     },
     {
       "id": "kof_2024_one_8549",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1704128549_2024_01_01_W01_kof24.scd",
@@ -7157,6 +12060,7 @@
     },
     {
       "id": "kof_2024_lala_0805",
+      "author": "kof",
       "label": "~lala",
       "proxy": "lala",
       "file": "1704990805_2024_01_11_W02_kof24.scd",
@@ -7176,6 +12080,7 @@
     },
     {
       "id": "kof_2024_one_4895",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1705224895_2024_01_14_W02_kof24.scd",
@@ -7194,6 +12099,7 @@
     },
     {
       "id": "kof_2024_one_9648",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1706359648_2024_01_27_W04_kof24.scd",
@@ -7217,6 +12123,7 @@
     },
     {
       "id": "kof_2024_water_7207",
+      "author": "kof",
       "label": "~water",
       "proxy": "water",
       "file": "1708417207_2024_02_20_W08_kof24.scd",
@@ -7240,6 +12147,7 @@
     },
     {
       "id": "kof_2024_one_8518",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1709318518_2024_03_01_W09_kof24.scd",
@@ -7257,6 +12165,7 @@
     },
     {
       "id": "kof_2024_pulse_6270",
+      "author": "kof",
       "label": "~pulse",
       "proxy": "pulse",
       "file": "1711216270_2024_03_23_W12_kof24.scd",
@@ -7273,6 +12182,7 @@
     },
     {
       "id": "kof_zaboSynth",
+      "author": "kof",
       "label": "zaboSynth (~water)",
       "proxy": "water",
       "file": "zaboSynth.scd",
@@ -7296,6 +12206,7 @@
     },
     {
       "id": "kof_2024_one_6454",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1712136454_2024_04_03_W14_kof24.scd",
@@ -7312,6 +12223,7 @@
     },
     {
       "id": "kof_2024_one_2167",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1712162167_2024_04_03_W14_kof24.scd",
@@ -7335,6 +12247,7 @@
     },
     {
       "id": "kof_2024_ptnc_5542",
+      "author": "kof",
       "label": "~ptnc",
       "proxy": "ptnc",
       "file": "1713045542_2024_04_13_W15_kof24.scd",
@@ -7353,6 +12266,7 @@
     },
     {
       "id": "kof_2024_earth_2631",
+      "author": "kof",
       "label": "~earth",
       "proxy": "earth",
       "file": "1714422631_2024_04_29_W18_kof24.scd",
@@ -7369,6 +12283,7 @@
     },
     {
       "id": "kof_2024_one_6475",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1714366475_2024_04_29_W18_kof24.scd",
@@ -7386,6 +12301,7 @@
     },
     {
       "id": "kof_2024_centuner_5290",
+      "author": "kof",
       "label": "~centuner",
       "proxy": "centuner",
       "file": "1714735290_2024_05_03_W18_kof24.scd",
@@ -7402,6 +12318,7 @@
     },
     {
       "id": "kof_2024_one_2936",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1716232936_2024_05_20_W21_kof24.scd",
@@ -7422,6 +12339,7 @@
     },
     {
       "id": "kof_2024_one_0421",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1718500421_2024_06_16_W24_kof24.scd",
@@ -7445,6 +12363,7 @@
     },
     {
       "id": "kof_2024_one_7238",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1718637238_2024_06_17_W25_kof24.scd",
@@ -7468,6 +12387,7 @@
     },
     {
       "id": "kof_2024_swipe_6904",
+      "author": "kof",
       "label": "~swipe",
       "proxy": "swipe",
       "file": "1719126904_2024_06_23_W25_kof24.scd",
@@ -7486,6 +12406,7 @@
     },
     {
       "id": "kof_2024_divisor_9539",
+      "author": "kof",
       "label": "~divisor",
       "proxy": "divisor",
       "file": "1719509539_2024_06_27_W26_kof24.scd",
@@ -7505,6 +12426,7 @@
     },
     {
       "id": "kof_2024_one_6527",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1719676527_2024_06_29_W26_kof24.scd",
@@ -7522,6 +12444,7 @@
     },
     {
       "id": "kof_2024_one_6046",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1721936046_2024_07_25_W30_kof24.scd",
@@ -7541,6 +12464,7 @@
     },
     {
       "id": "kof_2024_one_7841",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1722457841_2024_07_31_W31_kof24.scd",
@@ -7558,6 +12482,7 @@
     },
     {
       "id": "kof_2024_one_1119",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1730751119_2024_11_04_W45_kof24.scd",
@@ -7574,6 +12499,7 @@
     },
     {
       "id": "kof_working",
+      "author": "kof",
       "label": "working (~simple)",
       "proxy": "simple",
       "file": "working.scd",
@@ -7595,6 +12521,7 @@
     },
     {
       "id": "kof_2025_one_1272",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1740561272_2025_02_26_W09_kof25.scd",
@@ -7613,6 +12540,7 @@
     },
     {
       "id": "kof_2025_sweep_7581",
+      "author": "kof",
       "label": "~sweep",
       "proxy": "sweep",
       "file": "1750477581_2025_06_21_W25_kof25.scd",
@@ -7630,6 +12558,7 @@
     },
     {
       "id": "kof_2025_one_7195",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1761387195_2025_10_25_W43_kof25.scd",
@@ -7652,6 +12581,7 @@
     },
     {
       "id": "kof_2026_one_5300",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1769605300_2026_01_28_W05_kof26.scd",
@@ -7668,6 +12598,7 @@
     },
     {
       "id": "kof_2026_one_3853",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1770823853_2026_02_11_W07_kof26.scd",
@@ -7691,6 +12622,7 @@
     },
     {
       "id": "kof_2026_one_0943",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1770990943_2026_02_13_W07_kof26.scd",
@@ -7710,6 +12642,7 @@
     },
     {
       "id": "kof_2026_beep_4267",
+      "author": "kof",
       "label": "~beep",
       "proxy": "beep",
       "file": "1771504267_2026_02_19_W08_kof26.scd",
@@ -7727,6 +12660,7 @@
     },
     {
       "id": "kof_2026_one_5028",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1773665028_2026_03_16_W12_kof26.scd",
@@ -7744,6 +12678,7 @@
     },
     {
       "id": "kof_2026_one_2642",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1775492642_2026_04_06_W15_kof26.scd",
@@ -7765,6 +12700,7 @@
     },
     {
       "id": "kof_2026_one_4377",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1778294377_2026_05_09_W19_kof26.scd",
@@ -7782,6 +12718,7 @@
     },
     {
       "id": "kof_2026_one_2850",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1778302850_2026_05_09_W19_kof26.scd",
@@ -7799,6 +12736,7 @@
     },
     {
       "id": "kof_2026_one_8238",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1779808238_2026_05_26_W22_kof26.scd",
@@ -7820,6 +12758,7 @@
     },
     {
       "id": "kof_2026_one_5535",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1780165535_2026_05_30_W22_kof26.scd",
@@ -7838,6 +12777,7 @@
     },
     {
       "id": "kof_2026_grid_2821",
+      "author": "kof",
       "label": "~grid",
       "proxy": "grid",
       "file": "1780522821_2026_06_03_W23_kof26.scd",
@@ -7858,6 +12798,7 @@
     },
     {
       "id": "kof_2026_one_6260",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1780496260_2026_06_03_W23_kof26.scd",
@@ -7875,6 +12816,7 @@
     },
     {
       "id": "kof_2026_one_1049",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1781141049_2026_06_11_W24_kof26.scd",
@@ -7898,6 +12840,7 @@
     },
     {
       "id": "kof_2026_one_9096",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1781189096_2026_06_11_W24_kof26.scd",
@@ -7921,6 +12864,7 @@
     },
     {
       "id": "kof_2026_one_7291",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1781237291_2026_06_12_W24_kof26.scd",
@@ -7944,6 +12888,7 @@
     },
     {
       "id": "kof_2026_one_7816",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1781467816_2026_06_14_W24_kof26.scd",
@@ -7967,6 +12912,7 @@
     },
     {
       "id": "kof_2026_one_9151",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1785809151_2026_08_04_W32_kof26.scd",
@@ -7987,6 +12933,7 @@
     },
     {
       "id": "kof_2026_one_5493",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1785855493_2026_08_04_W32_kof26.scd",
@@ -8006,6 +12953,7 @@
     },
     {
       "id": "kof_2026_one_6388",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1786046388_2026_08_06_W32_kof26.scd",
@@ -8023,6 +12971,7 @@
     },
     {
       "id": "kof_2026_one_8004",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1786158004_2026_08_08_W32_kof26.scd",
@@ -8045,6 +12994,7 @@
     },
     {
       "id": "kof_2026_one_1612",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1786461612_2026_08_11_W33_kof26.scd",
@@ -8065,6 +13015,7 @@
     },
     {
       "id": "kof_2026_overtones_7531",
+      "author": "kof",
       "label": "~overtones",
       "proxy": "overtones",
       "file": "1786467531_2026_08_11_W33_kof26.scd",
@@ -8081,6 +13032,7 @@
     },
     {
       "id": "kof_overtones",
+      "author": "kof",
       "label": "overtones",
       "proxy": "overtones",
       "file": "overtones.scd",
@@ -8099,6 +13051,7 @@
     },
     {
       "id": "kof_2026_one_2086",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1786712086_2026_08_14_W33_kof26.scd",
@@ -8122,6 +13075,7 @@
     },
     {
       "id": "kof_2026_one_4386",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1791484386_2026_10_08_W41_kof26.scd",
@@ -8138,6 +13092,7 @@
     },
     {
       "id": "kof_2026_one_9747",
+      "author": "kof",
       "label": "~one",
       "proxy": "one",
       "file": "1791489747_2026_10_08_W41_kof26.scd",
@@ -8157,6 +13112,7 @@
     },
     {
       "id": "kof_2026_onr_1528",
+      "author": "kof",
       "label": "~onr",
       "proxy": "onr",
       "file": "1793311528_2026_10_29_W44_kof26.scd",
@@ -8172,16 +13128,17 @@
       "featured": false
     },
     {
-      "id": "kof_2026_one_2564",
-      "label": "~one",
-      "proxy": "one",
-      "file": "1794512564_Nov12_Thu_kof26.scd",
+      "id": "kof_2026_drift_6744",
+      "author": "kof",
+      "label": "~drift",
+      "proxy": "drift",
+      "file": "1794506744_lis12_čt_kof26.scd",
       "date": "2026-11-12",
       "year": "2026",
-      "tempo": 1.5,
+      "tempo": 2.0,
       "spread": 0.5,
       "amp": 0.35,
-      "bytes": 768,
+      "bytes": 770,
       "ugens": [
         "SinOsc"
       ],

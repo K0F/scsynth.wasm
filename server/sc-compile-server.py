@@ -79,43 +79,56 @@ def check_safety(src: str) -> str | None:
     return None
 
 
+def _match_brace_block(src: str, start: int) -> str | None:
+    depth = 0
+    in_str = None
+    i = start
+    while i < len(src):
+        ch = src[i]
+        if in_str:
+            if ch == "\\" and i + 1 < len(src):
+                i += 2
+                continue
+            if ch == in_str:
+                in_str = None
+        else:
+            if ch in ('"', "'"):
+                in_str = ch
+            elif ch == "{":
+                depth += 1
+            elif ch == "}":
+                depth -= 1
+                if depth == 0:
+                    return src[start : i + 1]
+        i += 1
+    return None
+
+
 def extract_proxy_body(src: str) -> tuple[str, str]:
     cleaned = strip_comments(src)
     if re.search(r"\bSynthDef\s*\(", cleaned):
         return "synthdef", src
 
-    for m in re.finditer(r"~([a-zA-Z_]\w*)\s*=\s*\{", src):
+    for m in re.finditer(r"~([a-zA-Z_]\w*)(?:\s*\[\s*0\s*\])?\s*=\s*\{", src):
         pname = m.group(1)
         if pname in {"master", "tempo", "tick", "counter"}:
             continue
-        start = m.end() - 1
-        depth = 0
-        in_str = None
-        i = start
-        while i < len(src):
-            ch = src[i]
-            if in_str:
-                if ch == "\\" and i + 1 < len(src):
-                    i += 2
-                    continue
-                if ch == in_str:
-                    in_str = None
-            else:
-                if ch in ('"', "'"):
-                    in_str = ch
-                elif ch == "{":
-                    depth += 1
-                elif ch == "}":
-                    depth -= 1
-                    if depth == 0:
-                        return "func", src[start : i + 1]
-            i += 1
+        blk = _match_brace_block(src, m.end() - 1)
+        if blk:
+            return "func", blk
+
+    for m in re.finditer(r"\bNdef\s*\(\s*\\([a-zA-Z_]\w*)\s*,\s*\{", src):
+        blk = _match_brace_block(src, m.end() - 1)
+        if blk:
+            return "func", blk
 
     s = src.strip()
     if s.startswith("(") and s.endswith(")"):
         s = s[1:-1].strip()
     if s.startswith("{") and "}" in s:
-        return "func", s
+        blk = _match_brace_block(s, 0)
+        if blk:
+            return "func", blk
     return "raw", src
 
 

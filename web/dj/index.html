@@ -1212,9 +1212,11 @@ function buildDecksUI() {
 // =========================================================================
 function renderYearPills() {
   const years = [...new Set(catalog.map((e) => e.year))].sort();
+  const authors = ["kof", "alex", "joach"].filter((a) => catalog.some((e) => (e.author || "kof") === a));
   const items = [
     { key: "all", label: `vše (${catalog.length})` },
     { key: "featured", label: "★" },
+    ...authors.map((a) => ({ key: `author:${a}`, label: `${a} (${catalog.filter((e) => (e.author || "kof") === a).length})` })),
     ...years.map((y) => ({ key: y, label: y }))
   ];
   const box = $("year-pills");
@@ -1236,14 +1238,16 @@ function renderYearPills() {
 function renderCatalog() {
   const q = searchQuery.trim().toLowerCase();
   filteredCatalog = catalog.filter((e) => {
+    const auth = e.author || "kof";
     if (activeYear === "featured" && !e.featured) return false;
-    if (activeYear !== "all" && activeYear !== "featured" && e.year !== activeYear) return false;
+    else if (activeYear.startsWith("author:") && auth !== activeYear.slice(7)) return false;
+    else if (activeYear !== "all" && activeYear !== "featured" && !activeYear.startsWith("author:") && e.year !== activeYear) return false;
     if (!q) return true;
-    const hay = `${e.id} ${e.label || ""} ${e.proxy} ${e.file} ${e.date} ${(e.ugens || []).join(" ")}`.toLowerCase();
+    const hay = `${e.id} ${auth} ${e.label || ""} ${e.proxy} ${e.file} ${e.date} ${(e.ugens || []).join(" ")}`.toLowerCase();
     return q.split(/\s+/).every((t) => hay.includes(t));
   });
 
-  $("catalog-count").textContent = `Katalog ~/src/sc/kof/ (${filteredCatalog.length}/${catalog.length} skic)`;
+  $("catalog-count").textContent = `Katalog ~/src/sc/{kof,alex,joach} (${filteredCatalog.length}/${catalog.length} skic)`;
   const list = $("cat-list");
   list.innerHTML = "";
   if (!filteredCatalog.length) {
