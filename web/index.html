@@ -293,6 +293,19 @@
     color: var(--muted);
     white-space: nowrap;
   }
+  .rms-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: -4px 0 9px;
+  }
+  .rms-info {
+    font-size: 10.5px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
   .sk-empty {
     padding: 12px 10px;
     color: var(--muted);
@@ -543,6 +556,11 @@
 
         <button class="kbtn primary" id="play-btn" type="button">▶ RUN (/s_new)</button>
 
+        <div class="rms-row">
+          <button class="kbtn mini active" id="btn-auto-rms" type="button" title="Automaticky srovná hlasitost každé skicy podle naměřeného LUFS/RMS na cíl -18 dB (s ochranou špiček -1.5 dBFS)">AUTO-RMS: ON (-18 dB)</button>
+          <span class="rms-info" id="rms-info"></span>
+        </div>
+
         <div class="ctrl">
           <label for="p-tempo">tempo</label>
           <input id="p-tempo" type="range" min="0.25" max="4.5" step="0.05" value="1.50">
@@ -631,6 +649,7 @@
   </footer>
 </main>
 
+<script src="./js/android-audio-keepalive.js?v=1"></script>
 <script type="module">
 import { SuperSonic } from "./ss/supersonic.js";
 import { qrToSvg } from "./js/qr.js";
@@ -676,8 +695,70 @@ let currentSketch = "kof_symbol";
 let pendingCustomCompile = false;
 let nodeId = null;
 let compiling = false;
+let autoRms = true;
+let activeIsCustom = false;
 const loadedDefs = new Set();
 const originalCodeCache = new Map();
+
+const keepalive = window.createAndroidAudioKeepalive
+  ? window.createAndroidAudioKeepalive({
+      getContext: () => (sc && sc.audioContext) || null,
+      isPlaying: () => playing,
+      onPlay: () => {
+        if (!playing) {
+          if (pendingCustomCompile) compileAndReload();
+          else startSketch(currentSketch).catch((err) => log("ERR: " + (err?.message || err)));
+        }
+      },
+      onStop: () => stopSketch(),
+      onLog: log
+    })
+  : null;
+
+function currentEntryTrim(name = currentSketch) {
+  if (!autoRms) return 1.0;
+  const e = catalogById.get(name);
+  if (!e || typeof e.trim !== "number" || !Number.isFinite(e.trim)) return 1.0;
+  return e.trim;
+}
+
+function effectiveAmp(rawAmp, name = currentSketch) {
+  return rawAmp * currentEntryTrim(name);
+}
+
+function fmtTrimBadge(e) {
+  if (!e || typeof e.trim_db !== "number") return "";
+  if (e.loudness_status === "silent") return "quiet";
+  if (e.loudness_status === "nan") return "nan";
+  const sign = e.trim_db >= 0 ? "+" : "";
+  return `${sign}${e.trim_db.toFixed(0)}dB`;
+}
+
+function updateAutoRmsUI() {
+  const btn = $("btn-auto-rms");
+  const info = $("rms-info");
+  const e = catalogById.get(currentSketch);
+  if (btn) {
+    btn.classList.toggle("active", autoRms);
+    btn.textContent = autoRms ? "AUTO-RMS: ON (-18 dB)" : "AUTO-RMS: OFF (raw)";
+  }
+  if (info) {
+    if (pendingCustomCompile || activeIsCustom) {
+      info.textContent = "live kód (trim ×1.00)";
+    } else if (e && typeof e.trim_db === "number" && e.loudness_status !== "silent" && e.loudness_status !== "nan") {
+      const sign = e.trim_db >= 0 ? "+" : "";
+      info.textContent = autoRms
+        ? `LUFS ${e.lufs.toFixed(1)} · trim ${sign}${e.trim_db.toFixed(1)} dB (×${e.trim.toFixed(2)})`
+        : `raw · LUFS ${e.lufs.toFixed(1)} · pk ${e.peak_db.toFixed(1)} dB`;
+    } else if (e && e.loudness_status === "silent") {
+      info.textContent = "tichý / pomalý náběh (×1.00)";
+    } else if (e && e.loudness_status === "nan") {
+      info.textContent = "nestabilní signál (×0.25)";
+    } else {
+      info.textContent = "";
+    }
+  }
+}
 
 // Stereo XYScope AnalyserNodes
 let anL = null, anR = null;
@@ -851,7 +932,11 @@ function renderCatalogList(scrollToActive = false) {
     const meta = document.createElement("span");
     meta.className = "sk-meta";
     const uTag = (e.ugens || []).slice(0, 2).join("/");
-    meta.textContent = uTag ? `${fmtSize(e.bytes)} · ${uTag}` : fmtSize(e.bytes);
+    const rmsTag = fmtTrimBadge(e);
+    const parts = [fmtSize(e.bytes)];
+    if (rmsTag) parts.push(rmsTag);
+    if (uTag) parts.push(uTag);
+    meta.textContent = parts.join(" · ");
 
     btn.append(left, meta);
     btn.addEventListener("click", () => selectCatalogSketch(e.id, true));
@@ -904,13 +989,18 @@ async function loadSketchSource(id) {
     }
   }
   editorEl.value = originalCodeCache.get(id);
+  activeIsCustom = false;
+  updateAutoRmsUI();
   renderShareQR();
 }
 
 async function ensureBoot() {
   if (booted) {
-    if (sc.audioContext && sc.audioContext.state === "suspended") {
-      await sc.audioContext.resume();
+    if (sc.audioContext) {
+      keepalive?.attachContext(sc.audioContext);
+      if (sc.audioContext.state === "suspended") {
+        await sc.audioContext.resume();
+      }
     }
     return;
   }
@@ -931,6 +1021,7 @@ async function ensureBoot() {
   log(`boot: online (${sc.audioContext.sampleRate} Hz, ${transport})`);
 
   const ctx = sc.audioContext;
+  keepalive?.attachContext(ctx);
   const splitter = ctx.createChannelSplitter(2);
   anL = ctx.createAnalyser();
   anR = ctx.createAnalyser();
@@ -962,17 +1053,25 @@ async function startSketch(name, customBytes = null) {
     nodeId = null;
   }
   const tempo = parseFloat($("p-tempo").value);
-  const amp = parseFloat($("p-amp").value);
+  const rawAmp = parseFloat($("p-amp").value);
+  const isCustom = Boolean(customBytes);
+  activeIsCustom = isCustom;
+  const trim = isCustom ? 1.0 : currentEntryTrim(name);
+  const amp = rawAmp * trim;
   const spread = parseFloat($("p-spread").value);
   nodeId = sc.nextNodeId();
   sc.send("/s_new", name, nodeId, 0, 0, "tempo", tempo, "amp", amp, "spread", spread);
   $("osc-input").placeholder = `/n_set ${nodeId} tempo 2.0`;
-  log(`→ /s_new ${name} ${nodeId} 0 0 tempo ${tempo.toFixed(2)} amp ${amp.toFixed(2)} spread ${spread.toFixed(2)}`);
+  const trimNote = trim !== 1.0 ? ` (raw ${rawAmp.toFixed(2)}×${trim.toFixed(2)})` : "";
+  log(`→ /s_new ${name} ${nodeId} 0 0 tempo ${tempo.toFixed(2)} amp ${amp.toFixed(3)}${trimNote} spread ${spread.toFixed(2)}`);
   playing = true;
   playBtn.textContent = "■ STOP · RUNNING (/n_free)";
   playBtn.classList.add("running");
   statePill.textContent = `playing: ${name} (#${nodeId})`;
   statePill.className = "badge-on";
+  updateAutoRmsUI();
+  const entry = catalogById.get(name);
+  keepalive?.setActive(true, entry?.label || name, `${entry?.author || "kof"} · scsynth.wasm`);
 }
 
 function stopSketch() {
@@ -986,6 +1085,7 @@ function stopSketch() {
   playBtn.classList.remove("running");
   statePill.textContent = "stopped";
   statePill.className = "";
+  keepalive?.setActive(false);
 }
 
 playBtn.addEventListener("click", async () => {
@@ -1023,11 +1123,23 @@ for (const param of ["tempo", "amp", "spread"]) {
     const v = parseFloat(el.value);
     $("o-" + param).textContent = v.toFixed(2);
     if (playing && sc && nodeId !== null) {
-      sc.send("/n_set", nodeId, param, v);
-      log(`→ /n_set ${nodeId} ${param} ${v.toFixed(2)}`);
+      const sendVal = (param === "amp" && !activeIsCustom) ? effectiveAmp(v) : v;
+      sc.send("/n_set", nodeId, param, sendVal);
+      log(`→ /n_set ${nodeId} ${param} ${sendVal.toFixed(param === "amp" ? 3 : 2)}`);
     }
   });
 }
+
+$("btn-auto-rms").addEventListener("click", () => {
+  autoRms = !autoRms;
+  updateAutoRmsUI();
+  if (playing && sc && nodeId !== null && !activeIsCustom) {
+    const rawAmp = parseFloat($("p-amp").value);
+    const outAmp = effectiveAmp(rawAmp);
+    sc.send("/n_set", nodeId, "amp", outAmp);
+    log(`→ AUTO-RMS ${autoRms ? "ON" : "OFF"}: /n_set ${nodeId} amp ${outAmp.toFixed(3)}`);
+  }
+});
 
 $("p-decay").addEventListener("input", (e) => {
   decay = parseFloat(e.target.value);
@@ -1371,7 +1483,7 @@ async function applyHashState() {
 
 async function initCatalog() {
   try {
-    const resp = await fetch("./catalog.json?v=636", { cache: "no-cache" });
+    const resp = await fetch("./catalog.json?v=636-rms", { cache: "no-cache" });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     const data = await resp.json();
     catalog = Array.isArray(data.entries) && data.entries.length ? data.entries : FALLBACK_CATALOG;

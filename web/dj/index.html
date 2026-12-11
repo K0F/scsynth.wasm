@@ -597,6 +597,7 @@
         <button class="kbtn" id="btn-auto-dj" type="button" title="Nekonečný Auto-DJ: každých 15 s plynule prolnutím vymění 1/4 stop v kruhu A→B→C→D (Klávesa A)">∞ AUTO-DJ 15s [A]</button>
         <button class="kbtn amber" id="btn-sync-now" type="button" title="Okamžitě fázově sesynchronizovat všechny hrající stopy do jednoho samplu (Klávesa S)">⟳ SYNC NOW [S]</button>
         <button class="kbtn warn" id="btn-panic" type="button" title="Okamžitě zastavit všechny 4 decky (Esc)">■ STOP ALL</button>
+        <button class="kbtn active" id="btn-auto-rms" type="button" title="Automatické srovnání hlasitosti všech 636 skic na jednotnou úroveň -18 dB (LUFS/RMS + peak guard)">⚖ AUTO-RMS: ON</button>
         <button class="kbtn" id="btn-rec" type="button" title="Nahrát živý výstup z prohlížeče do .opus (Ogg/Opus 192 kbps)">● REC .opus</button>
         <button class="kbtn" id="btn-share-set" type="button" title="Zkrátit a zkopírovat odkaz na 4-deck set přes pešek.com/s/ (Messenger-ready)">sdílet set</button>
       </div>
@@ -767,6 +768,7 @@
   </footer>
 </main>
 
+<script src="../js/android-audio-keepalive.js?v=1"></script>
 <script type="module">
 import { SuperSonic, osc } from "../ss/supersonic.js";
 import { qrToSvg } from "../js/qr.js";
@@ -815,7 +817,54 @@ const codeCache = new Map();
 
 let sc = null;
 let booted = false;
+let autoRms = true;
+const BASE_DECK_AMP = 0.38;
 const loadedDefs = new Set();
+
+const keepalive = window.createAndroidAudioKeepalive
+  ? window.createAndroidAudioKeepalive({
+      getContext: () => (sc && sc.audioContext) || null,
+      isPlaying: () => decks.some((d) => d.playing),
+      onPlay: () => {
+        if (!decks.some((d) => d.playing)) {
+          syncDecksAtomic([0, 1]).catch((err) => log("ERR: " + (err?.message || err)));
+        }
+      },
+      onStop: () => {
+        stopAutoDj();
+        for (let i = 0; i < 4; i++) stopDeck(i);
+      },
+      onLog: log
+    })
+  : null;
+
+function deckTrim(d) {
+  if (!autoRms || d.customDef) return 1.0;
+  const e = catalogById.get(d.sketchId);
+  if (!e || typeof e.trim !== "number" || !Number.isFinite(e.trim)) return 1.0;
+  return e.trim;
+}
+
+function deckAmp(d) {
+  return BASE_DECK_AMP * deckTrim(d);
+}
+
+function fmtTrimBadge(e) {
+  if (!e || typeof e.trim_db !== "number") return "";
+  if (e.loudness_status === "silent") return "quiet";
+  if (e.loudness_status === "nan") return "nan";
+  const sign = e.trim_db >= 0 ? "+" : "";
+  return `${sign}${e.trim_db.toFixed(0)}dB`;
+}
+
+function applyAutoRmsToPlayingDecks() {
+  if (!booted || !sc) return;
+  for (const d of decks) {
+    if (d.playing && d.nodeId !== null) {
+      sc.send("/n_set", d.nodeId, "amp", deckAmp(d));
+    }
+  }
+}
 
 // Audio analysis & live recording
 let anL = null, anR = null, recDest = null, mediaRec = null, recChunks = [], recTimer = null, recStart = 0;
@@ -916,25 +965,32 @@ function syncMasterTempo() {
 }
 
 function updateGlobalStatePill() {
-  const active = decks.filter((d) => d.playing).map((d) => DECK_LETTERS[d.idx]);
+  const playingDecks = decks.filter((d) => d.playing);
+  const active = playingDecks.map((d) => DECK_LETTERS[d.idx]);
   const btn = $("btn-play-all");
   if (active.length) {
     statePill.textContent = `LIVE: ${active.join("+")} @ ${master.bpm} BPM`;
     statePill.className = "badge-on";
     btn.classList.add("running");
     btn.textContent = `● LIVE (${active.join("+")}) · ADD ALL`;
+    const title = playingDecks.map((d) => `${DECK_LETTERS[d.idx]}:${d.customDef || d.sketchId}`).join(" + ");
+    keepalive?.setActive(true, title, `scsynth.wasm / dj · ${master.bpm} BPM`);
   } else {
     statePill.textContent = booted ? "ready (4 buses armed)" : "idle";
     statePill.className = "";
     btn.classList.remove("running");
     btn.textContent = "▶ START LIVE SET (A+B)";
+    keepalive?.setActive(false);
   }
 }
 
 async function ensureBoot() {
   if (booted) {
-    if (sc.audioContext && sc.audioContext.state === "suspended") {
-      await sc.audioContext.resume();
+    if (sc.audioContext) {
+      keepalive?.attachContext(sc.audioContext);
+      if (sc.audioContext.state === "suspended") {
+        await sc.audioContext.resume();
+      }
     }
     return;
   }
@@ -980,6 +1036,7 @@ async function ensureBoot() {
 
   // Tap stereo master output for 50 Hz XYScope + optional live MediaRecorder
   const ctx = sc.audioContext;
+  keepalive?.attachContext(ctx);
   const splitter = ctx.createChannelSplitter(2);
   anL = ctx.createAnalyser();
   anR = ctx.createAnalyser();
@@ -1017,15 +1074,18 @@ async function startDeck(i, customBytes = null, customName = null) {
   }
   d.nodeId = sc.nextNodeId();
   const tHz = deckTempoHz(d);
+  const amp = deckAmp(d);
+  const trim = deckTrim(d);
   sc.send(
     "/s_new", defName, d.nodeId, 0, SRC_GROUP,
     "out", d.bus,
     "tempo", tHz,
-    "amp", 0.38,
+    "amp", amp,
     "spread", d.spread
   );
   d.playing = true;
-  log(`▶ DECK ${DECK_LETTERS[i]}: ${defName} (#${d.nodeId}, bus ${d.bus}, ${tHz.toFixed(2)} Hz)`);
+  const trimNote = trim !== 1.0 ? `, trim ×${trim.toFixed(2)}` : "";
+  log(`▶ DECK ${DECK_LETTERS[i]}: ${defName} (#${d.nodeId}, bus ${d.bus}, ${tHz.toFixed(2)} Hz${trimNote})`);
   updateDeckCardUI(i);
   updateGlobalStatePill();
 }
@@ -1074,7 +1134,12 @@ function updateDeckCardUI(i) {
     metaEl.textContent = "boxC bwrap";
   } else if (entry) {
     nameEl.textContent = entry.label || entry.id;
-    metaEl.textContent = `${entry.date} · ${(entry.ugens || []).slice(0, 2).join("/")}`;
+    const rmsTag = fmtTrimBadge(entry);
+    const uTag = (entry.ugens || []).slice(0, 2).join("/");
+    const parts = [entry.date];
+    if (rmsTag) parts.push(autoRms ? `rms ${rmsTag}` : `raw ${rmsTag}`);
+    if (uTag) parts.push(uTag);
+    metaEl.textContent = parts.join(" · ");
   } else {
     nameEl.textContent = d.sketchId;
     metaEl.textContent = "";
@@ -1335,7 +1400,9 @@ function renderCatalog() {
     strong.textContent = e.label || e.id;
     const meta = document.createElement("span");
     meta.className = "cat-ugens";
-    meta.textContent = ` ${e.date} · ${(e.bytes / 1024).toFixed(1)} KB · ${(e.ugens || []).slice(0, 3).join("/")}`;
+    const rmsTag = fmtTrimBadge(e);
+    const rmsPart = rmsTag ? ` · ${rmsTag}` : "";
+    meta.textContent = ` ${e.date} · ${(e.bytes / 1024).toFixed(1)} KB${rmsPart} · ${(e.ugens || []).slice(0, 3).join("/")}`;
     info.append(authTag, strong, meta);
 
     const btns = document.createElement("span");
@@ -1472,7 +1539,7 @@ async function syncDecksAtomic(targetIndices) {
       "/s_new", defName, d.nodeId, 0, SRC_GROUP,
       "out", d.bus,
       "tempo", deckTempoHz(d),
-      "amp", 0.38,
+      "amp", deckAmp(d),
       "spread", d.spread
     ]);
   }
@@ -1525,6 +1592,16 @@ $("btn-panic").addEventListener("click", () => {
   for (let i = 0; i < 4; i++) stopDeck(i);
 });
 
+$("btn-auto-rms").addEventListener("click", () => {
+  autoRms = !autoRms;
+  const btn = $("btn-auto-rms");
+  btn.classList.toggle("active", autoRms);
+  btn.textContent = autoRms ? "⚖ AUTO-RMS: ON" : "⚖ AUTO-RMS: OFF";
+  applyAutoRmsToPlayingDecks();
+  for (let i = 0; i < 4; i++) updateDeckCardUI(i);
+  log(`⚖ AUTO-RMS ${autoRms ? "ON (-18 dB LUFS/RMS)" : "OFF (raw 0.38)"}`);
+});
+
 // =========================================================================
 // AUTO-DJ MODE: 15-second round-robin fade replacing 1/4 deck in circle A→B→C→D
 // =========================================================================
@@ -1544,8 +1621,10 @@ const autoDj = {
 };
 
 function pickNextAutoSketch() {
-  const pool = filteredCatalog.length >= 4 ? filteredCatalog : catalog;
-  if (!pool.length) return null;
+  const basePool = filteredCatalog.length >= 4 ? filteredCatalog : catalog;
+  if (!basePool.length) return null;
+  const audible = basePool.filter((e) => e.loudness_status !== "silent" && e.loudness_status !== "nan");
+  const pool = audible.length >= 4 ? audible : basePool;
   const activeIds = new Set(decks.map((d) => d.sketchId));
   const recentSet = new Set(autoDj.recent.slice(-24));
   let cands = pool.filter((e) => !activeIds.has(e.id) && !recentSet.has(e.id));
@@ -1706,8 +1785,10 @@ $("btn-auto-dj").addEventListener("click", () => {
 });
 
 $("btn-rand-all").addEventListener("click", async () => {
-  const pool = filteredCatalog.length >= 4 ? filteredCatalog : catalog;
-  if (!pool.length) return;
+  const basePool = filteredCatalog.length >= 4 ? filteredCatalog : catalog;
+  if (!basePool.length) return;
+  const audible = basePool.filter((e) => e.loudness_status !== "silent" && e.loudness_status !== "nan");
+  const pool = audible.length >= 4 ? audible : basePool;
   for (let i = 0; i < 4; i++) {
     const pick = pool[Math.floor(Math.random() * pool.length)];
     await loadSketchIntoDeck(i, pick.id, true);
@@ -2117,7 +2198,7 @@ function tick50Hz(ts) {
 
 async function init() {
   try {
-    const r = await fetch("../catalog.json?v=636", { cache: "no-cache" });
+    const r = await fetch("../catalog.json?v=636-rms", { cache: "no-cache" });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const data = await r.json();
     catalog = Array.isArray(data.entries) && data.entries.length ? data.entries : FALLBACK_CATALOG;
