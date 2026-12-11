@@ -381,6 +381,38 @@
     background: var(--bg);
     color: var(--strong);
   }
+  .author-pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 6px;
+  }
+  .author-pills .pill-lbl {
+    color: var(--muted);
+    margin-right: 4px;
+    text-transform: uppercase;
+  }
+  .author-pills button {
+    font: 10.5px var(--font);
+    padding: 2px 7px;
+    background: var(--surface);
+    color: var(--strong);
+    border: 1px solid var(--border-strong);
+    cursor: pointer;
+    text-transform: uppercase;
+  }
+  .author-pills button:hover { background: var(--hover); }
+  .author-pills button.active { background: var(--strong); color: var(--bg); border-color: var(--strong); }
+  .cat-author {
+    display: inline-block;
+    padding: 0 4px;
+    margin-right: 5px;
+    border: 1px solid var(--border-strong);
+    color: var(--muted);
+    font-size: 9.5px;
+    text-transform: uppercase;
+  }
   .year-pills {
     display: flex;
     flex-wrap: wrap;
@@ -519,7 +551,7 @@
     <div class="hdr-title">
       <h1>scsynth.wasm / dj</h1>
       <span class="deck-tag" style="letter-spacing:0.08em">NO SAMPLES MIX</span>
-      <span class="sub">4-deck live overlay mixer · shared master FX &amp; glue compressor · 415 sketches · 50 Hz XYScope</span>
+      <span class="sub">4-deck live overlay mixer · shared master FX &amp; glue compressor · 636 sketches (kof / alex / joach) · 50 Hz XYScope</span>
     </div>
     <nav class="nav" aria-label="Navigace">
       <a href="../">← single deck (/sc/)</a>
@@ -669,15 +701,16 @@
   <!-- 4 OVERLAY DECKS (A, B, C, D) -->
   <section class="decks-grid" id="decks-grid"></section>
 
-  <!-- SHARED 415-SKETCH CATALOG BROWSER -->
+  <!-- SHARED 636-SKETCH CATALOG BROWSER -->
   <section class="panel catalog-panel">
     <div class="panel-head">
-      <span id="catalog-count">Katalog ~/src/sc/kof/ (načítám 415 ověřených skic…)</span>
+      <span id="catalog-count">Katalog ~/src/sc/{kof,alex,joach} (načítám skici…)</span>
       <span>Klikni na [A] [B] [C] [D] pro okamžité nahrání do decku</span>
     </div>
     <div class="cat-bar">
-      <input id="cat-search" type="search" placeholder="hledat skicu podle názvu, roku nebo UGenu (CombN, Formant, Duty, GVerb, punktum, zilina…)" autocomplete="off">
+      <input id="cat-search" type="search" placeholder="hledat skicu podle autora (kof, alex, joach), názvu, roku nebo UGenu…" autocomplete="off">
     </div>
+    <div class="author-pills" id="author-pills"></div>
     <div class="year-pills" id="year-pills"></div>
     <ul class="cat-list" id="cat-list">
       <li class="cat-row"><span class="sub">Načítám ../catalog.json…</span></li>
@@ -729,7 +762,7 @@
   </section>
 
   <footer class="meta-bar">
-    <div>4-Deck Mixer, UI, XYScope &amp; 415 skic: <strong>CC BY-SA 4.0</strong> (Kryštof Pešek / kof) · Audio engine: SuperSonic / SuperCollider <code>scsynth.wasm</code> (GPLv3)</div>
+    <div>4-Deck Mixer, UI, XYScope &amp; 636 skic (kof / alex / joach): <strong>CC BY-SA 4.0</strong> · Audio engine: SuperSonic / SuperCollider <code>scsynth.wasm</code> (GPLv3)</div>
     <div>--τέχνη &amp; kof</div>
   </footer>
 </main>
@@ -775,6 +808,7 @@ const compileBtn = $("btn-compile");
 let catalog = [];
 let catalogById = new Map();
 let filteredCatalog = [];
+let activeAuthor = "all";
 let activeYear = "all";
 let searchQuery = "";
 const codeCache = new Map();
@@ -1208,15 +1242,48 @@ function buildDecksUI() {
 }
 
 // =========================================================================
-// Catalog Browser (415 verified sketches)
+// Catalog Browser (636 verified sketches: kof / alex / joach)
 // =========================================================================
-function renderYearPills() {
-  const years = [...new Set(catalog.map((e) => e.year))].sort();
-  const authors = ["kof", "alex", "joach"].filter((a) => catalog.some((e) => (e.author || "kof") === a));
+function renderAuthorPills() {
+  const box = $("author-pills");
+  if (!box) return;
+  const known = ["kof", "alex", "joach"];
+  const discovered = [...new Set(catalog.map((e) => e.author || "kof"))];
+  const authors = [
+    ...known.filter((a) => discovered.includes(a)),
+    ...discovered.filter((a) => !known.includes(a)).sort()
+  ];
   const items = [
-    { key: "all", label: `vše (${catalog.length})` },
-    { key: "featured", label: "★" },
-    ...authors.map((a) => ({ key: `author:${a}`, label: `${a} (${catalog.filter((e) => (e.author || "kof") === a).length})` })),
+    { key: "all", label: `všichni (${catalog.length})` },
+    ...authors.map((a) => ({ key: a, label: `${a} (${catalog.filter((e) => (e.author || "kof") === a).length})` }))
+  ];
+  box.innerHTML = `<span class="pill-lbl">autor:</span>`;
+  for (const it of items) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = it.label;
+    if (activeAuthor === it.key) b.className = "active";
+    b.addEventListener("click", () => {
+      activeAuthor = it.key;
+      const scoped = activeAuthor === "all" ? catalog : catalog.filter((e) => (e.author || "kof") === activeAuthor);
+      const validYears = new Set(scoped.map((e) => e.year));
+      if (activeYear !== "all" && activeYear !== "featured" && !validYears.has(activeYear)) {
+        activeYear = "all";
+      }
+      renderAuthorPills();
+      renderYearPills();
+      renderCatalog();
+    });
+    box.appendChild(b);
+  }
+}
+
+function renderYearPills() {
+  const scoped = activeAuthor === "all" ? catalog : catalog.filter((e) => (e.author || "kof") === activeAuthor);
+  const years = [...new Set(scoped.map((e) => e.year))].sort();
+  const items = [
+    { key: "all", label: `vše (${scoped.length})` },
+    ...(scoped.some((e) => e.featured) ? [{ key: "featured", label: "★" }] : []),
     ...years.map((y) => ({ key: y, label: y }))
   ];
   const box = $("year-pills");
@@ -1239,9 +1306,9 @@ function renderCatalog() {
   const q = searchQuery.trim().toLowerCase();
   filteredCatalog = catalog.filter((e) => {
     const auth = e.author || "kof";
+    if (activeAuthor !== "all" && auth !== activeAuthor) return false;
     if (activeYear === "featured" && !e.featured) return false;
-    else if (activeYear.startsWith("author:") && auth !== activeYear.slice(7)) return false;
-    else if (activeYear !== "all" && activeYear !== "featured" && !activeYear.startsWith("author:") && e.year !== activeYear) return false;
+    else if (activeYear !== "all" && activeYear !== "featured" && e.year !== activeYear) return false;
     if (!q) return true;
     const hay = `${e.id} ${auth} ${e.label || ""} ${e.proxy} ${e.file} ${e.date} ${(e.ugens || []).join(" ")}`.toLowerCase();
     return q.split(/\s+/).every((t) => hay.includes(t));
@@ -1261,12 +1328,15 @@ function renderCatalog() {
     li.className = "cat-row";
     const info = document.createElement("span");
     info.className = "cat-info";
+    const authTag = document.createElement("span");
+    authTag.className = "cat-author";
+    authTag.textContent = e.author || "kof";
     const strong = document.createElement("strong");
     strong.textContent = e.label || e.id;
     const meta = document.createElement("span");
     meta.className = "cat-ugens";
-    meta.textContent = `${e.date} · ${(e.bytes / 1024).toFixed(1)} KB · ${(e.ugens || []).slice(0, 3).join("/")}`;
-    info.append(strong, meta);
+    meta.textContent = ` ${e.date} · ${(e.bytes / 1024).toFixed(1)} KB · ${(e.ugens || []).slice(0, 3).join("/")}`;
+    info.append(authTag, strong, meta);
 
     const btns = document.createElement("span");
     btns.className = "cat-btns";
@@ -2047,7 +2117,7 @@ function tick50Hz(ts) {
 
 async function init() {
   try {
-    const r = await fetch("../catalog.json");
+    const r = await fetch("../catalog.json?v=636", { cache: "no-cache" });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const data = await r.json();
     catalog = Array.isArray(data.entries) && data.entries.length ? data.entries : FALLBACK_CATALOG;
@@ -2079,6 +2149,7 @@ async function init() {
 
   buildDecksUI();
   applyMasterUI();
+  renderAuthorPills();
   renderYearPills();
   renderCatalog();
   await loadEditorForDeck(0);

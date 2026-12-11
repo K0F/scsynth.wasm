@@ -186,6 +186,46 @@
     background: var(--bg);
     color: var(--strong);
   }
+  .author-pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 6px;
+  }
+  .author-pills .pill-lbl {
+    color: var(--muted);
+    margin-right: 4px;
+    text-transform: uppercase;
+  }
+  .author-pills button {
+    font: 10.5px var(--font);
+    padding: 2px 7px;
+    background: var(--surface);
+    color: var(--strong);
+    border: 1px solid var(--border-strong);
+    cursor: pointer;
+    text-transform: uppercase;
+  }
+  .author-pills button:hover { background: var(--hover); }
+  .author-pills button.active {
+    background: var(--strong);
+    color: var(--bg);
+    border-color: var(--strong);
+  }
+  .sk-author {
+    display: inline-block;
+    padding: 0 4px;
+    margin-right: 4px;
+    border: 1px solid var(--border-strong);
+    color: var(--muted);
+    font-size: 9.5px;
+    text-transform: uppercase;
+  }
+  .sketch-btn.active .sk-author {
+    border-color: var(--bg);
+    color: var(--bg);
+  }
   .year-pills {
     display: flex;
     flex-wrap: wrap;
@@ -494,6 +534,7 @@
           <input id="catalog-search" type="search" placeholder="hledat: název, UGen (CombN, Formant, Duty…), rok" autocomplete="off">
           <button class="kbtn mini" id="btn-random" type="button" title="Vybrat náhodnou skicu z aktuálního filtru">náhodná</button>
         </div>
+        <div class="author-pills" id="author-pills"></div>
         <div class="year-pills" id="year-pills"></div>
 
         <ul class="sketch-list" id="sketch-list">
@@ -614,6 +655,7 @@ const meterEl = $("meter");
 const editorEl = $("scd-editor");
 const listEl = $("sketch-list");
 const searchEl = $("catalog-search");
+const authorPillsEl = $("author-pills");
 const yearPillsEl = $("year-pills");
 const countEl = $("catalog-count");
 const compileBtn = $("btn-compile");
@@ -622,6 +664,7 @@ const compileStatus = $("compile-status");
 let catalog = [];
 let catalogById = new Map();
 let filteredCatalog = [];
+let activeAuthor = "all";
 let activeYear = "all";
 let searchQuery = "";
 let totalCatalogBytes = 0;
@@ -704,13 +747,45 @@ function applyParamValues(t, a, sp) {
   }
 }
 
-function renderYearPills() {
-  const years = [...new Set(catalog.map((e) => e.year))].sort();
-  const authors = ["kof", "alex", "joach"].filter((a) => catalog.some((e) => (e.author || "kof") === a));
+function renderAuthorPills() {
+  if (!authorPillsEl) return;
+  const known = ["kof", "alex", "joach"];
+  const discovered = [...new Set(catalog.map((e) => e.author || "kof"))];
+  const authors = [
+    ...known.filter((a) => discovered.includes(a)),
+    ...discovered.filter((a) => !known.includes(a)).sort()
+  ];
   const items = [
-    { key: "all", label: `vše (${catalog.length})` },
-    { key: "featured", label: "★" },
-    ...authors.map((a) => ({ key: `author:${a}`, label: `${a} (${catalog.filter((e) => (e.author || "kof") === a).length})` })),
+    { key: "all", label: `všichni (${catalog.length})` },
+    ...authors.map((a) => ({ key: a, label: `${a} (${catalog.filter((e) => (e.author || "kof") === a).length})` }))
+  ];
+  authorPillsEl.innerHTML = `<span class="pill-lbl">autor:</span>`;
+  for (const it of items) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = it.label;
+    if (activeAuthor === it.key) b.className = "active";
+    b.addEventListener("click", () => {
+      activeAuthor = it.key;
+      const scoped = activeAuthor === "all" ? catalog : catalog.filter((e) => (e.author || "kof") === activeAuthor);
+      const validYears = new Set(scoped.map((e) => e.year));
+      if (activeYear !== "all" && activeYear !== "featured" && !validYears.has(activeYear)) {
+        activeYear = "all";
+      }
+      renderAuthorPills();
+      renderYearPills();
+      renderCatalogList();
+    });
+    authorPillsEl.appendChild(b);
+  }
+}
+
+function renderYearPills() {
+  const scoped = activeAuthor === "all" ? catalog : catalog.filter((e) => (e.author || "kof") === activeAuthor);
+  const years = [...new Set(scoped.map((e) => e.year))].sort();
+  const items = [
+    { key: "all", label: `vše (${scoped.length})` },
+    ...(scoped.some((e) => e.featured) ? [{ key: "featured", label: "★" }] : []),
     ...years.map((y) => ({ key: y, label: y }))
   ];
   yearPillsEl.innerHTML = "";
@@ -732,9 +807,9 @@ function renderCatalogList(scrollToActive = false) {
   const q = searchQuery.trim().toLowerCase();
   filteredCatalog = catalog.filter((e) => {
     const auth = e.author || "kof";
+    if (activeAuthor !== "all" && auth !== activeAuthor) return false;
     if (activeYear === "featured" && !e.featured) return false;
-    else if (activeYear.startsWith("author:") && auth !== activeYear.slice(7)) return false;
-    else if (activeYear !== "all" && activeYear !== "featured" && !activeYear.startsWith("author:") && e.year !== activeYear) return false;
+    else if (activeYear !== "all" && activeYear !== "featured" && e.year !== activeYear) return false;
     if (!q) return true;
     const hay = `${e.id} ${auth} ${e.label || ""} ${e.proxy} ${e.file} ${e.date} ${(e.ugens || []).join(" ")}`.toLowerCase();
     return q.split(/\s+/).every((tok) => hay.includes(tok));
@@ -763,12 +838,15 @@ function renderCatalogList(scrollToActive = false) {
 
     const left = document.createElement("span");
     left.className = "sk-left";
+    const authTag = document.createElement("span");
+    authTag.className = "sk-author";
+    authTag.textContent = e.author || "kof";
     const strong = document.createElement("strong");
     strong.textContent = e.label || e.id;
     const dateSpan = document.createElement("span");
     dateSpan.className = "sk-date";
     dateSpan.textContent = ` · ${e.date}`;
-    left.append(strong, dateSpan);
+    left.append(authTag, strong, dateSpan);
 
     const meta = document.createElement("span");
     meta.className = "sk-meta";
@@ -1293,7 +1371,7 @@ async function applyHashState() {
 
 async function initCatalog() {
   try {
-    const resp = await fetch("./catalog.json");
+    const resp = await fetch("./catalog.json?v=636", { cache: "no-cache" });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     const data = await resp.json();
     catalog = Array.isArray(data.entries) && data.entries.length ? data.entries : FALLBACK_CATALOG;
@@ -1303,6 +1381,7 @@ async function initCatalog() {
     totalCatalogBytes = catalog.reduce((a, e) => a + (e.bytes || 0), 0);
   }
   catalogById = new Map(catalog.map((e) => [e.id, e]));
+  renderAuthorPills();
   renderYearPills();
   const yrs = [...new Set(catalog.map((e) => e.year))].sort();
   const span = yrs.length > 1 ? `${yrs[0]}–${yrs[yrs.length - 1]}` : (yrs[0] || "");
