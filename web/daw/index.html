@@ -333,6 +333,8 @@
     border: 1px solid #000000;
     cursor: grab;
     overflow: hidden;
+    touch-action: none;
+    user-select: none;
   }
   .clip.stem-0 { background: #1c1d1b; }
   .clip.stem-1 { background: #262926; }
@@ -356,7 +358,7 @@
   .clip-body {
     position: relative;
     z-index: 2;
-    padding: 3px 9px;
+    padding: 3px 13px;
     pointer-events: none;
     display: flex;
     flex-direction: column;
@@ -377,25 +379,89 @@
   }
   .clip-edge {
     position: absolute;
-    top: 12px; bottom: 0;
-    width: 7px;
+    top: 0;
+    bottom: 0;
+    width: 11px;
+    max-width: 30%;
     z-index: 6;
     cursor: ew-resize;
+    touch-action: none;
+    background: rgba(255, 255, 255, 0.05);
+    transition: background 0.08s ease;
   }
-  .clip-edge.left { left: 0; }
-  .clip-edge.right { right: 0; }
+  .clip-edge::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 4px;
+    height: 18px;
+    transform: translate(-50%, -50%);
+    border-left: 1px solid rgba(255, 255, 255, 0.34);
+    border-right: 1px solid rgba(255, 255, 255, 0.34);
+    pointer-events: none;
+  }
+  .clip-edge.left { left: 0; border-right: 1px solid rgba(255, 255, 255, 0.08); }
+  .clip-edge.right { right: 0; border-left: 1px solid rgba(255, 255, 255, 0.08); }
+  .clip:hover .clip-edge::before,
+  .clip.selected .clip-edge::before {
+    border-color: rgba(255, 204, 0, 0.72);
+  }
+  .clip-edge:hover,
+  .clip.dragging-left .clip-edge.left,
+  .clip.dragging-right .clip-edge.right {
+    background: var(--amber);
+  }
+  .clip-edge:hover::before,
+  .clip.dragging-left .clip-edge.left::before,
+  .clip.dragging-right .clip-edge.right::before {
+    border-color: #000000;
+  }
   .clip-fade-handle {
     position: absolute;
     top: 0;
     width: 11px;
     height: 11px;
-    z-index: 6;
+    z-index: 9;
     cursor: ew-resize;
+    touch-action: none;
     background: var(--amber);
     border: 1px solid #000;
   }
+  .clip-fade-handle:hover,
+  .clip.dragging-fi .clip-fade-handle.in,
+  .clip.dragging-fo .clip-fade-handle.out {
+    background: #ffffff;
+    border-color: var(--amber);
+  }
   .clip-fade-handle.in { transform: translateX(-50%); }
   .clip-fade-handle.out { transform: translateX(50%); }
+
+  body.daw-dragging-ew,
+  body.daw-dragging-ew * {
+    cursor: ew-resize !important;
+    user-select: none !important;
+  }
+  body.daw-dragging-move,
+  body.daw-dragging-move * {
+    cursor: grabbing !important;
+    user-select: none !important;
+  }
+  .drag-hud {
+    position: fixed;
+    display: none;
+    z-index: 9999;
+    pointer-events: none;
+    padding: 3px 7px;
+    background: #000000;
+    color: var(--amber);
+    border: 1px solid var(--amber);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+  }
 
   /* Bottom console: Clip inspector + Editor | Master FX + Scope */
   .bottom-grid {
@@ -559,7 +625,7 @@
 
     <div class="panel timeline-panel" aria-label="Multitrack časová osa">
       <div class="tl-toolbar">
-        <span><strong>TIMELINE</strong> · táhni bloky, okraje = délka, žluté rohy = fade-in / fade-out, dvojklik do prázdna = nový klip</span>
+        <span><strong>TIMELINE</strong> · táhni bloky, levý/pravý okraj = začátek &amp; konec (Shift = jemně), žluté rohy = fade-in / fade-out, dvojklik = nový klip</span>
         <span id="tl-summary" class="sub">4 stopy · 4 klipy</span>
       </div>
       <div class="tl-scroll" id="tl-scroll">
@@ -775,6 +841,7 @@ let searchQuery = "";
 let project = loadInitialProject();
 let selectedTrack = 0;
 let selectedClipId = project.clips[0]?.id || null;
+let activeDrag = null; // { clipId, mode }
 let pxPerSec = 18;
 let snapMode = "1s";
 let loopEnabled = false;
@@ -1595,8 +1662,9 @@ function renderTimeline() {
 
     for (const clip of project.clips.filter((c) => c.track === ti)) {
       const wPx = Math.max(14, clip.dur * pxPerSec);
+      const dragCls = (activeDrag && activeDrag.clipId === clip.id) ? `dragging-${activeDrag.mode}` : "";
       const el = document.createElement("div");
-      el.className = `clip stem-${tr.stem} ${clip.id === selectedClipId ? "selected" : ""} ${clip.code ? "custom" : ""} ${activeNodes.has(clip.id) ? "playing" : ""}`;
+      el.className = `clip stem-${tr.stem} ${clip.id === selectedClipId ? "selected" : ""} ${clip.code ? "custom" : ""} ${activeNodes.has(clip.id) ? "playing" : ""} ${dragCls}`;
       el.dataset.id = clip.id;
       el.style.left = `${clip.start * pxPerSec}px`;
       el.style.width = `${wPx}px`;
@@ -1607,6 +1675,9 @@ function renderTimeline() {
         const r = wPx / (fiPx + foPx);
         fiPx *= r; foPx *= r;
       }
+      const minEdgePad = wPx >= 42 ? 15 : 5;
+      const fiHandleLeft = Math.min(wPx - 5, Math.max(minEdgePad, fiPx));
+      const foHandleRight = Math.min(wPx - 5, Math.max(minEdgePad, foPx));
 
       el.innerHTML = `
         ${buildClipEnvSvg(clip, wPx)}
@@ -1614,21 +1685,23 @@ function renderTimeline() {
           <div class="clip-title"></div>
           <div class="clip-sub"></div>
         </div>
-        <div class="clip-edge left" data-drag="left" title="Ořez zleva"></div>
-        <div class="clip-edge right" data-drag="right" title="Změna délky"></div>
-        <div class="clip-fade-handle in" data-drag="fi" style="left:${Math.max(5, fiPx)}px" title="Fade-in"></div>
-        <div class="clip-fade-handle out" data-drag="fo" style="right:${Math.max(5, foPx)}px" title="Fade-out"></div>
+        <div class="clip-edge left" data-drag="left" title="Táhnout začátek (Shift = bez snapu)"></div>
+        <div class="clip-edge right" data-drag="right" title="Táhnout konec (Shift = bez snapu)"></div>
+        <div class="clip-fade-handle in" data-drag="fi" style="left:${fiHandleLeft}px" title="Fade-in"></div>
+        <div class="clip-fade-handle out" data-drag="fo" style="right:${foHandleRight}px" title="Fade-out"></div>
       `;
       el.querySelector(".clip-title").textContent = clip.label;
       el.querySelector(".clip-sub").textContent = `${clip.dur.toFixed(1)}s · fi:${clip.fadeIn.toFixed(1)} fo:${clip.fadeOut.toFixed(1)} · g:${clip.gain.toFixed(2)}`;
 
       el.addEventListener("pointerdown", (ev) => {
-        if (rendering) return;
+        if (rendering || ev.button > 0) return;
+        ev.preventDefault();
         ev.stopPropagation();
         selectedTrack = clip.track;
         selectedClipId = clip.id;
         loadInspectorForSelected();
-        const mode = ev.target.dataset.drag || "move";
+        const targetHandle = ev.target instanceof Element ? ev.target.closest("[data-drag]") : null;
+        const mode = targetHandle ? targetHandle.dataset.drag : "move";
         startClipDrag(ev, clip, mode);
       });
 
@@ -1644,27 +1717,74 @@ function renderTimeline() {
   updatePlayheadUI();
 }
 
+function showDragHud(clientX, clientY, text) {
+  const hud = $("drag-hud");
+  if (!hud) return;
+  hud.textContent = text;
+  hud.style.display = "block";
+  const maxX = Math.max(8, window.innerWidth - hud.offsetWidth - 10);
+  const left = Math.max(8, Math.min(maxX, clientX + 12));
+  const top = Math.max(8, clientY - 28);
+  hud.style.left = `${left}px`;
+  hud.style.top = `${top}px`;
+}
+
+function hideDragHud() {
+  const hud = $("drag-hud");
+  if (hud) hud.style.display = "none";
+}
+
 function startClipDrag(startEv, clip, mode) {
   const orig = { start: clip.start, dur: clip.dur, track: clip.track, fi: clip.fadeIn, fo: clip.fadeOut };
+  const scrollEl = $("tl-scroll");
+  const scroll0 = scrollEl ? scrollEl.scrollLeft : 0;
   const x0 = startEv.clientX;
   const y0 = startEv.clientY;
   const laneH = 54;
+  let moved = false;
+
+  activeDrag = { clipId: clip.id, mode };
+  const bodyCls = mode === "move" ? "daw-dragging-move" : "daw-dragging-ew";
+  document.body.classList.add(bodyCls);
+  renderTimeline();
+
+  const formatHud = (c, fine) => {
+    const end = c.start + c.dur;
+    const tag = fine ? " [FINE]" : "";
+    if (mode === "left") return `START ${c.start.toFixed(2)}s → ${end.toFixed(2)}s (${c.dur.toFixed(2)}s)${tag}`;
+    if (mode === "right") return `KONEC ${end.toFixed(2)}s · DÉLKA ${c.dur.toFixed(2)}s${tag}`;
+    if (mode === "fi") return `FADE-IN ${c.fadeIn.toFixed(2)}s`;
+    if (mode === "fo") return `FADE-OUT ${c.fadeOut.toFixed(2)}s`;
+    return `T${c.track + 1} · ${c.start.toFixed(2)}s → ${end.toFixed(2)}s${tag}`;
+  };
 
   const onMove = (ev) => {
-    const dxSec = (ev.clientX - x0) / pxPerSec;
+    const curScroll = scrollEl ? scrollEl.scrollLeft : scroll0;
+    const dxPx = (ev.clientX - x0) + (curScroll - scroll0);
+    if (!moved && Math.abs(dxPx) < 2 && Math.abs(ev.clientY - y0) < 2) return;
+    moved = true;
+    const dxSec = dxPx / pxPerSec;
+    const fine = ev.shiftKey;
+    const effSnap = fine ? "off" : snapMode;
+
     if (mode === "move") {
-      const ns = snapTime(Math.max(0, orig.start + dxSec), project.bpm, snapMode);
+      const ns = snapTime(Math.max(0, orig.start + dxSec), project.bpm, effSnap);
       const dTr = Math.round((ev.clientY - y0) / laneH);
       const nt = Math.max(0, Math.min(project.tracks.length - 1, orig.track + dTr));
       updateClip(project, clip.id, { start: ns, track: nt });
       selectedTrack = nt;
     } else if (mode === "right") {
-      const endT = snapTime(Math.max(orig.start + 0.25, orig.start + orig.dur + dxSec), project.bpm, snapMode);
-      updateClip(project, clip.id, { dur: Math.max(0.25, endT - orig.start) });
+      const rawEnd = Math.max(orig.start + 0.25, orig.start + orig.dur + dxSec);
+      const endT = snapTime(rawEnd, project.bpm, effSnap);
+      const nd = Math.max(0.25, endT - orig.start);
+      updateClip(project, clip.id, { dur: nd, fadeIn: Math.min(orig.fi, nd), fadeOut: Math.min(orig.fo, nd) });
     } else if (mode === "left") {
-      const maxStart = orig.start + orig.dur - 0.25;
-      const ns = Math.min(maxStart, snapTime(Math.max(0, orig.start + dxSec), project.bpm, snapMode));
-      updateClip(project, clip.id, { start: ns, dur: orig.start + orig.dur - ns });
+      const origEnd = orig.start + orig.dur;
+      const maxStart = origEnd - 0.25;
+      const rawStart = Math.max(0, orig.start + dxSec);
+      const ns = Math.min(maxStart, snapTime(rawStart, project.bpm, effSnap));
+      const nd = Math.max(0.25, origEnd - ns);
+      updateClip(project, clip.id, { start: ns, dur: nd, fadeIn: Math.min(orig.fi, nd), fadeOut: Math.min(orig.fo, nd) });
     } else if (mode === "fi") {
       const maxFi = Math.max(0, clip.dur - clip.fadeOut);
       updateClip(project, clip.id, { fadeIn: Math.max(0, Math.min(maxFi, orig.fi + dxSec)) });
@@ -1674,17 +1794,23 @@ function startClipDrag(startEv, clip, mode) {
     }
     renderTimeline();
     syncInspectorValuesOnly();
+    showDragHud(ev.clientX, ev.clientY, formatHud(clip, fine));
   };
 
   const onUp = () => {
     window.removeEventListener("pointermove", onMove);
     window.removeEventListener("pointerup", onUp);
-    saveAutosave();
+    window.removeEventListener("pointercancel", onUp);
+    document.body.classList.remove(bodyCls);
+    activeDrag = null;
+    hideDragHud();
+    if (moved) saveAutosave();
     renderTimeline();
   };
 
   window.addEventListener("pointermove", onMove);
   window.addEventListener("pointerup", onUp);
+  window.addEventListener("pointercancel", onUp);
 }
 
 // Ruler scrubbing
@@ -2058,5 +2184,6 @@ async function init() {
 
 init();
 </script>
+<div class="drag-hud" id="drag-hud" aria-hidden="true"></div>
 </body>
 </html>
