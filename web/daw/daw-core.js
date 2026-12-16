@@ -94,10 +94,17 @@ function normalizeClip(project, raw, existingId = null) {
   const fadeIn = clamp(raw.fadeIn !== undefined ? raw.fadeIn : Math.min(3.0, dur * 0.25), 0.0, dur);
   const fadeOut = clamp(raw.fadeOut !== undefined ? raw.fadeOut : Math.min(4.0, dur * 0.30), 0.0, dur);
   const mult = MULT_VALUES.includes(Number(raw.tempoMult)) ? Number(raw.tempoMult) : 1.0;
-  const sketchId = typeof raw.sketchId === "string" && raw.sketchId.trim() ? raw.sketchId.trim() : "kof_symbol";
-  const label = typeof raw.label === "string" && raw.label.trim() ? raw.label.trim() : sketchId;
+  const sketchId = typeof raw.sketchId === "string" && raw.sketchId.trim() ? raw.sketchId.trim().slice(0, 128) : "kof_symbol";
+  const label = typeof raw.label === "string" && raw.label.trim() ? raw.label.trim().slice(0, 48) : sketchId.slice(0, 48);
+  const cleanCode = (typeof raw.code === "string" && raw.code.trim().length > 0) ? raw.code : null;
+  let id = existingId;
+  if (!id) {
+    const used = new Set((project?.clips || []).map((c) => c.id));
+    const cand = (typeof raw.id === "string" && raw.id.trim()) ? raw.id.trim().slice(0, 32) : "";
+    id = (cand && !used.has(cand)) ? cand : nextClipId(project);
+  }
   return {
-    id: existingId || (typeof raw.id === "string" && raw.id.trim() ? raw.id.trim() : nextClipId(project)),
+    id,
     track: clamp(Math.round(raw.track !== undefined ? raw.track : 0), 0, maxTrack),
     start,
     dur,
@@ -108,7 +115,7 @@ function normalizeClip(project, raw, existingId = null) {
     spread: clamp(raw.spread !== undefined ? raw.spread : 0.6, 0.0, 1.0),
     sketchId,
     label,
-    code: typeof raw.code === "string" ? raw.code : null,
+    code: cleanCode,
     customDef: typeof raw.customDef === "string" && raw.customDef.trim() ? raw.customDef.trim() : null,
     customBytes: raw.customBytes instanceof Uint8Array ? raw.customBytes : null
   };
@@ -165,7 +172,7 @@ export function isTrackAudible(project, trackIndex) {
 export function computeClipEnvelope(clip, t) {
   if (!clip || clip.dur <= 0) return 0;
   const dt = t - clip.start;
-  if (dt <= 0 || dt >= clip.dur) return 0;
+  if (dt < 0 || dt >= clip.dur) return 0;
 
   let fi = Math.max(0, Number(clip.fadeIn) || 0);
   let fo = Math.max(0, Number(clip.fadeOut) || 0);
@@ -246,12 +253,21 @@ export function planSchedulerTick(project, t, activeMap, trimFn, defNameFn) {
         amp,
         spread: clip.spread
       });
-    } else if (Math.abs(amp - cur.lastAmp) > 0.002) {
-      update.push({
-        clipId: clip.id,
-        nid: cur.nid,
-        amp
-      });
+    } else {
+      const ampChanged = Math.abs(amp - cur.lastAmp) > 0.002;
+      const busChanged = cur.bus !== undefined && cur.bus !== bus;
+      const tempoChanged = cur.tempoHz !== undefined && Math.abs(tempoHz - cur.tempoHz) > 0.001;
+      const spreadChanged = cur.spread !== undefined && Math.abs(clip.spread - cur.spread) > 0.005;
+      if (ampChanged || busChanged || tempoChanged || spreadChanged) {
+        update.push({
+          clipId: clip.id,
+          nid: cur.nid,
+          amp,
+          bus: busChanged ? bus : undefined,
+          tempoHz: tempoChanged ? tempoHz : undefined,
+          spread: spreadChanged ? clip.spread : undefined
+        });
+      }
     }
   }
 

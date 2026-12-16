@@ -214,3 +214,49 @@ test("computeClipAmp scales down smoothly with polyphony and clamps safely", () 
   assert.ok(a1 > a8 && a8 > 0);
   assert.ok(computeClipAmp(clip, track, 4.0, 1, 5.0) <= 0.75);
 });
+
+test("review fixes: exact t===start with fadeIn=0, duplicate clip IDs, empty code, and live bus/tempo/spread updates", () => {
+  // Exact boundary t === clip.start when fadeIn === 0 must be 1.0 (not 0)
+  assert.equal(computeClipEnvelope({ start: 0, dur: 10, fadeIn: 0, fadeOut: 2 }, 0), 1.0);
+  assert.equal(computeClipEnvelope({ start: 5, dur: 10, fadeIn: 0, fadeOut: 2 }, 5), 1.0);
+
+  // Duplicate clip IDs in JSON must be deduplicated, and whitespace code normalized to null
+  const dupJson = JSON.stringify({
+    tracks: [{ name: "T1", stem: 0 }],
+    clips: [
+      { id: "dup", track: 0, start: 0, dur: 5, sketchId: "kof_symbol", code: "   " },
+      { id: "dup", track: 0, start: 6, dur: 5, sketchId: "kof_primes", label: "x".repeat(120) }
+    ]
+  });
+  const res = deserializeProject(dupJson);
+  assert.equal(res.ok, true);
+  assert.equal(res.project.clips.length, 2);
+  assert.notEqual(res.project.clips[0].id, res.project.clips[1].id);
+  assert.equal(res.project.clips[0].code, null);
+  assert.ok(res.project.clips[1].label.length <= 48);
+
+  // Live bus/tempoHz/spread changes while playing must emit scheduler updates
+  const p = res.project;
+  const c = p.clips[0];
+  const active = new Map();
+  let step = planSchedulerTick(p, 2.0, active, () => 1.0, (x) => x.sketchId);
+  assert.equal(step.spawn.length, 1);
+  active.set(c.id, {
+    nid: 3001,
+    lastAmp: step.spawn[0].amp,
+    defName: step.spawn[0].defName,
+    bus: step.spawn[0].bus,
+    tempoHz: step.spawn[0].tempoHz,
+    spread: step.spawn[0].spread
+  });
+
+  // Change stem bus, tempoMult, and spread mid-playback
+  p.tracks[0].stem = 3;
+  c.tempoMult = 2.0;
+  c.spread = 0.95;
+  step = planSchedulerTick(p, 2.0, active, () => 1.0, (x) => x.sketchId);
+  assert.equal(step.update.length, 1);
+  assert.equal(step.update[0].bus, STEM_BUSES[3]);
+  assert.ok(step.update[0].tempoHz > active.get(c.id).tempoHz);
+  assert.equal(step.update[0].spread, 0.95);
+});

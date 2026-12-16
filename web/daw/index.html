@@ -377,9 +377,9 @@
   }
   .clip-edge {
     position: absolute;
-    top: 0; bottom: 0;
+    top: 12px; bottom: 0;
     width: 7px;
-    z-index: 5;
+    z-index: 6;
     cursor: ew-resize;
   }
   .clip-edge.left { left: 0; }
@@ -754,12 +754,16 @@ const compileBtn = $("btn-compile");
 
 let sc = null;
 let booted = false;
-let keepalive = window.AndroidAudioKeepAlive ? window.AndroidAudioKeepAlive.create() : null;
+let bootPromise = null;
+let startingPlay = false;
+let compiling = false;
+let keepalive = null;
 let anL = null, anR = null, recDest = null;
 const N = 1024;
 const bufL = new Float32Array(N);
 const bufR = new Float32Array(N);
 const loadedDefs = new Set();
+const failedDefs = new Set();
 const loadingDefs = new Map();
 const codeCache = new Map();
 
@@ -777,13 +781,13 @@ let loopEnabled = false;
 
 let playing = false;
 let rendering = false;
-let renderCancelled = false;
+let renderStopping = false;
+let activeRenderState = null;
 let renderRec = null;
-let renderChunks = [];
 let playhead = 0.0;
 let lastTickWall = 0;
 let schedTimer = null;
-let activeNodes = new Map(); // clipId -> { nid, lastAmp, defName }
+let activeNodes = new Map(); // clipId -> { nid, lastAmp, defName, bus, tempoHz, spread }
 
 function log(msg) {
   const line = `[${fmtTime(playhead)}] ${msg}`;
@@ -835,85 +839,99 @@ function getClipDefName(clip) {
   return clip.customDef || clip.sketchId;
 }
 
+function isClipReadyToSpawn(clip) {
+  if (clip.code && !clip.customDef) return false;
+  return loadedDefs.has(getClipDefName(clip));
+}
+
 // =========================================================================
 // SuperSonic (scsynth.wasm) Boot & Dual-Stage Master FX
 // =========================================================================
 async function ensureBoot() {
   if (booted) {
-    if (sc.audioContext) {
-      keepalive?.attachContext(sc.audioContext);
-      if (sc.audioContext.state === "suspended") await sc.audioContext.resume();
+    if (sc.audioContext && sc.audioContext.state === "suspended") {
+      await sc.audioContext.resume();
     }
     return;
   }
-  statePill.textContent = "booting scsynth.wasm…";
-  sc = new SuperSonic({
-    baseURL: "../ss/",
-    coreBaseURL: "../core/",
-    synthdefBaseURL: "../synthdefs/",
-    mode: crossOriginIsolated ? "sab" : "postMessage",
-    scsynthOptions: { realTimeMemorySize: 65536 }
-  });
-  await sc.init();
-  booted = true;
-  modePill.textContent = crossOriginIsolated ? "SAB (zero-copy)" : "postMessage";
-  modePill.className = "badge-on";
+  if (bootPromise) return bootPromise;
+  bootPromise = (async () => {
+    try {
+      statePill.textContent = "booting scsynth.wasm…";
+      sc = new SuperSonic({
+        baseURL: "../ss/",
+        coreBaseURL: "../core/",
+        synthdefBaseURL: "../synthdefs/",
+        mode: crossOriginIsolated ? "sab" : "postMessage",
+        scsynthOptions: { realTimeMemorySize: 65536 }
+      });
+      await sc.init();
+      booted = true;
+      modePill.textContent = crossOriginIsolated ? "SAB (zero-copy)" : "postMessage";
+      modePill.className = "badge-on";
 
-  sc.send("/g_new", SRC_GROUP, 0, 0);
-  sc.send("/g_new", MIX_GROUP, 3, SRC_GROUP);
-  await sc.loadSynthDef("kof_dj_mixer");
-  loadedDefs.add("kof_dj_mixer");
+      sc.send("/g_new", SRC_GROUP, 0, 0);
+      sc.send("/g_new", MIX_GROUP, 3, SRC_GROUP);
+      await sc.loadSynthDef("kof_dj_mixer");
+      loadedDefs.add("kof_dj_mixer");
 
-  const m = project.master;
-  // Stage 1: 4 stereo stem buses -> Dub + Filter + Tape Drive + Glue Compander -> bus 20
-  sc.send(
-    "/s_new", "kof_dj_mixer", MIXER_NODE, 0, MIX_GROUP,
-    "out", 20,
-    "bus0", 10, "bus1", 12, "bus2", 14, "bus3", 16,
-    "gain0", 0.96, "gain1", 0.92, "gain2", 0.88, "gain3", 0.86,
-    "flt0", 0.0, "flt1", 0.0, "flt2", -0.08, "flt3", 0.12,
-    "dub0", m.dubSend * 0.7, "dub1", m.dubSend, "dub2", m.dubSend * 0.85, "dub3", Math.min(0.8, m.dubSend * 1.5),
-    "xf0", 0.0, "xf1", 0.0, "xf2", 0.0, "xf3", 0.0, "xfade", 0.0,
-    "dubTime", dubTimeSec(), "dubFb", m.dubFb,
-    "revMix", 0.06, "revRoom", 0.48,
-    "mFlt", m.mFlt, "mDrive", m.mDrive,
-    "compAmt", m.compAmt, "compThresh", m.compThresh,
-    "masterGain", 0.92
-  );
-  // Stage 2: bus 20 -> Shared Master FreeVerb2 + final glue & Limiter -> bus 0
-  sc.send(
-    "/s_new", "kof_dj_mixer", MASTER_FX_NODE, 1, MIX_GROUP,
-    "out", 0,
-    "bus0", 20, "bus1", 22, "bus2", 24, "bus3", 26,
-    "gain0", 1.0, "gain1", 0.0, "gain2", 0.0, "gain3", 0.0,
-    "flt0", 0.0, "flt1", 0.0, "flt2", 0.0, "flt3", 0.0,
-    "dub0", 0.0, "dub1", 0.0, "dub2", 0.0, "dub3", 0.0,
-    "xf0", 0.0, "xf1", 0.0, "xf2", 0.0, "xf3", 0.0, "xfade", 0.0,
-    "dubTime", dubTimeSec(), "dubFb", 0.0,
-    "revMix", m.revMix, "revRoom", m.revRoom,
-    "mFlt", 0.0, "mDrive", 1.08,
-    "compAmt", 0.42, "compThresh", 0.36,
-    "masterGain", m.masterGain
-  );
-  await sc.sync();
+      const m = project.master;
+      // Stage 1: 4 stereo stem buses -> Dub + Filter + Tape Drive + Glue Compander -> bus 20
+      sc.send(
+        "/s_new", "kof_dj_mixer", MIXER_NODE, 0, MIX_GROUP,
+        "out", 20,
+        "bus0", 10, "bus1", 12, "bus2", 14, "bus3", 16,
+        "gain0", 0.96, "gain1", 0.92, "gain2", 0.88, "gain3", 0.86,
+        "flt0", 0.0, "flt1", 0.0, "flt2", -0.08, "flt3", 0.12,
+        "dub0", m.dubSend * 0.7, "dub1", m.dubSend, "dub2", m.dubSend * 0.85, "dub3", Math.min(0.8, m.dubSend * 1.5),
+        "xf0", 0.0, "xf1", 0.0, "xf2", 0.0, "xf3", 0.0, "xfade", 0.0,
+        "dubTime", dubTimeSec(), "dubFb", m.dubFb,
+        "revMix", 0.06, "revRoom", 0.48,
+        "mFlt", m.mFlt, "mDrive", m.mDrive,
+        "compAmt", m.compAmt, "compThresh", m.compThresh,
+        "masterGain", 0.92
+      );
+      // Stage 2: bus 20 -> Shared Master FreeVerb2 + final glue & Limiter -> bus 0
+      sc.send(
+        "/s_new", "kof_dj_mixer", MASTER_FX_NODE, 1, MIX_GROUP,
+        "out", 0,
+        "bus0", 20, "bus1", 22, "bus2", 24, "bus3", 26,
+        "gain0", 1.0, "gain1", 0.0, "gain2", 0.0, "gain3", 0.0,
+        "flt0", 0.0, "flt1", 0.0, "flt2", 0.0, "flt3", 0.0,
+        "dub0", 0.0, "dub1", 0.0, "dub2", 0.0, "dub3", 0.0,
+        "xf0", 0.0, "xf1", 0.0, "xf2", 0.0, "xf3", 0.0, "xfade", 0.0,
+        "dubTime", dubTimeSec(), "dubFb", 0.0,
+        "revMix", m.revMix, "revRoom", m.revRoom,
+        "mFlt", 0.0, "mDrive", 1.08,
+        "compAmt", 0.42, "compThresh", 0.36,
+        "masterGain", m.masterGain
+      );
+      await sc.sync();
 
-  const ctx = sc.audioContext;
-  keepalive?.attachContext(ctx);
-  const splitter = ctx.createChannelSplitter(2);
-  anL = ctx.createAnalyser();
-  anR = ctx.createAnalyser();
-  anL.fftSize = N;
-  anR.fftSize = N;
-  anL.smoothingTimeConstant = 0;
-  anR.smoothingTimeConstant = 0;
-  sc.node.connect(splitter);
-  splitter.connect(anL, 0);
-  splitter.connect(anR, 1);
+      const ctx = sc.audioContext;
+      const splitter = ctx.createChannelSplitter(2);
+      anL = ctx.createAnalyser();
+      anR = ctx.createAnalyser();
+      anL.fftSize = N;
+      anR.fftSize = N;
+      anL.smoothingTimeConstant = 0;
+      anR.smoothingTimeConstant = 0;
+      sc.node.connect(splitter);
+      splitter.connect(anL, 0);
+      splitter.connect(anR, 1);
 
-  recDest = ctx.createMediaStreamDestination();
-  sc.node.connect(recDest);
-  statePill.textContent = "online";
-  log("boot OK · Stage1[Compander] → Stage2[Shared FreeVerb2 + Limiter]");
+      recDest = ctx.createMediaStreamDestination();
+      sc.node.connect(recDest);
+      statePill.textContent = "online";
+      log("boot OK · Stage1[Compander] → Stage2[Shared FreeVerb2 + Limiter]");
+    } catch (err) {
+      booted = false;
+      bootPromise = null;
+      statePill.textContent = "boot error";
+      throw err;
+    }
+  })();
+  return bootPromise;
 }
 
 function syncMasterToEngine() {
@@ -941,18 +959,51 @@ function syncMasterToEngine() {
 }
 
 async function ensureClipDefLoaded(clip) {
+  // 1) Custom .scd code not yet compiled: compile first (even if sketchId is already loaded)
+  if (clip.code && !clip.customDef) {
+    const key = `compile:${clip.id}`;
+    if (failedDefs.has(key)) return false;
+    if (loadingDefs.has(key)) return loadingDefs.get(key);
+    const p = (async () => {
+      try {
+        const ok = await compileClipCode(clip, clip.code, true, true);
+        if (!ok) failedDefs.add(key);
+        return ok;
+      } finally {
+        loadingDefs.delete(key);
+      }
+    })();
+    loadingDefs.set(key, p);
+    return p;
+  }
+
   const defName = getClipDefName(clip);
   if (loadedDefs.has(defName)) return true;
+
+  // 2) Already-compiled custom bytes not yet sent to scsynth
   if (clip.customBytes) {
-    await sc.send("/d_recv", clip.customBytes);
-    await sc.sync();
-    loadedDefs.add(defName);
-    return true;
+    const key = `bytes:${defName}`;
+    if (loadingDefs.has(key)) return loadingDefs.get(key);
+    const p = (async () => {
+      try {
+        await sc.send("/d_recv", clip.customBytes);
+        await sc.sync();
+        loadedDefs.add(defName);
+        return true;
+      } catch (err) {
+        log(`ERR /d_recv ${defName}: ${err?.message || err}`);
+        failedDefs.add(key);
+        return false;
+      } finally {
+        loadingDefs.delete(key);
+      }
+    })();
+    loadingDefs.set(key, p);
+    return p;
   }
-  if (clip.code && !clip.customDef) {
-    const ok = await compileClipCode(clip, clip.code, true);
-    return ok;
-  }
+
+  // 3) Stock catalog .scsyndef
+  if (failedDefs.has(defName)) return false;
   if (loadingDefs.has(defName)) return loadingDefs.get(defName);
   const p = (async () => {
     try {
@@ -960,6 +1011,7 @@ async function ensureClipDefLoaded(clip) {
       loadedDefs.add(defName);
       return true;
     } catch (err) {
+      failedDefs.add(defName);
       log(`ERR /d_recv ${defName}: ${err?.message || err}`);
       return false;
     } finally {
@@ -1014,7 +1066,13 @@ function schedulerTick() {
       sc.send("/n_set", MASTER_FX_NODE, "masterGain", project.master.masterGain * w);
     }
     if (playhead >= totalWithTail) {
-      finishRenderOpus(false);
+      if (!renderStopping) {
+        renderStopping = true;
+        sc.send("/n_set", MASTER_FX_NODE, "masterGain", 0.0);
+        if (schedTimer) { clearInterval(schedTimer); schedTimer = null; }
+        freeAllActiveNodes();
+        setTimeout(() => finishRenderOpus(false), 85);
+      }
       return;
     }
   } else if (endSec > 0 && playhead >= totalWithTail) {
@@ -1036,8 +1094,8 @@ function schedulerTick() {
   }
 
   for (const s of actions.spawn) {
-    if (!loadedDefs.has(s.defName)) {
-      ensureClipDefLoaded(s.clip); // kick off async load; next tick spawns once ready
+    if (!isClipReadyToSpawn(s.clip)) {
+      ensureClipDefLoaded(s.clip);
       continue;
     }
     const nid = sc.nextNodeId();
@@ -1048,12 +1106,23 @@ function schedulerTick() {
       "amp", s.amp,
       "spread", s.spread
     );
-    activeNodes.set(s.clipId, { nid, lastAmp: s.amp, defName: s.defName });
+    activeNodes.set(s.clipId, {
+      nid,
+      lastAmp: s.amp,
+      defName: s.defName,
+      bus: s.bus,
+      tempoHz: s.tempoHz,
+      spread: s.spread
+    });
   }
 
   for (const u of actions.update) {
-    sc.send("/n_set", u.nid, "amp", u.amp);
+    const args = ["amp", u.amp];
     const cur = activeNodes.get(u.clipId);
+    if (u.bus !== undefined) { args.push("out", u.bus); if (cur) cur.bus = u.bus; }
+    if (u.tempoHz !== undefined) { args.push("tempo", u.tempoHz); if (cur) cur.tempoHz = u.tempoHz; }
+    if (u.spread !== undefined) { args.push("spread", u.spread); if (cur) cur.spread = u.spread; }
+    sc.send("/n_set", u.nid, ...args);
     if (cur) cur.lastAmp = u.amp;
   }
 
@@ -1063,6 +1132,7 @@ function schedulerTick() {
 
 async function preloadProjectDefs() {
   await ensureBoot();
+  failedDefs.clear();
   const seen = new Set();
   for (const clip of project.clips) {
     const key = clip.code ? clip.id : clip.sketchId;
@@ -1075,32 +1145,41 @@ async function preloadProjectDefs() {
 }
 
 async function startPlayback() {
-  if (rendering) return;
+  if (rendering || startingPlay) return;
   if (playing) {
     // Pause
     playing = false;
-    clearInterval(schedTimer);
-    schedTimer = null;
+    if (schedTimer) { clearInterval(schedTimer); schedTimer = null; }
     freeAllActiveNodes();
+    keepalive?.setActive(false);
     $("btn-play").textContent = "▶ PLAY [Space]";
     statePill.textContent = "paused";
     return;
   }
-  await ensureBoot();
-  syncMasterToEngine();
-  // Preload visible clips without blocking long projects if already cached
-  for (const clip of project.clips) {
-    if (!loadedDefs.has(getClipDefName(clip))) ensureClipDefLoaded(clip);
-  }
-  const endSec = computeProjectEnd(project);
-  if (endSec > 0 && playhead >= endSec + project.master.tailSec) playhead = 0;
+  startingPlay = true;
+  try {
+    await ensureBoot();
+    if (rendering || playing) return;
+    syncMasterToEngine();
+    for (const clip of project.clips) {
+      if (!isClipReadyToSpawn(clip)) ensureClipDefLoaded(clip);
+    }
+    const endSec = computeProjectEnd(project);
+    if (endSec > 0 && playhead >= endSec + project.master.tailSec) playhead = 0;
 
-  playing = true;
-  lastTickWall = performance.now();
-  schedTimer = setInterval(schedulerTick, 25);
-  $("btn-play").textContent = "❚❚ PAUSE [Space]";
-  statePill.textContent = "playing";
-  schedulerTick();
+    playing = true;
+    keepalive?.setActive(true);
+    lastTickWall = performance.now();
+    if (schedTimer) clearInterval(schedTimer);
+    schedTimer = setInterval(schedulerTick, 25);
+    $("btn-play").textContent = "❚❚ PAUSE [Space]";
+    statePill.textContent = "playing";
+    schedulerTick();
+  } catch (err) {
+    log("ERR boot/play: " + (err?.message || err));
+  } finally {
+    startingPlay = false;
+  }
 }
 
 function stopPlayback(resetHead = true) {
@@ -1111,6 +1190,7 @@ function stopPlayback(resetHead = true) {
   playing = false;
   if (schedTimer) { clearInterval(schedTimer); schedTimer = null; }
   freeAllActiveNodes();
+  keepalive?.setActive(false);
   if (resetHead) playhead = 0.0;
   $("btn-play").textContent = "▶ PLAY [Space]";
   statePill.textContent = booted ? "online" : "idle";
@@ -1132,9 +1212,14 @@ function seekTo(sec) {
 // =========================================================================
 // Live Per-Clip .scd Compiler (POST ../api/compile)
 // =========================================================================
-async function compileClipCode(clip, code, silent = false) {
+async function compileClipCode(clip, code, silent = false, allowDuringRenderPrep = false) {
   if (!code || !code.trim()) return false;
+  if (!allowDuringRenderPrep && (compiling || rendering)) return false;
+  const targetProject = project;
+  const clipId = clip.id;
+  compiling = true;
   compileBtn.disabled = true;
+  failedDefs.delete(`compile:${clipId}`);
   if (!silent) setCompileStatus("", `Kompiluji ${clip.label} přes ../api/compile (bwrap sandbox)…`);
   try {
     const resp = await fetch("../api/compile", {
@@ -1149,22 +1234,27 @@ async function compileClipCode(clip, code, silent = false) {
       log(`ERR compile ${clip.label}: ${msg.split("\n")[0]}`);
       return false;
     }
-    const defName = resp.headers.get("X-SynthDef-Name") || `kof_daw_${clip.id}`;
+    const defName = resp.headers.get("X-SynthDef-Name") || `kof_daw_${clipId}`;
     const ms = resp.headers.get("X-Compile-Ms") || "?";
     const bytes = new Uint8Array(await resp.arrayBuffer());
-    updateClip(project, clip.id, { code, customDef: defName, customBytes: bytes });
+
+    // Bail out if project switched or clip was deleted while compile was in flight
+    if (project !== targetProject || !project.clips.some((c) => c.id === clipId)) {
+      return false;
+    }
+
+    updateClip(project, clipId, { code, customDef: defName, customBytes: bytes });
     saveAutosave();
 
     if (booted && sc) {
       await sc.send("/d_recv", bytes);
       await sc.sync();
       loadedDefs.add(defName);
-      // Hot-swap live if this clip is currently sounding
-      if (activeNodes.has(clip.id)) {
-        const cur = activeNodes.get(clip.id);
+      if (activeNodes.has(clipId)) {
+        const cur = activeNodes.get(clipId);
         sc.send("/n_set", cur.nid, "amp", 0.0);
         sc.send("/n_free", cur.nid);
-        activeNodes.delete(clip.id);
+        activeNodes.delete(clipId);
         if (playing) schedulerTick();
       }
     }
@@ -1176,6 +1266,7 @@ async function compileClipCode(clip, code, silent = false) {
     setCompileStatus("err", `Síťová chyba při kompilaci: ${err?.message || err}`);
     return false;
   } finally {
+    compiling = false;
     compileBtn.disabled = false;
   }
 }
@@ -1191,89 +1282,100 @@ async function startRenderOpus() {
     return;
   }
   stopPlayback(true);
+  rendering = true;
+  renderStopping = false;
   $("btn-render").disabled = true;
   $("render-box").classList.add("show");
   $("render-label").textContent = "PŘÍPRAVA…";
   $("render-bar-fill").style.width = "0%";
   statePill.textContent = "preparing render…";
 
-  const ready = await preloadProjectDefs();
-  if (!ready) {
-    $("render-box").classList.remove("show");
-    $("btn-render").disabled = false;
-    statePill.textContent = "render error";
-    log("ERR: render zrušen (nepodařilo se načíst nebo zkompilovat některý klip).");
-    return;
-  }
-
-  syncMasterToEngine();
-  renderChunks = [];
-  renderCancelled = false;
-
-  const nativeOgg = MediaRecorder.isTypeSupported("audio/ogg;codecs=opus");
-  const mime = nativeOgg
-    ? "audio/ogg;codecs=opus"
-    : (MediaRecorder.isTypeSupported("audio/webm;codecs=opus") ? "audio/webm;codecs=opus" : "audio/webm");
-
   try {
-    renderRec = new MediaRecorder(recDest.stream, { mimeType: mime, audioBitsPerSecond: 192000 });
-  } catch (err) {
-    $("render-box").classList.remove("show");
-    $("btn-render").disabled = false;
-    log("ERR MediaRecorder: " + (err?.message || err));
-    return;
-  }
-
-  renderRec.ondataavailable = (ev) => { if (ev.data.size > 0) renderChunks.push(ev.data); };
-  renderRec.onstop = async () => {
-    const cancelled = renderCancelled;
-    if (booted && sc) sc.send("/n_set", MASTER_FX_NODE, "masterGain", project.master.masterGain);
-    if (cancelled) {
-      log("Render zrušen uživatelem.");
+    const ready = await preloadProjectDefs();
+    if (!ready || !rendering) {
+      finishRenderOpus(true);
+      log("ERR: render zrušen (nepodařilo se načíst nebo zkompilovat některý klip).");
       return;
     }
-    const rawBlob = new Blob(renderChunks, { type: mime });
-    let outBlob = rawBlob;
-    let ext = nativeOgg ? "opus" : "webm";
-    let note = nativeOgg ? "nativní Ogg/Opus" : "WebM";
-    if (!nativeOgg) {
-      try {
-        const oggBytes = webmToOggOpus(await rawBlob.arrayBuffer(), `${project.name} / scsynth.wasm DAW`);
-        outBlob = new Blob([oggBytes], { type: "audio/ogg;codecs=opus" });
-        ext = "opus";
-        note = "Ogg/Opus remux";
-      } catch (err) {
-        log("WARN webm2opus fallback na .webm: " + (err?.message || err));
-      }
-    }
-    const stamp = new Date().toISOString().replace(/[:T]/g, "-").slice(0, 16);
-    const safeName = (project.name || "kof-daw").replace(/[^a-zA-Z0-9_-]+/g, "_");
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(outBlob);
-    a.download = `${safeName}-${stamp}.${ext}`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-    log(`✔ RENDER stažen: ${a.download} (${(outBlob.size / 1024).toFixed(0)} KB · ${note})`);
-  };
 
-  playhead = 0.0;
-  rendering = true;
-  statePill.textContent = "RENDERING .OPUS";
-  statePill.className = "badge-rec";
-  renderRec.start(250);
-  lastTickWall = performance.now();
-  schedTimer = setInterval(schedulerTick, 25);
-  schedulerTick();
-  log(`● RENDER .OPUS spuštěn (${fmtTime(endSec)} + ${project.master.tailSec.toFixed(1)}s tail)`);
+    syncMasterToEngine();
+    const localChunks = [];
+    const recState = { cancelled: false, projectName: project.name || "kof-daw" };
+    activeRenderState = recState;
+
+    const nativeOgg = MediaRecorder.isTypeSupported("audio/ogg;codecs=opus");
+    const mime = nativeOgg
+      ? "audio/ogg;codecs=opus"
+      : (MediaRecorder.isTypeSupported("audio/webm;codecs=opus") ? "audio/webm;codecs=opus" : "audio/webm");
+
+    const rec = new MediaRecorder(recDest.stream, { mimeType: mime, audioBitsPerSecond: 192000 });
+    renderRec = rec;
+
+    rec.ondataavailable = (ev) => { if (ev.data.size > 0) localChunks.push(ev.data); };
+    rec.onerror = (ev) => {
+      log("ERR MediaRecorder: " + (ev?.error?.message || "unknown error"));
+      recState.cancelled = true;
+      finishRenderOpus(true);
+    };
+    rec.onstop = async () => {
+      if (booted && sc) sc.send("/n_set", MASTER_FX_NODE, "masterGain", project.master.masterGain);
+      if (recState.cancelled) {
+        log("Render zrušen.");
+        return;
+      }
+      const rawBlob = new Blob(localChunks, { type: mime });
+      let outBlob = rawBlob;
+      let ext = nativeOgg ? "opus" : "webm";
+      let note = nativeOgg ? "nativní Ogg/Opus" : "WebM";
+      if (!nativeOgg) {
+        try {
+          const oggBytes = webmToOggOpus(await rawBlob.arrayBuffer(), `${recState.projectName} / scsynth.wasm DAW`);
+          outBlob = new Blob([oggBytes], { type: "audio/ogg;codecs=opus" });
+          ext = "opus";
+          note = "Ogg/Opus remux";
+        } catch (err) {
+          log("WARN webm2opus fallback na .webm: " + (err?.message || err));
+        }
+      }
+      const stamp = new Date().toISOString().replace(/[:T]/g, "-").slice(0, 16);
+      const safeName = recState.projectName.replace(/[^a-zA-Z0-9_-]+/g, "_");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(outBlob);
+      a.download = `${safeName}-${stamp}.${ext}`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      log(`✔ RENDER stažen: ${a.download} (${(outBlob.size / 1024).toFixed(0)} KB · ${note})`);
+    };
+
+    playhead = 0.0;
+    statePill.textContent = "RENDERING .OPUS";
+    statePill.className = "badge-rec";
+    keepalive?.setActive(true);
+    rec.start(250);
+    lastTickWall = performance.now();
+    if (schedTimer) clearInterval(schedTimer);
+    schedTimer = setInterval(schedulerTick, 25);
+    schedulerTick();
+    log(`● RENDER .OPUS spuštěn (${fmtTime(endSec)} + ${project.master.tailSec.toFixed(1)}s tail)`);
+  } catch (err) {
+    log("ERR render: " + (err?.message || err));
+    finishRenderOpus(true);
+  }
 }
 
 function finishRenderOpus(cancelled) {
-  renderCancelled = cancelled;
+  if (activeRenderState && cancelled) activeRenderState.cancelled = true;
   rendering = false;
+  renderStopping = false;
   if (schedTimer) { clearInterval(schedTimer); schedTimer = null; }
   freeAllActiveNodes();
-  if (renderRec && renderRec.state === "recording") {
-    try { renderRec.stop(); } catch {}
+  keepalive?.setActive(false);
+  const rec = renderRec;
+  renderRec = null;
+  if (rec && rec.state === "recording") {
+    try { rec.stop(); } catch {}
+  } else if (booted && sc) {
+    sc.send("/n_set", MASTER_FX_NODE, "masterGain", project.master.masterGain);
   }
   $("render-box").classList.remove("show");
   $("btn-render").disabled = false;
@@ -1324,8 +1426,11 @@ function renderCatalogList() {
     const row = document.createElement("div");
     row.className = "cat-row";
     row.title = `Přidat ${e.id} na vybranou stopu`;
-    row.innerHTML = `<span class="cat-name">${e.id}</span><span class="cat-meta">${e.author || "kof"}</span><button class="kbtn mini" type="button">+</button>`;
+    row.innerHTML = `<span class="cat-name"></span><span class="cat-meta"></span><button class="kbtn mini" type="button">+</button>`;
+    row.querySelector(".cat-name").textContent = e.id;
+    row.querySelector(".cat-meta").textContent = e.author || "kof";
     const dropIt = () => {
+      if (rendering) return;
       const start = snapTime(playhead, project.bpm, snapMode);
       const c = addClip(project, {
         track: selectedTrack,
@@ -1419,7 +1524,7 @@ function renderTimeline() {
     const stemOpts = STEM_LABELS.map((lbl, si) => `<option value="${si}" ${tr.stem === si ? "selected" : ""}>${lbl}</option>`).join("");
     hdr.innerHTML = `
       <div class="tl-track-top">
-        <span class="tl-track-name">${tr.name}</span>
+        <span class="tl-track-name"></span>
         <button class="kbtn mini" data-act="rm" title="Smazat stopu">×</button>
       </div>
       <div class="tl-track-ctrl">
@@ -1428,9 +1533,11 @@ function renderTimeline() {
         <button class="kbtn mini ${tr.solo ? "amber" : ""}" data-act="solo">S</button>
         <input type="range" data-act="gain" min="0" max="1.5" step="0.02" value="${tr.gain}" title="Track gain">
       </div>`;
+    hdr.querySelector(".tl-track-name").textContent = tr.name;
 
     hdr.querySelector('[data-act="rm"]').addEventListener("click", (ev) => {
       ev.stopPropagation();
+      if (rendering) return;
       if (removeTrack(project, ti)) {
         if (selectedTrack >= project.tracks.length) selectedTrack = project.tracks.length - 1;
         if (selectedClipId && !project.clips.some((c) => c.id === selectedClipId)) {
@@ -1443,24 +1550,28 @@ function renderTimeline() {
     });
     hdr.querySelector('[data-act="stem"]').addEventListener("change", (ev) => {
       ev.stopPropagation();
+      if (rendering) return;
       tr.stem = Number(ev.target.value);
       saveAutosave();
       renderTimeline();
     });
     hdr.querySelector('[data-act="mute"]').addEventListener("click", (ev) => {
       ev.stopPropagation();
+      if (rendering) return;
       tr.mute = !tr.mute;
       saveAutosave();
       renderTimeline();
     });
     hdr.querySelector('[data-act="solo"]').addEventListener("click", (ev) => {
       ev.stopPropagation();
+      if (rendering) return;
       tr.solo = !tr.solo;
       saveAutosave();
       renderTimeline();
     });
     hdr.querySelector('[data-act="gain"]').addEventListener("input", (ev) => {
       ev.stopPropagation();
+      if (rendering) return;
       tr.gain = Number(ev.target.value);
       saveAutosave();
     });
@@ -1470,7 +1581,7 @@ function renderTimeline() {
     lane.style.width = `${lanesW}px`;
     lane.style.backgroundSize = `${gridPx}px 100%`;
     lane.addEventListener("dblclick", (ev) => {
-      if (ev.target !== lane) return;
+      if (rendering || ev.target !== lane) return;
       const rect = lane.getBoundingClientRect();
       const t = snapTime((ev.clientX - rect.left) / pxPerSec, project.bpm, snapMode);
       const baseSketch = catalog[0]?.id || "kof_symbol";
@@ -1500,14 +1611,16 @@ function renderTimeline() {
       el.innerHTML = `
         ${buildClipEnvSvg(clip, wPx)}
         <div class="clip-body">
-          <div class="clip-title">${clip.label}</div>
-          <div class="clip-sub">${clip.dur.toFixed(1)}s · fi:${clip.fadeIn.toFixed(1)} fo:${clip.fadeOut.toFixed(1)} · g:${clip.gain.toFixed(2)}</div>
+          <div class="clip-title"></div>
+          <div class="clip-sub"></div>
         </div>
         <div class="clip-edge left" data-drag="left" title="Ořez zleva"></div>
         <div class="clip-edge right" data-drag="right" title="Změna délky"></div>
         <div class="clip-fade-handle in" data-drag="fi" style="left:${Math.max(5, fiPx)}px" title="Fade-in"></div>
         <div class="clip-fade-handle out" data-drag="fo" style="right:${Math.max(5, foPx)}px" title="Fade-out"></div>
       `;
+      el.querySelector(".clip-title").textContent = clip.label;
+      el.querySelector(".clip-sub").textContent = `${clip.dur.toFixed(1)}s · fi:${clip.fadeIn.toFixed(1)} fo:${clip.fadeOut.toFixed(1)} · g:${clip.gain.toFixed(2)}`;
 
       el.addEventListener("pointerdown", (ev) => {
         if (rendering) return;
@@ -1553,9 +1666,11 @@ function startClipDrag(startEv, clip, mode) {
       const ns = Math.min(maxStart, snapTime(Math.max(0, orig.start + dxSec), project.bpm, snapMode));
       updateClip(project, clip.id, { start: ns, dur: orig.start + orig.dur - ns });
     } else if (mode === "fi") {
-      updateClip(project, clip.id, { fadeIn: Math.max(0, Math.min(clip.dur, orig.fi + dxSec)) });
+      const maxFi = Math.max(0, clip.dur - clip.fadeOut);
+      updateClip(project, clip.id, { fadeIn: Math.max(0, Math.min(maxFi, orig.fi + dxSec)) });
     } else if (mode === "fo") {
-      updateClip(project, clip.id, { fadeOut: Math.max(0, Math.min(clip.dur, orig.fo - dxSec)) });
+      const maxFo = Math.max(0, clip.dur - clip.fadeIn);
+      updateClip(project, clip.id, { fadeOut: Math.max(0, Math.min(maxFo, orig.fo - dxSec)) });
     }
     renderTimeline();
     syncInspectorValuesOnly();
@@ -1600,23 +1715,27 @@ function selectedClip() {
 function syncInspectorValuesOnly() {
   const c = selectedClip();
   if (!c) return;
-  $("p-start").value = c.start.toFixed(2);
+  const setVal = (id, v) => {
+    const el = $(id);
+    if (el && document.activeElement !== el) el.value = v;
+  };
+  setVal("p-start", c.start.toFixed(2));
   $("v-start").textContent = c.start.toFixed(1);
-  $("p-dur").value = c.dur.toFixed(2);
+  setVal("p-dur", c.dur.toFixed(2));
   $("v-dur").textContent = c.dur.toFixed(1);
-  $("p-fi").max = String(Math.max(1, c.dur));
-  $("p-fi").value = c.fadeIn.toFixed(1);
+  $("p-fi").max = String(Math.max(0.25, c.dur));
+  setVal("p-fi", c.fadeIn.toFixed(1));
   $("v-fi").textContent = c.fadeIn.toFixed(1);
-  $("p-fo").max = String(Math.max(1, c.dur));
-  $("p-fo").value = c.fadeOut.toFixed(1);
+  $("p-fo").max = String(Math.max(0.25, c.dur));
+  setVal("p-fo", c.fadeOut.toFixed(1));
   $("v-fo").textContent = c.fadeOut.toFixed(1);
-  $("p-gain").value = c.gain.toFixed(2);
+  setVal("p-gain", c.gain.toFixed(2));
   $("v-gain").textContent = c.gain.toFixed(2);
-  $("p-mult").value = String(c.tempoMult);
+  setVal("p-mult", String(c.tempoMult));
   $("v-mult").textContent = c.tempoMult < 1 ? `÷${Math.round(1 / c.tempoMult)}` : `×${c.tempoMult}`;
-  $("p-spread").value = c.spread.toFixed(2);
+  setVal("p-spread", c.spread.toFixed(2));
   $("v-spread").textContent = c.spread.toFixed(2);
-  $("p-label").value = c.label;
+  setVal("p-label", c.label);
 }
 
 async function loadInspectorForSelected() {
@@ -1652,6 +1771,7 @@ async function loadInspectorForSelected() {
 
 const bindClipParam = (elId, key, parseFn) => {
   $(elId).addEventListener("input", (ev) => {
+    if (rendering) return;
     const c = selectedClip();
     if (!c) return;
     updateClip(project, c.id, { [key]: parseFn(ev.target.value) });
@@ -1684,6 +1804,7 @@ $("btn-tpl").addEventListener("click", () => {
   editorEl.value = `// Generátorový blok pro DAW (Ctrl+Enter pro kompilaci)\n{\n  var trig = Impulse.kr(tempo * [1, 2, 3, 4]);\n  var env = Decay2.kr(trig, 0.008, [0.5, 0.3, 0.16, 0.09] / tempo);\n  var f = [55, 110, 165, 220] * Duty.kr(4 / tempo, 0, Dseq([1, 1.25, 1.5, 1.333], inf));\n  var sig = SinOsc.ar(f, SinOsc.ar(f * 0.5) * env * 2pi) * env;\n  Splay.ar(sig, spread, amp);\n}\n`;
 });
 $("btn-reset-code").addEventListener("click", () => {
+  if (rendering) return;
   const c = selectedClip();
   if (!c) return;
   updateClip(project, c.id, { code: null, customDef: null, customBytes: null });
@@ -1693,6 +1814,7 @@ $("btn-reset-code").addEventListener("click", () => {
   setCompileStatus("", `Obnoven původní katalogový sketch ${c.sketchId}.`);
 });
 $("btn-clip-dup").addEventListener("click", () => {
+  if (rendering) return;
   const c = selectedClip();
   if (!c) return;
   const dup = duplicateClip(project, c.id);
@@ -1704,6 +1826,7 @@ $("btn-clip-dup").addEventListener("click", () => {
   }
 });
 $("btn-clip-del").addEventListener("click", () => {
+  if (rendering) return;
   const c = selectedClip();
   if (!c) return;
   deleteClip(project, c.id);
@@ -1754,6 +1877,7 @@ $("sel-snap").addEventListener("change", (ev) => { snapMode = ev.target.value; }
 $("btn-zoom-in").addEventListener("click", () => { pxPerSec = Math.min(60, pxPerSec * 1.35); renderTimeline(); });
 $("btn-zoom-out").addEventListener("click", () => { pxPerSec = Math.max(4, pxPerSec / 1.35); renderTimeline(); });
 $("btn-add-track").addEventListener("click", () => {
+  if (rendering) return;
   const tr = addTrack(project);
   if (tr) {
     selectedTrack = tr.id;
@@ -1836,7 +1960,7 @@ window.addEventListener("keydown", (ev) => {
     startPlayback();
   } else if (ev.key === "Escape") {
     stopPlayback(true);
-  } else if ((ev.key === "Delete" || ev.key === "Backspace") && !inText) {
+  } else if ((ev.key === "Delete" || ev.key === "Backspace") && !inText && !rendering) {
     const c = selectedClip();
     if (c) {
       ev.preventDefault();
@@ -1846,7 +1970,7 @@ window.addEventListener("keydown", (ev) => {
       renderTimeline();
       loadInspectorForSelected();
     }
-  } else if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "d" && !inText) {
+  } else if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "d" && !inText && !rendering) {
     const c = selectedClip();
     if (c) {
       ev.preventDefault();
@@ -1906,6 +2030,14 @@ function tickScope(ts) {
 // Init
 // =========================================================================
 async function init() {
+  keepalive = window.createAndroidAudioKeepalive?.({
+    getContext: () => sc?.audioContext || null,
+    isPlaying: () => playing || rendering,
+    onPlay: () => { if (!playing && !rendering) startPlayback(); },
+    onStop: () => stopPlayback(false),
+    onLog: log
+  }) || null;
+
   try {
     const r = await fetch("../catalog.json?v=636-rms", { cache: "no-cache" });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
