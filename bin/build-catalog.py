@@ -37,15 +37,39 @@ WEB_CATALOG = ROOT / "web/catalog.json"
 # Hard blockers (external plugins, disk/net/MIDI IO, buffers, custom classes)
 BANNED_RE = re.compile(
     r"\b("
-    r"Perlin3|DWGReverb|DWGPlucked|DWG|Buffer|DiskIn|DiskOut|VDiskIn|PlayBuf|BufRd|BufWr|RecordBuf|"
+    r"DWGPlucked|DWGBowed|DWGSoundBoard|Buffer|DiskIn|DiskOut|VDiskIn|PlayBuf|BufRd|BufWr|RecordBuf|"
     r"SoundIn|AudioIn|OSCdef|OSCFunc|MIDIFunc|MIDIdef|MIDIIn|MIDIOut|NetAddr|SerialPort|"
     r"Server|File|Pipe|unixCmd|systemCmd|OpenObject|Pbind|Pdef|Tdef|Routine|Task|Fork|"
-    r"FFT|IFFT|PV_|PitchShift|TGrains|GrainBuf|GrainIn|Warp1|MoogLadder|DFM1|Decimator|"
-    r"BBandPass|BHiPass|BLowPass|BLowShelf|BHiShelf|BPeakEQ|BAllPass|JPverb|Greyhole|NHHall|"
-    r"NumChannels|HarmonicOsc|MiBraids|MiPlaits|MiRings|MiClouds|VbJonVerb|WaveLoss|Squiz|"
+    r"FFT|IFFT|PV_|TGrains|GrainBuf|GrainIn|Warp1|MoogLadder|DFM1|"
+    r"JPverb|Greyhole|NHHall|"
+    r"HarmonicOsc|MiBraids|MiPlaits|MiRings|MiClouds|VbJonVerb|WaveLoss|Squiz|"
     r"LoadBuf|SoundFile|b\s*=\s*Buffer|LocalBuf|AutoIDE|RedPhasor|SinTone"
     r")\b"
 )
+
+SCLANG_SHIMS = (
+    "    var kofNumCh = { |in, n=2|\n"
+    "      var arr = in.asArray;\n"
+    "      if(n <= 1, { Mix(arr) }, { if(n == 2, { Splay.ar(arr) }, { Array.fill(n, { |i| arr.wrapAt(i) }) }) });\n"
+    "    };\n"
+    "    var kofDWGRev = { |in, len=2000, c1=1, c3=10, mix=1, mul=1, add=0|\n"
+    "      var mono = Mix(in.asArray);\n"
+    "      var lval = len.asArray.mean;\n"
+    "      var room = if(lval.isNumber, { (lval / 100.0).clip(10, 120) }, { 50 });\n"
+    "      var c1val = c1.asArray.mean;\n"
+    "      var rtime = (2.5 / c1val.max(0.05)).clip(0.3, 12.0);\n"
+    "      var wet = GVerb.ar(mono, room, rtime, 0.5, 0.5, 15, 0.0, 0.5, 0.5) * 0.5;\n"
+    "      var dry = Splay.ar(in.asArray);\n"
+    "      (((dry * (1.0 - mix)) + (wet * mix)) * mul) + add;\n"
+    "    };\n"
+)
+
+
+def rewrite_compat_ugens(inner: str) -> str:
+    """Rewrite DWGReverb* -> GVerb shim and NumChannels -> Splay/Mix shim (non-destructive, compile-time only)."""
+    s = re.sub(r"\bDWGReverb(?:C1C3|3Band)?\.ar\s*\(", "kofDWGRev.value(", inner)
+    s = re.sub(r"\bNumChannels\.(?:ar|kr)\s*\(", "kofNumCh.value(", s)
+    return s
 
 
 def strip_comments(src: str) -> str:
@@ -295,8 +319,9 @@ def prepare_inner_for_synthdef(c: dict) -> str | None:
     if not (body.startswith("{") and body.endswith("}")):
         return None
     inner = body[1:-1]
-    inner = re.sub(r"~tempo\.kr\b", "tempo", inner)
+    inner = re.sub(r"~tempo\.(?:kr|ar)\b", "tempo", inner)
     inner = re.sub(r"~tempo\b", "tempo", inner)
+    inner = rewrite_compat_ugens(inner)
 
     # Kof classic continuous proxy path (100% preserved behavior)
     if c["kind"] == "kof_proxy":
@@ -304,6 +329,7 @@ def prepare_inner_for_synthdef(c: dict) -> str | None:
             return None
         return (
             f'  SynthDef(\\{c["id"]}, {{ |out=0, tempo={c["tempo"]}, amp=0.35, spread=0.5|\n'
+            f'{SCLANG_SHIMS}'
             f'    var kofSig = {{\n{inner}\n    }}.value;\n'
             f'    kofSig = LeakDC.ar(kofSig);\n'
             f'    if(kofSig.isArray.not, {{ kofSig = [kofSig, kofSig] }});\n'
@@ -445,6 +471,7 @@ def prepare_inner_for_synthdef(c: dict) -> str | None:
 
     return (
         f'  SynthDef(\\{c["id"]}, {{ |out=0, tempo={c["tempo"]}, amp=0.35, spread=0.5|\n'
+        f'{SCLANG_SHIMS}'
         f'    var kofSig = {{\n{final_inner}\n    }}.value;\n'
         f'    kofSig = LeakDC.ar(kofSig);\n'
         f'    if(kofSig.isArray.not, {{ kofSig = [kofSig, kofSig] }});\n'

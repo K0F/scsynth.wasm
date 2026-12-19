@@ -132,6 +132,30 @@ def extract_proxy_body(src: str) -> tuple[str, str]:
     return "raw", src
 
 
+SCLANG_SHIMS = (
+    "    var kofNumCh = { |in, n=2|\n"
+    "      var arr = in.asArray;\n"
+    "      if(n <= 1, { Mix(arr) }, { if(n == 2, { Splay.ar(arr) }, { Array.fill(n, { |i| arr.wrapAt(i) }) }) });\n"
+    "    };\n"
+    "    var kofDWGRev = { |in, len=2000, c1=1, c3=10, mix=1, mul=1, add=0|\n"
+    "      var mono = Mix(in.asArray);\n"
+    "      var lval = len.asArray.mean;\n"
+    "      var room = if(lval.isNumber, { (lval / 100.0).clip(10, 120) }, { 50 });\n"
+    "      var c1val = c1.asArray.mean;\n"
+    "      var rtime = (2.5 / c1val.max(0.05)).clip(0.3, 12.0);\n"
+    "      var wet = GVerb.ar(mono, room, rtime, 0.5, 0.5, 15, 0.0, 0.5, 0.5) * 0.5;\n"
+    "      var dry = Splay.ar(in.asArray);\n"
+    "      (((dry * (1.0 - mix)) + (wet * mix)) * mul) + add;\n"
+    "    };\n"
+)
+
+
+def rewrite_compat_ugens(inner: str) -> str:
+    s = re.sub(r"\bDWGReverb(?:C1C3|3Band)?\.ar\s*\(", "kofDWGRev.value(", inner)
+    s = re.sub(r"\bNumChannels\.(?:ar|kr)\s*\(", "kofNumCh.value(", s)
+    return s
+
+
 def build_user_scd(src: str, def_name: str, out_dir_inside: str) -> str:
     mode, body = extract_proxy_body(src)
 
@@ -149,20 +173,24 @@ def build_user_scd(src: str, def_name: str, out_dir_inside: str) -> str:
         )
         if ".writeDefFile(" not in patched:
             patched = patched.rstrip().rstrip(";") + f".writeDefFile({json.dumps(out_dir_inside)});"
-        return f"(\n{patched}\n)\n"
+        patched = rewrite_compat_ugens(patched)
+        return f"(\n{SCLANG_SHIMS}{patched}\n)\n"
 
     inner = body.strip()
     if inner.startswith("{") and inner.endswith("}"):
         inner = inner[1:-1]
+    inner = re.sub(r"~tempo\.(?:kr|ar)\b", "tempo", inner)
     inner = re.sub(r"~tempo\b", "tempo", inner)
+    inner = rewrite_compat_ugens(inner)
     has_out = bool(re.search(r"\bOut\s*\.\s*ar\b", strip_comments(inner)))
 
     if re.match(r"\s*(\||arg\b)", inner):
         fn_expr = "{" + inner + "}"
         if has_out:
-            return f"(\nSynthDef(\\{def_name}, {fn_expr}).writeDefFile({json.dumps(out_dir_inside)});\n)\n"
+            return f"(\n{SCLANG_SHIMS}SynthDef(\\{def_name}, {fn_expr}).writeDefFile({json.dumps(out_dir_inside)});\n)\n"
         return (
             f"(\nSynthDef(\\{def_name}, {{ |out=0, tempo=1.5, amp=0.35, spread=0.5|\n"
+            f"{SCLANG_SHIMS}"
             f"    var kofFn = {fn_expr};\n"
             f"    var kofSig = kofFn.value(tempo, amp, spread);\n"
             f"    kofSig = LeakDC.ar(kofSig);\n"
@@ -175,12 +203,14 @@ def build_user_scd(src: str, def_name: str, out_dir_inside: str) -> str:
     if has_out:
         return (
             f"(\nSynthDef(\\{def_name}, {{ |out=0, tempo=1.5, amp=0.35, spread=0.5|\n"
+            f"{SCLANG_SHIMS}"
             f"{inner}\n"
             f"}}).writeDefFile({json.dumps(out_dir_inside)});\n)\n"
         )
 
     return (
         f"(\nSynthDef(\\{def_name}, {{ |out=0, tempo=1.5, amp=0.35, spread=0.5|\n"
+        f"{SCLANG_SHIMS}"
         f"    var kofSig = {{\n{inner}\n    }}.value;\n"
         f"    kofSig = LeakDC.ar(kofSig);\n"
         f"    if(kofSig.isArray.not, {{ kofSig = [kofSig, kofSig] }});\n"
