@@ -748,9 +748,12 @@ function updateAutoRmsUI() {
       info.textContent = "live kód (trim ×1.00)";
     } else if (e && typeof e.trim_db === "number" && e.loudness_status !== "silent" && e.loudness_status !== "nan") {
       const sign = e.trim_db >= 0 ? "+" : "";
+      const lufsVal = typeof e.lufs === "number" ? e.lufs : (typeof e.rms_db === "number" ? e.rms_db : -18);
+      const trimVal = typeof e.trim === "number" ? e.trim : 1.0;
+      const pkVal = typeof e.peak_db === "number" ? e.peak_db : 0.0;
       info.textContent = autoRms
-        ? `LUFS ${e.lufs.toFixed(1)} · trim ${sign}${e.trim_db.toFixed(1)} dB (×${e.trim.toFixed(2)})`
-        : `raw · LUFS ${e.lufs.toFixed(1)} · pk ${e.peak_db.toFixed(1)} dB`;
+        ? `LUFS ${lufsVal.toFixed(1)} · trim ${sign}${e.trim_db.toFixed(1)} dB (×${trimVal.toFixed(2)})`
+        : `raw · LUFS ${lufsVal.toFixed(1)} · pk ${pkVal.toFixed(1)} dB`;
     } else if (e && e.loudness_status === "silent") {
       info.textContent = "tichý / pomalý náběh (×1.00)";
     } else if (e && e.loudness_status === "nan") {
@@ -1484,7 +1487,7 @@ async function applyHashState() {
 
 async function initCatalog() {
   try {
-    const resp = await fetch("./catalog.json?v=636-rms", { cache: "no-cache" });
+    const resp = await fetch("./catalog.json?v=perlin3", { cache: "no-cache" });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     const data = await resp.json();
     catalog = Array.isArray(data.entries) && data.entries.length ? data.entries : FALLBACK_CATALOG;
@@ -1496,6 +1499,7 @@ async function initCatalog() {
   catalogById = new Map(catalog.map((e) => [e.id, e]));
   renderAuthorPills();
   renderYearPills();
+  renderCatalogList(false);
   const yrs = [...new Set(catalog.map((e) => e.year))].sort();
   const span = yrs.length > 1 ? `${yrs[0]}–${yrs[yrs.length - 1]}` : (yrs[0] || "");
   logEl.textContent = `[ready] ${catalog.length} ověřených .scsyndef (${(totalCatalogBytes / 1024).toFixed(0)} KB · ${span}) + bwrap sclang na boxC`;

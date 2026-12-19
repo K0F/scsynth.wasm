@@ -2199,7 +2199,7 @@ function tick50Hz(ts) {
 
 async function init() {
   try {
-    const r = await fetch("../catalog.json?v=636-rms", { cache: "no-cache" });
+    const r = await fetch("../catalog.json?v=perlin3", { cache: "no-cache" });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const data = await r.json();
     catalog = Array.isArray(data.entries) && data.entries.length ? data.entries : FALLBACK_CATALOG;
