@@ -1000,6 +1000,7 @@ async function ensureBoot() {
   sc = new SuperSonic({
     baseURL: "../ss/",
     coreBaseURL: "../core/",
+    wasmBaseURL: "../core/wasm-perlin3/",
     synthdefBaseURL: "../synthdefs/",
     mode: crossOriginIsolated ? "sab" : "postMessage",
     scsynthOptions: { realTimeMemorySize: 32768 }
